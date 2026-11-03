@@ -713,11 +713,9 @@ function applyDefaultsForType(newType) {
     if (!state.siteSize || state.siteSize === 'incluso') {
       state.siteSize = 'sec4';
     }
-    // Pré-seleciona as seções recomendadas do tipo (até o limite do tamanho).
+    // Mantém apenas as seções já escolhidas que existem neste tipo (nada vem pré-marcado).
     const validSections = (cfg.sections || []).map(s => s.key);
-    const preservedSections = state.sections.filter(s => validSections.includes(s));
-    const recommended = (cfg.sections || []).filter(s => s.recommended).map(s => s.key).filter(k => !preservedSections.includes(k));
-    state.sections = [...preservedSections, ...recommended];
+    state.sections = state.sections.filter(s => validSections.includes(s));
     trimSectionsToLimit();
   }
 
