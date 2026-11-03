@@ -191,6 +191,36 @@ textarea.form-input{resize:vertical;min-height:100px}
 .market-note{font-size:.73rem!important;margin-top:1rem!important;color:#94A3B8!important}
 @media(max-width:520px){.site-header{padding:.65rem .85rem}.header-actions{gap:.25rem}.market-switch,.header-actions .btn{font-size:.68rem!important;padding:.35rem .5rem!important}}
 @media(max-width:600px){.progress-wrapper{margin-bottom:2rem}.progress-steps{margin-bottom:.5rem}.step-circle{width:28px;height:28px;font-size:.7rem}.progress-labels{justify-content:center;min-height:1.1rem}.progress-label{display:none}.progress-label.active{display:block;width:auto;font-size:.75rem;white-space:nowrap}.progress-bar-track{margin-top:.55rem}}
+.group-block{margin-bottom:2.25rem}
+.group-block:last-child{margin-bottom:0}
+.group-title{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:var(--secondary);display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem}
+.group-title .card-badge{font-size:.6rem}
+.group-desc{font-size:.8rem;color:var(--muted);line-height:1.5;margin-bottom:.875rem}
+.section-meter{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:.875rem 1.125rem;margin-bottom:.875rem;transition:var(--transition)}
+.section-meter.full{background:#FFF7ED;border-color:#FED7AA}
+.section-meter-text{font-size:.8125rem;color:var(--secondary);line-height:1.4}
+.section-meter-text strong{font-family:'Outfit',sans-serif;font-size:1.05rem;letter-spacing:-.02em}
+.section-meter-text small{display:block;color:var(--muted);font-size:.72rem}
+.section-meter.full .section-meter-text small{color:#92400E}
+.section-meter-bar{height:6px;background:var(--border);border-radius:9999px;overflow:hidden;flex-basis:100%;order:3}
+.section-meter-fill{height:100%;background:var(--primary);border-radius:9999px;transition:width .3s}
+.section-meter.full .section-meter-fill{background:#F59E0B}
+.btn-link{color:var(--primary);font-size:.78rem;font-weight:700;padding:.4rem .85rem;border:1px solid rgba(41,98,255,.3);border-radius:9999px;background:var(--surface);white-space:nowrap;transition:var(--transition)}
+.btn-link:hover{background:var(--primary-light)}
+.feature-card.locked{opacity:.5;cursor:not-allowed}
+.feature-card.locked:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.badge-monthly{background:#EDE9FE;color:#5B21B6}
+.feature-note{font-size:.72rem;color:#94A3B8;margin-top:.35rem;line-height:1.45}
+.summary-lines{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px dashed var(--border)}
+.summary-line{display:flex;justify-content:space-between;gap:.75rem;font-size:.75rem;color:var(--muted)}
+.summary-line span:last-child{font-weight:700;color:var(--secondary);white-space:nowrap}
+.summary-line.free span:last-child{color:var(--success)}
+.summary-monthly{margin-top:.75rem;padding:.65rem .8rem;background:#EDE9FE;border-radius:var(--radius-sm);font-size:.75rem;color:#5B21B6;line-height:1.45}
+.summary-monthly strong{display:block;font-family:'Outfit',sans-serif;font-size:1rem;letter-spacing:-.02em}
+.summary-item-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.summary-edit{font-size:.65rem;font-weight:700;color:var(--primary);background:none;border:none;padding:0;cursor:pointer;opacity:.85}
+.summary-edit:hover{text-decoration:underline;opacity:1}
+.option-card:focus-visible,.feature-card:focus-visible,.size-option:focus-visible,.radio-opt:focus-visible{outline:3px solid rgba(41,98,255,.45);outline-offset:2px}
   </style>
 </head>
 <body class="bg-grid">
@@ -285,22 +315,53 @@ const ICONS = {
   gradeProdutos: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>',
   favoritos: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   temporizador: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3M10 2h4"/></svg>',
-  trabalheConosco: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v3M10.5 13.5h3"/></svg>'
+  trabalheConosco: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v3M10.5 13.5h3"/></svg>',
+  hero: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>',
+  sobre: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>',
+  servicos: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+  beneficios: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.9L12 15.4 6.7 18.2l1-5.9-4.2-4.1 5.9-.9z"/></svg>',
+  processo: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>',
+  planos: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  video: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+  cta: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  contato: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.9 2z"/></svg>',
+  equipe: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 14h1a4 4 0 0 1 4 4v2"/></svg>',
+  numeros: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+  projetos: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+  trafegoSetup: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+  trafegoGestao: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></svg>'
 };
+
+// Chaves das seções opcionais. Cada seção é um bloco da página; o tamanho escolhido define quantas são inclusas.
+const SECTION_LIMITS = { sec4: 4, sec6: 6, sec8: 8, sec10: 10, sec10p: Infinity };
+const SIZE_ORDER = ['sec4', 'sec6', 'sec8', 'sec10', 'sec10p'];
 
 const TYPE_CONFIGS = {
   landingPage: {
     name: 'Landing Page',
-    basePrice: 349,
+    basePrice: 300,
     skipsSize: false,
     sizeDescription: 'seções de alta conversão',
+    fixedSections: [
+      { key: 'hero', name: 'Apresentação principal (hero)', desc: 'Título forte, subtítulo e botão de ação logo no topo.' },
+      { key: 'cta', name: 'Chamada final + Contato', desc: 'Bloco de fechamento com WhatsApp e formulário.' }
+    ],
+    sections: [
+      { key: 'beneficios', name: 'Benefícios / Diferenciais', desc: 'Por que escolher você: os 3 a 6 pontos fortes da sua oferta.', recommended: true },
+      { key: 'servicos', name: 'Serviços ou Oferta', desc: 'Apresentação do que você vende, com detalhes e chamada para ação.', recommended: true },
+      { key: 'depoimentos', name: 'Depoimentos & Prova Social', desc: 'Avaliações reais para gerar confiança e credibilidade no visitante.', recommended: true, badge: { cls: 'badge-popular', txt: 'Alta conversão' } },
+      { key: 'faq', name: 'Perguntas Frequentes (FAQ)', desc: 'Quebre as principais objeções e tire dúvidas antes do contato.', recommended: true },
+      { key: 'sobre', name: 'Sobre você / a empresa', desc: 'Sua história, autoridade e o que te diferencia.' },
+      { key: 'galeria', name: 'Galeria de fotos / Resultados', desc: 'Fotos dos seus trabalhos, produtos ou antes/depois.' },
+      { key: 'processo', name: 'Como funciona (passo a passo)', desc: 'Explique o caminho do cliente em 3 ou 4 etapas simples.' },
+      { key: 'numeros', name: 'Números e resultados', desc: 'Clientes atendidos, anos de mercado, avaliações, projetos entregues.' },
+      { key: 'planos', name: 'Planos e preços', desc: 'Tabela comparativa de pacotes ou valores.' },
+      { key: 'video', name: 'Vídeo de apresentação', desc: 'Bloco com vídeo do YouTube/Vimeo incorporado.' }
+    ],
     features: [
       { key: 'whatsapp', name: 'Botão de WhatsApp', desc: 'Permite que visitantes iniciem uma conversa rápida com você em 1 clique.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso' } },
       { key: 'formulario', name: 'Formulário de contato / Orçamento', desc: 'Receba dados e pedidos de contato direto no seu e-mail ou WhatsApp.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso' } },
-      { key: 'depoimentos', name: 'Depoimentos & Prova Social', desc: 'Avaliações reais para gerar alta confiança e credibilidade no visitante.', price: 25, badge: { cls: 'badge-popular', txt: 'Alta conversão' } },
-      { key: 'faq', name: 'FAQ — Perguntas Frequentes', desc: 'Quebre as principais objeções e tire dúvidas do cliente antes do contato.', price: 25 },
       { key: 'temporizador', name: 'Temporizador de Oferta (Escassez)', desc: 'Contador regressivo para promoções ou vagas por tempo limitado.', price: 25, badge: { cls: 'badge-ads', txt: 'Vendas' } },
-      { key: 'galeria', name: 'Galeria de fotos / Resultados', desc: 'Mostre fotos dos seus trabalhos, produtos ou antes/depois.', price: 40 },
       { key: 'mapa', name: 'Google Maps integrado', desc: 'Localização interativa do seu negócio físico ou escritório.', price: 20 },
       { key: 'instagram', name: 'Integração com Instagram', desc: 'Conecte fotos recentes e link direto para o seu perfil.', price: 45 },
       { key: 'leads', name: 'Captura de Leads com Isca', desc: 'Formulário estratégico para captar e-mails/WhatsApp de interessados.', price: 60 },
@@ -315,14 +376,27 @@ const TYPE_CONFIGS = {
     basePrice: 349,
     skipsSize: false,
     sizeDescription: 'seções de apresentação e cases',
+    fixedSections: [
+      { key: 'hero', name: 'Apresentação principal (hero)', desc: 'Quem você é e o que faz, em destaque.' },
+      { key: 'contato', name: 'Contato', desc: 'WhatsApp, redes e formas de contratação.' }
+    ],
+    sections: [
+      { key: 'projetos', name: 'Galeria de Projetos / Trabalhos', desc: 'Vitrine visual com zoom e layout refinado para exibir seus cases.', recommended: true, badge: { cls: 'badge-popular', txt: 'Essencial' } },
+      { key: 'sobre', name: 'Sobre mim / Trajetória', desc: 'Sua história, formação e estilo de trabalho.', recommended: true },
+      { key: 'servicos', name: 'Serviços oferecidos', desc: 'O que você entrega e para quem.', recommended: true },
+      { key: 'depoimentos', name: 'Depoimentos de Clientes', desc: 'Recomendações de quem já contratou seu trabalho.', recommended: true },
+      { key: 'processo', name: 'Como eu trabalho (processo)', desc: 'Etapas do projeto, do briefing à entrega.' },
+      { key: 'faq', name: 'FAQ (prazos e pagamento)', desc: 'Prazos, formas de pagamento e como funciona seu atendimento.' },
+      { key: 'numeros', name: 'Números e conquistas', desc: 'Projetos entregues, prêmios, anos de experiência.' },
+      { key: 'planos', name: 'Pacotes e valores', desc: 'Apresente seus pacotes de serviço com faixas de preço.' },
+      { key: 'video', name: 'Vídeo de apresentação', desc: 'Showreel ou vídeo incorporado do YouTube/Vimeo.' }
+    ],
     features: [
       { key: 'whatsapp', name: 'Botão de WhatsApp', desc: 'Contato rápido e direto para contratação dos seus serviços.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso' } },
-      { key: 'galeria', name: 'Galeria de Projetos / Trabalhos', desc: 'Vitrine visual dedicada com zoom e layout refinado para exibir seus cases.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso no Portfólio' } },
-      { key: 'depoimentos', name: 'Depoimentos de Clientes', desc: 'Avaliações e recomendações de quem já contratou seu trabalho.', price: 25, badge: { cls: 'badge-rec', txt: 'Recomendado' } },
       { key: 'formulario', name: 'Formulário de Orçamento Detalhado', desc: 'Receba solicitações detalhadas de projetos com campos personalizados.', price: 30 },
       { key: 'instagram', name: 'Integração com Feed do Instagram', desc: 'Mantenha seu portfólio sempre atualizado automaticamente com novas fotos.', price: 35, badge: { cls: 'badge-popular', txt: 'Muito usado' } },
-      { key: 'faq', name: 'FAQ (Processo de Trabalho)', desc: 'Explique prazos, formas de pagamento e como funciona seu atendimento.', price: 25 },
       { key: 'agendamento', name: 'Agendamento de Consultorias (Painel Admin)', desc: 'Permita que clientes agendem reuniões de briefing diretamente.', price: 400, badge: { cls: 'badge-popular', txt: 'Com Painel Admin' } },
+      { key: 'pixel', name: 'Meta Pixel (Facebook / Instagram Ads)', desc: 'Rastreamento de conversões para quem anuncia nas redes.', price: 40, badge: { cls: 'badge-ads', txt: 'Ideal p/ anúncios' } },
       { key: 'analytics', name: 'Google Analytics', desc: 'Acompanhe quantas pessoas visitam e de onde vêm seus clientes.', price: 40 },
       { key: 'flowAnalytic', name: 'Flow Analytic', desc: 'Descubra exatamente quais projetos e botões recebem mais cliques.', price: 25, isMonthly: true, monthlyPrice: 25, badge: { cls: 'badge-rec', txt: 'R$ 25/mês' } }
     ]
@@ -332,14 +406,27 @@ const TYPE_CONFIGS = {
     basePrice: 749,
     skipsSize: false,
     sizeDescription: 'páginas e seções corporativas',
+    fixedSections: [
+      { key: 'hero', name: 'Apresentação da empresa (hero)', desc: 'Posicionamento, slogan e chamada principal.' },
+      { key: 'contato', name: 'Contato e localização', desc: 'Formulário, WhatsApp, telefone e mapa.' }
+    ],
+    sections: [
+      { key: 'sobre', name: 'Sobre a empresa', desc: 'História, missão, visão e valores.', recommended: true },
+      { key: 'servicos', name: 'Serviços / Soluções', desc: 'Catálogo dos serviços com descrição de cada um.', recommended: true },
+      { key: 'depoimentos', name: 'Clientes & Depoimentos', desc: 'Logos de clientes atendidos, parceiros e depoimentos corporativos.', recommended: true, badge: { cls: 'badge-popular', txt: 'Recomendado' } },
+      { key: 'faq', name: 'FAQ Corporativo', desc: 'Dúvidas frequentes de fornecedores, clientes e parceiros.', recommended: true },
+      { key: 'numeros', name: 'Números da empresa', desc: 'Anos de mercado, clientes, unidades, colaboradores.' },
+      { key: 'equipe', name: 'Equipe', desc: 'Apresente sócios, diretores ou time com foto e cargo.' },
+      { key: 'galeria', name: 'Galeria (estrutura / instalações)', desc: 'Fotos da sede, frota, instalações ou equipe para transmitir autoridade.' },
+      { key: 'trabalheConosco', name: 'Trabalhe Conosco (com formulário)', desc: 'Canal estruturado para receber currículos e dados de candidatos.', badge: { cls: 'badge-rec', txt: 'Empresarial' } },
+      { key: 'processo', name: 'Como trabalhamos', desc: 'Metodologia ou etapas do atendimento.' },
+      { key: 'planos', name: 'Planos e preços', desc: 'Tabela comparativa de pacotes ou valores.' },
+      { key: 'video', name: 'Vídeo institucional', desc: 'Bloco com vídeo do YouTube/Vimeo incorporado.' }
+    ],
     features: [
       { key: 'whatsapp', name: 'Botão de WhatsApp', desc: 'Canal de atendimento imediato para os clientes da empresa.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso' } },
       { key: 'formulario', name: 'Formulário de Contato Oficial', desc: 'Canal formal de contato integrado para receber propostas corporativas.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso no Institucional' } },
       { key: 'mapa', name: 'Google Maps da Empresa', desc: 'Localização interativa no mapa com rota facilitada no GPS.', price: 0, isIncluded: true, badge: { cls: 'badge-included', txt: 'Incluso no Institucional' } },
-      { key: 'depoimentos', name: 'Clientes & Depoimentos', desc: 'Logos de clientes atendidos, parceiros e depoimentos corporativos.', price: 25, badge: { cls: 'badge-popular', txt: 'Recomendado' } },
-      { key: 'galeria', name: 'Galeria Institucional (Estrutura / Equipe)', desc: 'Fotos da sede, frota, instalações ou equipe para transmitir autoridade.', price: 40 },
-      { key: 'faq', name: 'FAQ Corporativo', desc: 'Respostas para dúvidas frequentes de fornecedores, clientes e parceiros.', price: 25 },
-      { key: 'trabalheConosco', name: 'Área / Formulário "Trabalhe Conosco"', desc: 'Canal estruturado para receber currículos e dados de candidatos.', price: 35, badge: { cls: 'badge-rec', txt: 'Empresarial' } },
       { key: 'instagram', name: 'Integração com Instagram da Empresa', desc: 'Exiba postagens corporativas e novidades em tempo real.', price: 45 },
       { key: 'leads', name: 'Captura de Leads Corporativos', desc: 'Gere novos contatos comerciais qualificados para a equipe comercial.', price: 60 },
       { key: 'agendamento', name: 'Agendamento Online (Painel Admin)', desc: 'Painel administrativo para clínicas, escritórios e consultórios gerenciarem horários.', price: 400, badge: { cls: 'badge-popular', txt: 'Com Painel Admin' } },
@@ -415,7 +502,7 @@ const TYPE_CONFIGS = {
 };
 
 const PRICES = {
-  landingPage: 349,
+  landingPage: 300,
   portfolio: 349,
   institucional: 749,
   cardapio: 749,
@@ -435,8 +522,15 @@ const PRICES = {
   tratamento: 40,
   pesquisa: 20,
   dominio: 60,
-  hospedagem: 0
+  hospedagem: 0,
+  trafegoSetup: 150,
+  trafegoGestao: 250
 };
+
+// Serviços cobrados por mês (além do valor único do projeto).
+const MONTHLY_EXTRAS = ['trafegoGestao'];
+// Chaves de extras que pertencem ao grupo "Tráfego pago".
+const TRAFFIC_KEYS = ['trafegoSetup', 'trafegoGestao'];
 
 const WHATSAPP_NUMBER = '553499778403';
 
@@ -451,7 +545,7 @@ const EURO_PRICES = {
   sec4: 0, sec6: 95, sec8: 165, sec10: 245, sec10p: 345,
   designEssencial: 0, designPersonalizado: 149, designPremium: 299,
   textos: 59, revisao: 49, tratamento: 79, pesquisa: 49, dominio: 49, hospedagem: 0,
-  cadastroUnit: 1.25, flowAnalytic: 29
+  cadastroUnit: 1.25, flowAnalytic: 29, trafegoSetup: 99, trafegoGestao: 129
 };
 const EURO_BY_BRL_PRICE = { 0: 0, 20: 49, 25: 59, 30: 69, 35: 79, 40: 89, 45: 99, 60: 119, 100: 149, 200: 299, 400: 649 };
 const EURO_DISCOUNT_FACTOR = 0.7;
@@ -462,6 +556,7 @@ let state = {
   market: null,
   siteType: null,
   siteSize: null,
+  sections: [],
   features: [],
   design: null,
   extras: [],
@@ -499,6 +594,49 @@ function extraPriceValue(brlValue, extraKey) {
   return extraKey === 'cadastroUnit' ? Math.round(value * 50) / 100 : Math.round(value / 2);
 }
 function monthlyValue() { return isPortugal() ? discountedEuro(EURO_PRICES.flowAnalytic) : 25; }
+
+function hasSections(type) {
+  const cfg = type && TYPE_CONFIGS[type];
+  return !!(cfg && !cfg.skipsSize && Array.isArray(cfg.sections));
+}
+function sectionLimit() { return SECTION_LIMITS[state.siteSize] ?? 0; }
+function sectionsUsed() { return state.sections.length; }
+function sectionsLeft() {
+  const lim = sectionLimit();
+  return lim === Infinity ? Infinity : Math.max(0, lim - sectionsUsed());
+}
+function getSectionDef(key) {
+  const cfg = TYPE_CONFIGS[state.siteType];
+  if (!cfg || !cfg.sections) return null;
+  return cfg.sections.find(s => s.key === key) || (cfg.fixedSections || []).find(s => s.key === key) || null;
+}
+function getSectionName(key) {
+  const def = getSectionDef(key);
+  return def ? def.name : key;
+}
+function nextSizeKey() {
+  const idx = SIZE_ORDER.indexOf(state.siteSize);
+  return idx >= 0 && idx < SIZE_ORDER.length - 1 ? SIZE_ORDER[idx + 1] : null;
+}
+function sizeLabelFor(key) {
+  const n = SECTION_LIMITS[key];
+  const word = textForMarket('seções', 'secções');
+  return n === Infinity ? 'Mais de 10 ' + word : 'Até ' + n + ' ' + word;
+}
+// Quando o tamanho diminui, mantém só as primeiras seções que ainda cabem.
+function trimSectionsToLimit() {
+  const lim = sectionLimit();
+  if (lim !== Infinity && state.sections.length > lim) state.sections = state.sections.slice(0, lim);
+}
+function isMonthlyExtra(key) { return MONTHLY_EXTRAS.includes(key); }
+function monthlyExtraValue(key) { return extraPriceValue(PRICES[key] || 0, key); }
+// Soma de tudo que é cobrado por mês (Flow Analytic + gestão de tráfego).
+function calcMonthly() {
+  let m = 0;
+  if (state.features.includes('flowAnalytic')) m += monthlyValue();
+  state.extras.forEach(e => { if (isMonthlyExtra(e)) m += monthlyExtraValue(e); });
+  return m;
+}
 const fmt = v => Number(v || 0).toLocaleString(currentMarket().locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = v => Number(v || 0).toLocaleString(currentMarket().locale, { style: 'currency', currency: isPortugal() ? 'EUR' : 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const monthlyMoney = () => money(monthlyValue()) + '/mês';
@@ -570,10 +708,17 @@ function applyDefaultsForType(newType) {
 
   if (cfg.skipsSize) {
     state.siteSize = 'incluso';
+    state.sections = [];
   } else {
     if (!state.siteSize || state.siteSize === 'incluso') {
       state.siteSize = 'sec4';
     }
+    // Pré-seleciona as seções recomendadas do tipo (até o limite do tamanho).
+    const validSections = (cfg.sections || []).map(s => s.key);
+    const preservedSections = state.sections.filter(s => validSections.includes(s));
+    const recommended = (cfg.sections || []).filter(s => s.recommended).map(s => s.key).filter(k => !preservedSections.includes(k));
+    state.sections = [...preservedSections, ...recommended];
+    trimSectionsToLimit();
   }
 
   const includedKeys = cfg.features.filter(f => f.isIncluded).map(f => f.key);
@@ -607,6 +752,7 @@ function calcTotal() {
     t += priceValue(PRICES[state.design] || 0, state.design);
   }
   state.extras.forEach(e => {
+    if (isMonthlyExtra(e)) return;
     if (e === 'cadastro') {
       t += calcCadastro();
     } else {
@@ -619,8 +765,50 @@ function calcTotal() {
 function totalDisplay() {
   const t = calcTotal();
   const hasFlow = state.features.includes('flowAnalytic');
-  if (t === null) return { custom: true, hasFlow };
-  return { value: t, str: fmt(t), hasFlow };
+  const monthly = calcMonthly();
+  if (t === null) return { custom: true, hasFlow, monthly };
+  return { value: t, str: fmt(t), hasFlow, monthly };
+}
+
+// Linhas detalhadas do orçamento (usadas no resumo lateral e na mensagem do WhatsApp).
+function buildBreakdown() {
+  const lines = [];
+  const cfg = TYPE_CONFIGS[state.siteType];
+  if (!cfg) return lines;
+  const custom = calcTotal() === null;
+  const base = custom ? null : priceValue(cfg.basePrice || 0, state.siteType);
+  lines.push({ label: cfg.name + (hasSections(state.siteType) ? ' (' + sizeLabelFor(state.siteSize) + ')' : ''), value: base, custom });
+  if (!cfg.skipsSize && state.siteSize && PRICES[state.siteSize]) {
+    lines.push({ label: textForMarket('Seções extras', 'Secções extra'), value: priceValue(PRICES[state.siteSize], state.siteSize) });
+  }
+  state.features.forEach(k => {
+    const f = cfg.features.find(x => x.key === k);
+    if (!f || f.isIncluded || f.isMonthly) return;
+    lines.push({ label: f.name, value: featurePriceValue(f.price, f.key) });
+  });
+  if (state.design && PRICES[state.design]) {
+    lines.push({ label: 'Design ' + ({ designPersonalizado: 'Personalizado', designPremium: 'Premium' }[state.design] || ''), value: priceValue(PRICES[state.design], state.design) });
+  }
+  state.extras.forEach(e => {
+    if (isMonthlyExtra(e)) return;
+    if (e === 'cadastro') { const c = calcCadastro(); if (c > 0) lines.push({ label: textForMarket('Cadastro de itens excedentes', 'Registo de itens adicionais'), value: c }); return; }
+    if (PRICES[e]) lines.push({ label: extraLabel(e), value: extraPriceValue(PRICES[e], e) });
+  });
+  return lines;
+}
+
+function extraLabel(key) {
+  const names = {
+    textos: textForMarket('Criação de textos', 'Criação de textos'),
+    revisao: textForMarket('Revisão de textos', 'Revisão de textos'),
+    tratamento: 'Tratamento de imagens',
+    pesquisa: 'Pesquisa de imagens',
+    dominio: 'Domínio (1 ano)',
+    hospedagem: textForMarket('Hospedagem inclusa', 'Alojamento incluído'),
+    trafegoSetup: textForMarket('Configuração de campanhas (tráfego pago)', 'Configuração de campanhas (tráfego pago)'),
+    trafegoGestao: textForMarket('Gestão mensal de tráfego pago', 'Gestão mensal de tráfego pago')
+  };
+  return names[key] || key;
 }
 
 function esc(s) {
@@ -662,7 +850,7 @@ function renderStep0() {
     const sel = state.siteType === t.key ? 'selected' : '';
     const price = t.key === 'personalizado' || (t.key === 'agendamentoSite' && !isPortugal()) ? '<span class="card-price">' + textForMarket('Valor sob análise', 'Valor sob consulta') + '</span>' : '<span class="card-price">' + textForMarket('A partir de ', 'Desde ') + money(priceValue(PRICES[t.key], t.key)) + '</span>';
     const badge = t.badge ? '<span class="card-badge ' + t.badge.cls + '">' + t.badge.txt + '</span>' : '';
-    return '<div class="option-card ' + sel + '" data-type="' + t.key + '" onclick="selectType(\'' + t.key + '\')"><div class="card-check">' + SVG_CHECK + '</div><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><div class="card-icon">' + ICONS[t.key] + '</div>' + badge + '</div><div class="card-name">' + t.name + '</div><div class="card-desc">' + t.desc + '</div>' + price + '</div>';
+    return '<div class="option-card ' + sel + '" role="button" tabindex="0" data-type="' + t.key + '" onclick="selectType(\'' + t.key + '\')" onkeydown="cardKey(event)"><div class="card-check">' + SVG_CHECK + '</div><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><div class="card-icon">' + ICONS[t.key] + '</div>' + badge + '</div><div class="card-name">' + t.name + '</div><div class="card-desc">' + t.desc + '</div>' + price + '</div>';
   }).join('');
   const ci = state.siteType === 'personalizado' ? '<div class="custom-info"><div class="custom-info-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div><div><div style="font-weight:700;font-size:.875rem;color:var(--secondary);margin-bottom:.25rem">' + textForMarket('Projeto sob análise', 'Projeto sob consulta') + '</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">' + textForMarket('Para projetos personalizados, o valor será definido após alinharmos suas necessidades específicas. Avance para nos contar mais!', 'Para projetos personalizados, o valor será definido depois de alinharmos as necessidades específicas. Avance para nos contar mais.') + '</div></div></div>' : '';
   const eyebrow = getStepEyebrow(0);
@@ -679,8 +867,46 @@ function renderStep1() {
     { key: 'sec10', label: 'Até 10 ' + sectionWord, extra: '+ ' + money(priceValue(PRICES.sec10, 'sec10')), note: 'Ideal para sites corporativos completos' },
     { key: 'sec10p', label: 'Mais de 10 ' + sectionWord, extra: '+ ' + money(priceValue(PRICES.sec10p, 'sec10p')), note: 'Para projetos robustos com muitas páginas' }
   ];
-  const opts = sizes.map(s => '<div class="size-option ' + (state.siteSize === s.key ? 'selected' : '') + '" onclick="selectSize(\'' + s.key + '\')"><div><div class="size-name">' + s.label + '</div><div class="size-desc">' + s.note + '</div></div><div class="size-extra">' + s.extra + '</div></div>').join('');
-  return '<div class="step-panel" id="step-1"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + textForMarket('Qual será o tamanho do seu site?', 'Qual será a dimensão do seu site?') + '</h1><p class="step-subtitle">' + textForMarket('Uma <strong>seção</strong> é cada bloco de conteúdo da página — apresentação, serviços, sobre, depoimentos ou contato.', 'Uma <strong>secção</strong> é cada bloco de conteúdo da página — apresentação, serviços, sobre, testemunhos ou contacto.') + '</p></div><div class="size-options">' + opts + '</div><div class="example-box"><div class="example-box-title">' + textForMarket('Exemplo de seções recomendadas', 'Exemplo de secções recomendadas') + '</div><ul class="example-list"><li>Apresentação principal (hero) com chamada para ação</li><li>Sobre a empresa ou profissional</li><li>Serviços, diferenciais ou produtos</li><li>' + textForMarket('Depoimentos de clientes satisfeitos', 'Testemunhos de clientes satisfeitos') + '</li><li>Perguntas frequentes (FAQ)</li><li>' + textForMarket('Contato e localização', 'Contacto e localização') + '</li></ul></div></div>';
+  const opts = sizes.map(s => '<div class="size-option ' + (state.siteSize === s.key ? 'selected' : '') + '" role="button" tabindex="0" data-size="' + s.key + '" onclick="selectSize(\'' + s.key + '\')" onkeydown="cardKey(event)"><div><div class="size-name">' + s.label + '</div><div class="size-desc">' + s.note + '</div></div><div class="size-extra">' + s.extra + '</div></div>').join('');
+  const cfg = TYPE_CONFIGS[state.siteType];
+  const fixed = (cfg && cfg.fixedSections) ? cfg.fixedSections.map(s => s.name).join(' e ') : textForMarket('Apresentação principal e Contato', 'Apresentação principal e Contacto');
+  const sectionNote = '<div class="info-note" style="background:var(--primary-light);border-color:rgba(41,98,255,.25);color:var(--primary-dark)"><span>ℹ️</span><span>' + textForMarket('<strong>' + fixed + '</strong> já fazem parte de todo site e <strong>não contam</strong> no limite. Você escolhe as outras seções na próxima etapa.', '<strong>' + fixed + '</strong> fazem parte de todo site e <strong>não contam</strong> no limite. Escolhe as restantes secções no próximo passo.') + '</span></div>';
+  return '<div class="step-panel" id="step-1"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + textForMarket('Qual será o tamanho do seu site?', 'Qual será a dimensão do seu site?') + '</h1><p class="step-subtitle">' + textForMarket('Uma <strong>seção</strong> é cada bloco de conteúdo da página — serviços, sobre, depoimentos, galeria, FAQ. Quanto mais seções, mais conteúdo o site comporta.', 'Uma <strong>secção</strong> é cada bloco de conteúdo da página — serviços, sobre, testemunhos, galeria, FAQ. Quanto mais secções, mais conteúdo o site comporta.') + '</p></div><div class="size-options">' + opts + '</div>' + sectionNote + '</div>';
+}
+
+function renderSectionMeter() {
+  const lim = sectionLimit();
+  const used = sectionsUsed();
+  const unlimited = lim === Infinity;
+  const left = sectionsLeft();
+  const full = !unlimited && left === 0;
+  const pct = unlimited ? 100 : Math.min(100, (used / lim) * 100);
+  const word = textForMarket('seções', 'secções');
+  let text;
+  if (unlimited) text = '<strong>' + used + '</strong> ' + word + ' ' + textForMarket('escolhidas', 'escolhidas') + '<small>' + textForMarket('Sem limite neste tamanho.', 'Sem limite nesta dimensão.') + '</small>';
+  else text = '<strong>' + used + ' / ' + lim + '</strong> ' + word + ' ' + textForMarket('inclusas', 'incluídas') + '<small>' + (full ? textForMarket('Limite atingido. Aumente o tamanho para escolher mais.', 'Limite atingido. Aumente a dimensão para escolher mais.') : (left + ' ' + textForMarket(left === 1 ? 'vaga restante' : 'vagas restantes', left === 1 ? 'vaga restante' : 'vagas restantes'))) + '</small>';
+  const nxt = nextSizeKey();
+  const upgrade = nxt ? '<button type="button" class="btn-link" onclick="upgradeSize(event)">' + textForMarket('Aumentar para ', 'Aumentar para ') + sizeLabelFor(nxt).toLowerCase() + ' (+ ' + money(priceValue(PRICES[nxt], nxt) - priceValue(PRICES[state.siteSize] || 0, state.siteSize)) + ')</button>' : '';
+  return '<div class="section-meter ' + (full ? 'full' : '') + '" id="sectionMeter"><div class="section-meter-text">' + text + '</div>' + upgrade + '<div class="section-meter-bar"><div class="section-meter-fill" style="width:' + pct + '%"></div></div></div>';
+}
+
+function renderSectionCards() {
+  const cfg = TYPE_CONFIGS[state.siteType];
+  if (!cfg || !cfg.sections) return '';
+  const full = sectionsLeft() === 0;
+  const fixed = (cfg.fixedSections || []).map(s => '<div class="feature-card selected included" style="cursor:default" title="' + textForMarket('Sempre incluso', 'Sempre incluído') + '"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + (ICONS[s.key] || '') + ' <span>' + s.name + '</span> <span class="card-badge badge-included" style="font-size:.6rem;padding:.15rem .5rem">' + textForMarket('Sempre incluso', 'Sempre incluído') + '</span></div><div class="feature-desc">' + s.desc + '</div></div></div>').join('');
+  const cards = cfg.sections.map(s => {
+    const sel = state.sections.includes(s.key);
+    const locked = !sel && full;
+    const cls = 'feature-card' + (sel ? ' selected' : '') + (locked ? ' locked' : '');
+    const badge = s.badge ? '<span class="card-badge ' + s.badge.cls + '" style="font-size:.6rem;padding:.15rem .5rem">' + s.badge.txt + '</span>' : (s.recommended ? '<span class="card-badge badge-rec" style="font-size:.6rem;padding:.15rem .5rem">' + textForMarket('Recomendada', 'Recomendada') + '</span>' : '');
+    return '<div class="' + cls + '" role="checkbox" tabindex="0" aria-checked="' + sel + '" data-section="' + s.key + '" onclick="toggleSection(\'' + s.key + '\')" onkeydown="cardKey(event)"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + (ICONS[s.key] || '') + ' <span>' + s.name + '</span> ' + badge + '</div><div class="feature-desc">' + s.desc + '</div><span class="feature-price free">' + textForMarket('Inclusa no tamanho escolhido', 'Incluída na dimensão escolhida') + '</span></div></div>';
+  }).join('');
+  return fixed + cards;
+}
+
+function cardKey(e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); }
 }
 
 function renderStep2() {
@@ -703,17 +929,28 @@ function renderStep2() {
     const badgeText = f.key === 'flowAnalytic' ? monthlyMoney() : (f.badge ? f.badge.txt : '');
     const badge = f.badge ? '<span class="card-badge ' + f.badge.cls + '" style="font-size:.6rem;padding:.15rem .5rem">' + badgeText + '</span>' : '';
     const iconSvg = ICONS[f.key] || '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';
-    return '<div class="' + cardCls + '" data-key="' + f.key + '" onclick="toggleFeature(\'' + f.key + '\')"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + iconSvg + ' <span>' + f.name + '</span> ' + badge + '</div><div class="feature-desc">' + f.desc + '</div>' + priceHtml + '</div></div>';
+    return '<div class="' + cardCls + '" role="checkbox" tabindex="0" aria-checked="' + (f.isIncluded || isSel) + '" data-key="' + f.key + '" onclick="toggleFeature(\'' + f.key + '\')" onkeydown="cardKey(event)"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + iconSvg + ' <span>' + f.name + '</span> ' + badge + '</div><div class="feature-desc">' + f.desc + '</div>' + priceHtml + '</div></div>';
   }).join('');
 
-  let subtitle = 'Recursos recomendados para ' + cfg.name + '. Selecione adicionais conforme suas preferências.';
+  const withSections = hasSections(state.siteType);
+  let title = withSections ? textForMarket('Monte as seções e recursos do site', 'Monte as secções e recursos do site') : 'Recursos e Funcionalidades';
+  let subtitle = withSections
+    ? textForMarket('Primeiro escolha quais blocos de conteúdo o site terá (já inclusos no tamanho). Depois, adicione funcionalidades extras se precisar.', 'Primeiro escolha quais blocos de conteúdo o site terá (já incluídos na dimensão). Depois, adicione funcionalidades extra se precisar.')
+    : 'Recursos recomendados para ' + cfg.name + '. Selecione adicionais conforme suas preferências.';
   if (cfg.skipsSize) {
     subtitle = 'Os recursos essenciais já vêm inclusos no pacote. Escolha os adicionais ideais para seu negócio.';
   }
 
   const leadsNote = '<div class="info-note" id="leadsNote" style="' + (state.features.includes('leads') ? 'display:flex' : 'display:none') + '"><span>💡</span><span>Com captura de leads, recomendamos também ativar <strong>Google Analytics</strong> ou <strong>Meta Pixel</strong> para acompanhar o desempenho.</span></div>';
 
-  return '<div class="step-panel" id="step-2"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">Recursos e Funcionalidades</h1><p class="step-subtitle">' + subtitle + '</p></div><div class="feature-grid">' + cards + '</div>' + leadsNote + '</div>';
+  let sectionsBlock = '';
+  if (withSections) {
+    sectionsBlock = '<div class="group-block"><div class="group-title">' + textForMarket('Seções do site', 'Secções do site') + ' <span class="card-badge badge-included">' + textForMarket('Sem custo extra', 'Sem custo extra') + '</span></div><p class="group-desc">' + textForMarket('Cada seção é um bloco de conteúdo da página. Você já pagou por elas ao escolher o tamanho — é só marcar quais quer.', 'Cada secção é um bloco de conteúdo da página. Já estão pagas na dimensão escolhida — basta marcar as que pretende.') + '</p>' + renderSectionMeter() + '<div class="feature-grid" id="sectionGrid">' + renderSectionCards() + '</div></div>';
+  }
+
+  const featuresBlock = '<div class="group-block"><div class="group-title">' + textForMarket('Funcionalidades', 'Funcionalidades') + '</div><p class="group-desc">' + textForMarket('Recursos técnicos que vão além do conteúdo: integrações, rastreamento e automações. As marcadas em verde já estão inclusas.', 'Recursos técnicos para além do conteúdo: integrações, rastreio e automações. As assinaladas a verde já estão incluídas.') + '</p><div class="feature-grid">' + cards + '</div>' + leadsNote + '</div>';
+
+  return '<div class="step-panel" id="step-2"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + title + '</h1><p class="step-subtitle">' + subtitle + '</p></div>' + sectionsBlock + featuresBlock + '</div>';
 }
 
 function renderStep3() {
@@ -723,7 +960,7 @@ function renderStep3() {
     { key: 'designPersonalizado', name: 'Personalizado', desc: 'Design desenvolvido com maior nível de personalização visual e detalhes exclusivos.', extra: '+ ' + money(priceValue(PRICES.designPersonalizado, 'designPersonalizado')), badge: { cls: 'badge-popular', txt: 'Mais escolhido' } },
     { key: 'designPremium', name: 'Premium', desc: 'Projeto visual refinado com animações leves, elementos personalizados e alto acabamento.', extra: '+ ' + money(priceValue(PRICES.designPremium, 'designPremium')), badge: { cls: 'badge-rec', txt: 'Para impressionar' } }
   ];
-  const cards = designs.map(d => '<div class="option-card ' + (state.design === d.key ? 'selected' : '') + '" onclick="selectDesign(\'' + d.key + '\')"><div class="card-check">' + SVG_CHECK + '</div><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><div class="card-icon">' + ICONS[d.key] + '</div>' + (d.badge ? '<span class="card-badge ' + d.badge.cls + '">' + d.badge.txt + '</span>' : '') + '</div><div class="card-name">' + d.name + '</div><div class="card-desc">' + d.desc + '</div><div class="card-price">' + d.extra + '</div></div>').join('');
+  const cards = designs.map(d => '<div class="option-card ' + (state.design === d.key ? 'selected' : '') + '" role="button" tabindex="0" onclick="selectDesign(\'' + d.key + '\')" onkeydown="cardKey(event)"><div class="card-check">' + SVG_CHECK + '</div><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><div class="card-icon">' + ICONS[d.key] + '</div>' + (d.badge ? '<span class="card-badge ' + d.badge.cls + '">' + d.badge.txt + '</span>' : '') + '</div><div class="card-name">' + d.name + '</div><div class="card-desc">' + d.desc + '</div><div class="card-price">' + d.extra + '</div></div>').join('');
   return '<div class="step-panel" id="step-3"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + textForMarket('Como você quer o visual do seu site?', 'Como pretende o visual do seu site?') + '</h1><p class="step-subtitle">' + textForMarket('O nível de personalização define o quanto o design será exclusivo e trabalhado para a sua marca.', 'O nível de personalização define o quão exclusivo e trabalhado será o design da sua marca.') + '</p></div><div class="cards-grid cards-grid-3">' + cards + '</div></div>';
 }
 
@@ -771,7 +1008,22 @@ function renderStep4() {
     { key: 'hospedagem', name: 'Configuração de hospedagem', desc: 'Ambiente onde o site ficará publicado de forma rápida e segura.', isFree: true, price: 0 }
   ];
 
+  const traffic = [
+    { key: 'trafegoSetup', name: textForMarket('Configuração de campanhas (Meta / Google Ads)', 'Configuração de campanhas (Meta / Google Ads)'), desc: textForMarket('Criamos a conta de anúncios, instalamos o Pixel, definimos público e deixamos a primeira campanha pronta para rodar. Pagamento único.', 'Criamos a conta de anúncios, instalamos o Pixel, definimos o público e deixamos a primeira campanha pronta. Pagamento único.'), price: PRICES.trafegoSetup, badge: { cls: 'badge-ads', txt: textForMarket('Pagamento único', 'Pagamento único') }, note: textForMarket('O valor investido nos anúncios é pago por você direto à plataforma (sugerimos a partir de R$ 10/dia).', 'O investimento em anúncios é pago por si diretamente à plataforma.') },
+    { key: 'trafegoGestao', name: textForMarket('Gestão mensal de tráfego pago', 'Gestão mensal de tráfego pago'), desc: textForMarket('Acompanhamento contínuo: otimização das campanhas, troca de criativos, ajuste de público e relatório mensal simples.', 'Acompanhamento contínuo: otimização das campanhas, troca de criativos, ajuste de público e relatório mensal.'), price: PRICES.trafegoGestao, isMonthly: true, badge: { cls: 'badge-monthly', txt: textForMarket('Por mês · sem fidelidade', 'Por mês · sem fidelização') }, note: textForMarket('Inclui a configuração inicial. Cancele quando quiser.', 'Inclui a configuração inicial. Cancele quando quiser.') }
+  ];
+
   const eyebrow = getStepEyebrow(4);
+  const trafficCards = traffic.map(e => {
+    const sel = state.extras.includes(e.key) ? 'selected' : '';
+    const price = e.isMonthly
+      ? '<span class="feature-price" style="color:#5B21B6">+ ' + money(extraPriceValue(e.price, e.key)) + '/mês</span>'
+      : '<span class="feature-price">+ ' + money(extraPriceValue(e.price, e.key)) + '</span>';
+    const badge = e.badge ? '<span class="card-badge ' + e.badge.cls + '" style="font-size:.6rem;padding:.15rem .5rem">' + e.badge.txt + '</span>' : '';
+    return '<div class="feature-card ' + sel + '" role="checkbox" tabindex="0" aria-checked="' + !!sel + '" data-extra="' + e.key + '" onclick="toggleExtra(\'' + e.key + '\')" onkeydown="cardKey(event)"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + (ICONS[e.key] || '') + ' <span>' + e.name + '</span> ' + badge + '</div><div class="feature-desc">' + e.desc + '</div>' + price + (e.note ? '<div class="feature-note">' + e.note + '</div>' : '') + '</div></div>';
+  }).join('');
+  const trafficHint = '<div class="info-note" id="trafficHint" style="' + (state.extras.some(k => TRAFFIC_KEYS.includes(k)) && !state.features.includes('pixel') && (TYPE_CONFIGS[state.siteType] || { features: [] }).features.some(f => f.key === 'pixel') ? 'display:flex' : 'display:none') + '"><span>💡</span><span>' + textForMarket('Para anunciar, o <strong>Meta Pixel</strong> é essencial. Ele mede quem converteu. Você pode adicioná-lo em <button type="button" class="summary-edit" style="font-size:.8rem" onclick="jumpToStep(2)">Funcionalidades</button>.', 'Para anunciar, o <strong>Meta Pixel</strong> é essencial para medir conversões. Pode adicioná-lo em <button type="button" class="summary-edit" style="font-size:.8rem" onclick="jumpToStep(2)">Funcionalidades</button>.') + '</span></div>';
+
   const cards = extras.map(e => {
     const sel = state.extras.includes(e.key) ? 'selected' : '';
     let priceStr = '';
@@ -792,10 +1044,13 @@ function renderStep4() {
     } else {
       priceStr = '<span class="feature-price">+ ' + money(extraPriceValue(e.price, e.key)) + '</span>';
     }
-    return '<div class="feature-card ' + sel + '" data-extra="' + e.key + '" onclick="toggleExtra(\'' + e.key + '\')"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + (ICONS[e.key] || '') + ' <span>' + e.name + '</span></div><div class="feature-desc">' + e.desc + '</div>' + priceStr + '</div></div>';
+    return '<div class="feature-card ' + sel + '" role="checkbox" tabindex="0" aria-checked="' + !!sel + '" data-extra="' + e.key + '" onclick="toggleExtra(\'' + e.key + '\')" onkeydown="cardKey(event)"><div class="feature-checkbox">' + SVG_CHECK + '</div><div class="feature-info"><div class="feature-name">' + (ICONS[e.key] || '') + ' <span>' + e.name + '</span></div><div class="feature-desc">' + e.desc + '</div>' + priceStr + '</div></div>';
   }).join('');
 
-  return '<div class="step-panel" id="step-4"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + textForMarket('Precisa de ajuda com o conteúdo?', 'Precisa de ajuda com os conteúdos?') + '</h1><p class="step-subtitle">' + textForMarket('Serviços complementares para deixar seu projeto 100% pronto sem dor de cabeça.', 'Serviços complementares para deixar o seu projecto 100% pronto, sem complicações.') + '</p></div><div class="feature-grid">' + cards + '</div></div>';
+  const contentBlock = '<div class="group-block"><div class="group-title">' + textForMarket('Conteúdo e publicação', 'Conteúdo e publicação') + '</div><p class="group-desc">' + textForMarket('Serviços complementares para deixar seu projeto 100% pronto sem dor de cabeça.', 'Serviços complementares para deixar o seu projecto 100% pronto, sem complicações.') + '</p><div class="feature-grid">' + cards + '</div></div>';
+  const trafficBlock = '<div class="group-block"><div class="group-title">' + textForMarket('Tráfego pago (anúncios)', 'Tráfego pago (anúncios)') + ' <span class="card-badge badge-ads">' + textForMarket('Novo', 'Novo') + '</span></div><p class="group-desc">' + textForMarket('Site pronto é só metade do caminho: anúncios no Instagram, Facebook e Google levam clientes até ele. Você define quanto investir em mídia; nós cuidamos da parte técnica.', 'Site pronto é apenas metade do caminho: anúncios no Instagram, Facebook e Google levam clientes até ele. Define quanto investir em media; nós tratamos da parte técnica.') + '</p><div class="feature-grid">' + trafficCards + '</div>' + trafficHint + '</div>';
+
+  return '<div class="step-panel" id="step-4"><div class="step-header"><div class="step-eyebrow">' + eyebrow + '</div><h1 class="step-title">' + textForMarket('Quer ajuda para ir além do site?', 'Quer ajuda para ir além do site?') + '</h1><p class="step-subtitle">' + textForMarket('Tudo aqui é opcional. Marque só o que fizer sentido para o seu momento.', 'Tudo aqui é opcional. Assinale apenas o que fizer sentido para o seu momento.') + '</p></div>' + contentBlock + trafficBlock + '</div>';
 }
 
 function renderStep5() {
@@ -813,15 +1068,24 @@ function renderSummaryHTML() {
   const isCatalog = state.siteType === 'catalogo';
   const cadLabel = isFood ? 'Cardápio' : (isCatalog ? 'Produtos' : 'Conteúdo');
   const cadDesc = cadLabel + ' (' + state.qtdProdutos + ' itens: ' + (cadCost === 0 ? textForMarket('Grátis', 'Gratuito') : '+ ' + money(cadCost)) + ')';
-  const extraNames = { textos: 'Criação de textos', revisao: 'Revisão de textos', tratamento: 'Tratamento de imagens', pesquisa: 'Pesquisa de imagens', cadastro: cadDesc, dominio: 'Domínio (1 ano)', hospedagem: 'Hospedagem inclusa' };
+  const extraNames = { textos: 'Criação de textos', revisao: 'Revisão de textos', tratamento: 'Tratamento de imagens', pesquisa: 'Pesquisa de imagens', cadastro: cadDesc, dominio: 'Domínio (1 ano)', hospedagem: 'Hospedagem inclusa', trafegoSetup: textForMarket('Config. de campanhas', 'Config. de campanhas'), trafegoGestao: textForMarket('Gestão de tráfego (mensal)', 'Gestão de tráfego (mensal)') };
 
   const td = totalDisplay();
+  const inProgress = state.currentStep >= 0;
+  const breakdown = state.siteType ? buildBreakdown() : [];
+  const breakdownHtml = breakdown.length > 1 ? '<div class="summary-lines">' + breakdown.map(l => '<div class="summary-line ' + (l.value === 0 ? 'free' : '') + '"><span>' + l.label + '</span><span>' + (l.custom ? textForMarket('Sob análise', 'Sob consulta') : money(l.value)) + '</span></div>').join('') + '</div>' : '';
   let priceHtml = '';
   if (td.custom) {
-    priceHtml = '<div class="summary-price-custom">' + textForMarket('Sob análise', 'Sob consulta') + (td.hasFlow ? ' <span style="font-size:.85rem;color:var(--primary);display:block;margin-top:.25rem">+ ' + monthlyMoney() + ' (Flow Analytic)</span>' : '') + '</div>';
+    priceHtml = '<div class="summary-price-custom">' + textForMarket('Sob análise', 'Sob consulta') + '</div>';
   } else {
-    priceHtml = '<div class="summary-price">' + money(td.value) + '</div>' +
-      (td.hasFlow ? '<div style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-top:0.35rem">+ ' + monthlyMoney() + ' (Flow Analytic)</div>' : '');
+    priceHtml = '<div class="summary-price">' + money(td.value) + '</div><div style="font-size:.7rem;color:var(--muted);margin-top:.25rem">' + textForMarket('pagamento único', 'pagamento único') + '</div>';
+  }
+  let monthlyHtml = '';
+  if (td.monthly > 0) {
+    const parts = [];
+    if (td.hasFlow) parts.push('Flow Analytic ' + money(monthlyValue()));
+    state.extras.filter(isMonthlyExtra).forEach(e => parts.push(extraLabel(e) + ' ' + money(monthlyExtraValue(e))));
+    monthlyHtml = '<div class="summary-monthly"><strong>+ ' + money(td.monthly) + textForMarket('/mês', '/mês') + '</strong>' + parts.join(' · ') + '</div>';
   }
 
   let sizeDisplayHtml = '<div class="summary-item-value empty">Não selecionado</div>';
@@ -834,15 +1098,34 @@ function renderSummaryHTML() {
     }
   }
 
+  const editBtn = (panel) => inProgress && state.siteType && panel !== null && panel !== state.currentStep ? '<button type="button" class="summary-edit" onclick="jumpToStep(' + panel + ')">' + textForMarket('editar', 'editar') + '</button>' : '';
+  const head = (label, panel) => '<div class="summary-item-head"><div class="summary-item-label">' + label + '</div>' + editBtn(panel) + '</div>';
+
+  let sectionsItem = '';
+  if (hasSections(state.siteType)) {
+    const lim = sectionLimit();
+    const st = state.sections.map(s => '<span class="summary-tag">' + getSectionName(s) + '</span>').join('');
+    const counter = lim === Infinity ? state.sections.length : state.sections.length + '/' + lim;
+    sectionsItem = '<div class="summary-item">' + head(textForMarket('Seções', 'Secções') + ' <span style="color:var(--primary)">' + counter + '</span>', 2) + (st ? '<div class="summary-tags">' + st + '</div>' : '<div class="summary-item-value empty">' + textForMarket('Nenhuma escolhida', 'Nenhuma escolhida') + '</div>') + '</div>';
+  }
+
   const ft = state.features.map(f => {
     const isInc = isFeatureIncluded(f);
     const badgeStyle = isInc ? 'background:#D1FAE5;color:#065F46' : '';
     return '<span class="summary-tag" style="' + badgeStyle + '">' + (isInc ? '✓ ' : '') + getFeatureName(f) + '</span>';
   }).join('');
 
-  const et = state.extras.map(e => '<span class="summary-tag" style="background:#F1F5F9;color:var(--muted)">' + (extraNames[e] || e) + '</span>').join('');
+  const et = state.extras.map(e => '<span class="summary-tag" style="' + (isMonthlyExtra(e) ? 'background:#EDE9FE;color:#5B21B6' : 'background:#F1F5F9;color:var(--muted)') + '">' + (extraNames[e] || e) + '</span>').join('');
 
-  return '<div class="summary-header"><div class="summary-header-icon"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div><h3>Seu projeto</h3><p>Estimativa em tempo real</p></div></div><div class="summary-body"><div class="summary-item"><div class="summary-item-label">Tipo de site</div><div class="summary-item-value ' + (state.siteType ? '' : 'empty') + '">' + (state.siteType ? typeName[state.siteType] : 'Não selecionado') + '</div></div><div class="summary-item"><div class="summary-item-label">Tamanho / Estrutura</div>' + sizeDisplayHtml + '</div><div class="summary-item"><div class="summary-item-label">Funcionalidades</div>' + (ft ? '<div class="summary-tags">' + ft + '</div>' : '<div class="summary-item-value empty">Nenhuma selecionada</div>') + '</div><div class="summary-item"><div class="summary-item-label">Personalização visual</div><div class="summary-item-value ' + (state.design ? '' : 'empty') + '">' + (state.design ? designName[state.design] : 'Não selecionada') + '</div></div><div class="summary-item"><div class="summary-item-label">Serviços adicionais</div>' + (et ? '<div class="summary-tags">' + et + '</div>' : '<div class="summary-item-value empty">Nenhum selecionado</div>') + '</div></div><div class="summary-footer"><div class="summary-price-label">Estimativa atual</div>' + priceHtml + '<p class="summary-disclaimer">Valor estimado com base nas opções selecionadas. O orçamento final será confirmado após análise do projeto.</p></div>';
+  return '<div class="summary-header"><div class="summary-header-icon"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div><h3>Seu projeto</h3><p>Estimativa em tempo real</p></div></div><div class="summary-body"><div class="summary-item">' + head('Tipo de site', 0) + '<div class="summary-item-value ' + (state.siteType ? '' : 'empty') + '">' + (state.siteType ? typeName[state.siteType] : 'Não selecionado') + '</div></div><div class="summary-item">' + head('Tamanho / Estrutura', hasSections(state.siteType) ? 1 : null) + sizeDisplayHtml + '</div>' + sectionsItem + '<div class="summary-item">' + head('Funcionalidades', 2) + (ft ? '<div class="summary-tags">' + ft + '</div>' : '<div class="summary-item-value empty">Nenhuma selecionada</div>') + '</div><div class="summary-item">' + head('Personalização visual', 3) + '<div class="summary-item-value ' + (state.design ? '' : 'empty') + '">' + (state.design ? designName[state.design] : 'Não selecionada') + '</div></div><div class="summary-item">' + head('Serviços adicionais', 4) + (et ? '<div class="summary-tags">' + et + '</div>' : '<div class="summary-item-value empty">Nenhum selecionado</div>') + '</div></div><div class="summary-footer">' + breakdownHtml + '<div class="summary-price-label">Estimativa atual</div>' + priceHtml + monthlyHtml + '<p class="summary-disclaimer">Valor estimado com base nas opções selecionadas. O orçamento final será confirmado após análise do projeto.</p></div>';
+}
+
+function jumpToStep(panelIndex) {
+  const activeSteps = getActiveSteps();
+  if (!activeSteps.some(s => s.panelIndex === panelIndex)) return;
+  closeMobileSheet();
+  state.currentStep = panelIndex;
+  showCurrentStep();
 }
 
 function renderSummary() {
@@ -851,7 +1134,7 @@ function renderSummary() {
   if (card) card.innerHTML = html;
   if (sheet && document.getElementById('mobileSummarySheet').classList.contains('open')) sheet.innerHTML = html;
   const td = totalDisplay(), badge = document.getElementById('mobileBadgePrice');
-  if (badge) badge.textContent = td.custom ? textForMarket('Sob análise', 'Sob consulta') : (money(td.value) + (td.hasFlow ? ' + ' + monthlyMoney() : ''));
+  if (badge) badge.textContent = (td.custom ? textForMarket('Sob análise', 'Sob consulta') : money(td.value)) + (td.monthly > 0 ? ' + ' + money(td.monthly) + '/mês' : '');
 }
 
 function renderAllPanels() {
@@ -897,6 +1180,7 @@ function goNext() {
   const currentIdx = activeSteps.findIndex(s => s.panelIndex === state.currentStep);
   if (state.currentStep === 0 && !state.siteType) { showToast('Selecione o tipo de site para continuar.'); return; }
   if (state.currentStep === 1 && !state.siteSize && !skipsSize(state.siteType)) { showToast('Selecione o tamanho do site para continuar.'); return; }
+  if (state.currentStep === 2 && hasSections(state.siteType) && state.sections.length === 0) { showToast(textForMarket('Escolha pelo menos uma seção para o site.', 'Escolha pelo menos uma secção para o site.')); return; }
   if (state.currentStep === 3 && !state.design) { showToast('Selecione uma opção de personalização visual.'); return; }
   if (currentIdx >= 0 && currentIdx < activeSteps.length - 1) {
     state.currentStep = activeSteps[currentIdx + 1].panelIndex;
@@ -933,14 +1217,55 @@ function selectType(key) {
 
 function selectSize(key) {
   state.siteSize = key;
+  trimSectionsToLimit();
   document.querySelectorAll('#step-1 .size-option').forEach(el => {
-    el.classList.toggle('selected', el.getAttribute('onclick').includes("'" + key + "'"));
+    el.classList.toggle('selected', el.getAttribute('data-size') === key);
   });
   renderSummary();
   setTimeout(() => {
+    renderAllPanels();
     state.currentStep = 2;
     showCurrentStep();
   }, 160);
+}
+
+// Sobe um nível de tamanho sem sair da etapa de seções.
+function upgradeSize(event) {
+  if (event) event.stopPropagation();
+  const nxt = nextSizeKey();
+  if (!nxt) return;
+  state.siteSize = nxt;
+  refreshSectionsUI();
+  showToast(textForMarket('Tamanho alterado para ', 'Dimensão alterada para ') + sizeLabelFor(nxt).toLowerCase() + '.');
+}
+
+function refreshSectionsUI() {
+  const meter = document.getElementById('sectionMeter');
+  if (meter) meter.outerHTML = renderSectionMeter();
+  const grid = document.getElementById('sectionGrid');
+  if (grid) grid.innerHTML = renderSectionCards();
+  // O painel de tamanho precisa refletir a mudança quando o usuário voltar.
+  document.querySelectorAll('#step-1 .size-option').forEach(el => {
+    el.classList.toggle('selected', el.getAttribute('data-size') === state.siteSize);
+  });
+  renderSummary();
+}
+
+function toggleSection(key) {
+  if (!hasSections(state.siteType)) return;
+  if (state.sections.includes(key)) {
+    state.sections = state.sections.filter(s => s !== key);
+  } else {
+    if (sectionsLeft() === 0) {
+      const nxt = nextSizeKey();
+      showToast(nxt
+        ? textForMarket('Limite de ' + sectionLimit() + ' seções atingido. Aumente o tamanho ou desmarque uma seção.', 'Limite de ' + sectionLimit() + ' secções atingido. Aumente a dimensão ou desmarque uma secção.')
+        : textForMarket('Limite de seções atingido.', 'Limite de secções atingido.'));
+      return;
+    }
+    state.sections.push(key);
+  }
+  refreshSectionsUI();
 }
 
 function toggleFeature(key) {
@@ -964,8 +1289,26 @@ function toggleFeature(key) {
 function toggleExtra(key) {
   if (state.extras.includes(key)) state.extras = state.extras.filter(e => e !== key);
   else state.extras.push(key);
-  const card = document.querySelector('#step-4 .feature-card[data-extra="' + key + '"]');
-  if (card) card.classList.toggle('selected', state.extras.includes(key));
+  // A gestão mensal já inclui a configuração inicial: não cobrar as duas.
+  if (key === 'trafegoGestao' && state.extras.includes('trafegoGestao') && state.extras.includes('trafegoSetup')) {
+    state.extras = state.extras.filter(e => e !== 'trafegoSetup');
+    showToast(textForMarket('A configuração inicial já está inclusa na gestão mensal.', 'A configuração inicial já está incluída na gestão mensal.'));
+  }
+  if (key === 'trafegoSetup' && state.extras.includes('trafegoSetup') && state.extras.includes('trafegoGestao')) {
+    state.extras = state.extras.filter(e => e !== 'trafegoGestao');
+  }
+  document.querySelectorAll('#step-4 .feature-card[data-extra]').forEach(card => {
+    const k = card.getAttribute('data-extra');
+    const on = state.extras.includes(k);
+    card.classList.toggle('selected', on);
+    card.setAttribute('aria-checked', on);
+  });
+  const hint = document.getElementById('trafficHint');
+  if (hint) {
+    const cfg = TYPE_CONFIGS[state.siteType];
+    const canPixel = !!(cfg && cfg.features.some(f => f.key === 'pixel'));
+    hint.style.display = state.extras.some(k => TRAFFIC_KEYS.includes(k)) && !state.features.includes('pixel') && canPixel ? 'flex' : 'none';
+  }
   renderSummary();
 }
 
@@ -1002,12 +1345,22 @@ function sendWhatsApp() {
   const isCatalog = state.siteType === 'catalogo';
   const cadLabel = isFood ? 'Cadastro de itens do cardápio' : (isCatalog ? 'Cadastro de produtos' : 'Cadastro de conteúdo');
   const cadDesc = cadLabel + ': ' + state.qtdProdutos + ' itens (' + (cadCost === 0 ? textForMarket('Gratuito até 20 itens', 'Gratuito até 20 itens') : '+ ' + money(cadCost)) + ')';
-  const extraNames = { textos: 'Criação dos textos (+ ' + money(extraPriceValue(PRICES.textos, 'textos')) + ')', revisao: 'Revisão dos textos (+ ' + money(extraPriceValue(PRICES.revisao, 'revisao')) + ')', tratamento: 'Tratamento de imagens (+ ' + money(extraPriceValue(PRICES.tratamento, 'tratamento')) + ')', pesquisa: 'Pesquisa de imagens (+ ' + money(extraPriceValue(PRICES.pesquisa, 'pesquisa')) + ')', cadastro: cadDesc, dominio: 'Configuração de domínio (1 ano) (+ ' + money(extraPriceValue(PRICES.dominio, 'dominio')) + ')', hospedagem: textForMarket('Hospedagem inclusa (Grátis)', 'Alojamento incluído (Gratuito)') };
+  const extraNames = { textos: 'Criação dos textos (+ ' + money(extraPriceValue(PRICES.textos, 'textos')) + ')', revisao: 'Revisão dos textos (+ ' + money(extraPriceValue(PRICES.revisao, 'revisao')) + ')', tratamento: 'Tratamento de imagens (+ ' + money(extraPriceValue(PRICES.tratamento, 'tratamento')) + ')', pesquisa: 'Pesquisa de imagens (+ ' + money(extraPriceValue(PRICES.pesquisa, 'pesquisa')) + ')', cadastro: cadDesc, dominio: 'Configuração de domínio (1 ano) (+ ' + money(extraPriceValue(PRICES.dominio, 'dominio')) + ')', hospedagem: textForMarket('Hospedagem inclusa (Grátis)', 'Alojamento incluído (Gratuito)'), trafegoSetup: extraLabel('trafegoSetup') + ' (+ ' + money(extraPriceValue(PRICES.trafegoSetup, 'trafegoSetup')) + ', pagamento único)', trafegoGestao: extraLabel('trafegoGestao') + ' (+ ' + money(extraPriceValue(PRICES.trafegoGestao, 'trafegoGestao')) + '/mês)' };
 
   const td = totalDisplay();
-  let priceStr = td.custom ? textForMarket('Sob análise', 'Sob consulta') : money(td.value);
-  if (td.hasFlow) {
-    priceStr += ' (+ ' + monthlyMoney() + ' Flow Analytic)';
+  let priceStr = td.custom ? textForMarket('Sob análise', 'Sob consulta') : money(td.value) + textForMarket(' (pagamento único)', ' (pagamento único)');
+  if (td.monthly > 0) {
+    const parts = [];
+    if (td.hasFlow) parts.push('Flow Analytic');
+    state.extras.filter(isMonthlyExtra).forEach(e => parts.push(extraLabel(e)));
+    priceStr += '\n+ ' + money(td.monthly) + '/mês (' + parts.join(' + ') + ')';
+  }
+
+  let sectionsMsg = '';
+  if (hasSections(state.siteType)) {
+    const fixed = (cfg.fixedSections || []).map(s => '• ' + s.name + ' (' + textForMarket('sempre inclusa', 'sempre incluída') + ')');
+    const chosen = state.sections.map(s => '• ' + getSectionName(s));
+    sectionsMsg = [...fixed, ...chosen].join('\n') || '• Nenhuma';
   }
 
   let fl = '';
@@ -1033,6 +1386,7 @@ function sendWhatsApp() {
     msg += '*Quantidade de seções:*\n' + (sizeName[state.siteSize] || 'Não informado') + '\n\n';
   }
 
+  if (sectionsMsg) msg += textForMarket('*Seções escolhidas:*\n', '*Secções escolhidas:*\n') + sectionsMsg + '\n\n';
   msg += '*Funcionalidades:*\n' + fl + '\n\n';
   msg += '*Personalização visual:*\n' + (designName[state.design] || 'Não informado') + '\n\n';
   msg += '*Serviços adicionais:*\n' + el + '\n\n';
@@ -1100,7 +1454,7 @@ function confirmReset() {
 }
 
 function fullReset() {
-  state = { currentStep: 0, market: state.market, siteType: null, siteSize: null, features: [], design: null, extras: [], qtdProdutos: 20, nome: '', empresa: '', whatsapp: '', email: '', descricao: '', temLogo: null, referencia: '' };
+  state = { currentStep: 0, market: state.market, siteType: null, siteSize: null, sections: [], features: [], design: null, extras: [], qtdProdutos: 20, nome: '', empresa: '', whatsapp: '', email: '', descricao: '', temLogo: null, referencia: '' };
   renderAllPanels();
   applyMarketUI();
   showCurrentStep();
