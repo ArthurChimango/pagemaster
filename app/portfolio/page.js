@@ -10,7 +10,7 @@ const portfolioItems = [
         category: "b2b",
         categoryLabel: "Site Institucional — Arquitetura, Mídia & Ensino",
         badge: "Cliente Real",
-        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82",
+        image: "/assets/images/isablack.jpg",
         link: "https://www.isablack.com.br/",
         description: "Ecossistema institucional que reúne arquitetura, mídia, conteúdo e ensino em uma experiência editorial."
     },
@@ -20,7 +20,7 @@ const portfolioItems = [
         category: "saude",
         categoryLabel: "Landing Page Médica",
         badge: "Cliente Real",
-        image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=82",
+        image: "/assets/images/dr-marcio-irber.jpg",
         link: "https://drmarcioirber.com.br/",
         description: "Landing page médica focada em autoridade profissional, serviços e agendamento de consultas."
     },
@@ -30,7 +30,7 @@ const portfolioItems = [
         category: "b2b",
         categoryLabel: "Site Institucional — Arquitetura",
         badge: "Cliente Real",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        image: "/assets/images/carlos-alberto.jpg",
         link: "https://carlosalbertoarquitetura.com.br",
         description: "Site institucional desenvolvido para apresentar o portfólio e os projetos do escritório de arquitetura."
     },
@@ -40,7 +40,7 @@ const portfolioItems = [
         category: "gastronomia",
         categoryLabel: "Institucional & Cardápio Online",
         badge: "Cliente Real",
-        image: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80",
+        image: "/assets/images/cr-buffet.jpg",
         link: "https://crbuffet.com.br",
         description: "Site institucional completo sobre o buffet integrado com cardápio online interativo."
     },
@@ -50,7 +50,7 @@ const portfolioItems = [
         category: "b2b",
         categoryLabel: "Landing Page Institucional",
         badge: "Cliente Real",
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+        image: "/assets/images/ecap-jr.jpg",
         link: "https://ecapjr.com.br",
         description: "Landing page institucional desenvolvida para a Empresa Júnior Ecap Jr."
     },
@@ -60,7 +60,7 @@ const portfolioItems = [
         category: "varejo",
         categoryLabel: "Lojas & Varejo (Casa Pronta Udi)",
         badge: "Casa Pronta Udi",
-        image: "https://www.paulomauro.com.br/wp-content/uploads/2023/02/paulomauro-blog-capa-como-economizar-em-moveis-planejados.jpg",
+        image: "/assets/images/casa-pronta-udi.jpg",
         link: "https://casaprontaudia.com.br/",
         description: "Catálogo digital interativo desenvolvido sob medida para a empresa Casa Pronta Udi."
     },
@@ -70,8 +70,8 @@ const portfolioItems = [
         category: "saude",
         categoryLabel: "Sistema de Agendamento",
         badge: "Sistema Web",
-        image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80",
-        link: "templates/Agendamento.html",
+        image: "/assets/images/agenda-automatica.jpg",
+        link: "/agendamento",
         description: "Sistema de agendamento online automático 24h para serviços e consultas."
     },
     {
@@ -80,8 +80,8 @@ const portfolioItems = [
         category: "gastronomia",
         categoryLabel: "Gastronomia & Delivery",
         badge: "Cardápio Online",
-        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-        link: "templates/Cardapio.html",
+        image: "/assets/images/cardapio-digital.jpg",
+        link: "/catalogo",
         description: "Plataforma de cardápio digital interativo integrado ao WhatsApp sem comissões."
     }
 ];

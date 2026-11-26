@@ -682,7 +682,7 @@ export default function Laboratorio() {
                             <div className="flex-shrink-0">
                                 <div
                                     className={`sim-mockup-img sim-anim-target w-[100px] sm:w-[130px] aspect-[4/5] bg-gray-200 rounded-2xl shadow-lg border-4 border-white transition-all duration-500 overflow-hidden ${getAnimClass()}`}>
-                                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80"
+                                    <img src="/assets/images/cardapio-digital.jpg"
                                         className="w-full h-full object-cover opacity-90" alt="Mockup" />
                                 </div>
                             </div>
@@ -721,7 +721,7 @@ export default function Laboratorio() {
                                 </button>
                             </div>
                             <div className="w-1/2 h-full relative overflow-hidden flex-shrink-0">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+                                <img src="/assets/images/lab-analytics.jpg"
                                     className={`sim-mockup-img sim-anim-target w-full h-full object-cover transition-all duration-500 ${getAnimClass()}`}
                                     alt="Split Image" />
                             </div>

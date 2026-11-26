@@ -3,9 +3,9 @@
 import { useState } from 'react';
 
 const professionals = [
-  { id: 1, name: "Dra. Mariana Castro", role: "Odontologia & Estética", avatar: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80" },
-  { id: 2, name: "Dr. Carlos Eduardo", role: "Fisioterapia & Quiropraxia", avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80" },
-  { id: 3, name: "Juliana Costa", role: "Estética Facial & Corporal", avatar: "https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&w=150&q=80" },
+  { id: 1, name: "Dra. Mariana Castro", role: "Odontologia & Estética", avatar: "/assets/images/avatar-1.jpg" },
+  { id: 2, name: "Dr. Carlos Eduardo", role: "Fisioterapia & Quiropraxia", avatar: "/assets/images/avatar-2.jpg" },
+  { id: 3, name: "Juliana Costa", role: "Estética Facial & Corporal", avatar: "/assets/images/avatar-3.jpg" },
 ];
 
 const services = [

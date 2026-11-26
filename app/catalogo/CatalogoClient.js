@@ -3,10 +3,10 @@
 import { useState } from 'react';
 
 const products = [
-  { id: 1, name: "Relógio Minimalist Black", price: 349.90, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80", category: "Acessórios" },
-  { id: 2, name: "Fone Bluetooth ANC Premium", price: 499.00, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80", category: "Eletrônicos" },
-  { id: 3, name: "Óculos de Sol Shield", price: 189.90, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=400&q=80", category: "Acessórios" },
-  { id: 4, name: "Garrafa Térmica Matte", price: 129.90, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=80", category: "Estilo de Vida" },
+  { id: 1, name: "Relógio Minimalist Black", price: 349.90, image: "/assets/images/prod-1.jpg", category: "Acessórios" },
+  { id: 2, name: "Fone Bluetooth ANC Premium", price: 499.00, image: "/assets/images/prod-2.jpg", category: "Eletrônicos" },
+  { id: 3, name: "Óculos de Sol Shield", price: 189.90, image: "/assets/images/prod-3.jpg", category: "Acessórios" },
+  { id: 4, name: "Garrafa Térmica Matte", price: 129.90, image: "/assets/images/prod-4.jpg", category: "Estilo de Vida" },
 ];
 
 export default function CatalogoClient() {
