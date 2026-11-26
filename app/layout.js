@@ -31,8 +31,8 @@ const spaceMono = Space_Mono({
 
 
 export const metadata = {
-  title: "PageMaster | Sites, Landing Pages e Sistemas Web",
-  description: "Sites institucionais, landing pages e sistemas web claros, rápidos e pensados para transformar visitas em oportunidades de negócio.",
+  title: "PageMaster | Landing Pages em 7 Dias · R$ 990 Sem Mensalidade",
+  description: "Landing pages rápidas em Next.js entregues em 7 dias úteis por R$ 990 fechados — com copy, Pixel/GTM, domínio no seu nome e pagamento só após aprovar o visual.",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
@@ -47,8 +47,8 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    title: "PageMaster | Sites, Landing Pages e Sistemas Web",
-    description: "Sites institucionais, landing pages e sistemas web claros, rápidos e pensados para transformar visitas em oportunidades de negócio.",
+    title: "PageMaster | Landing Pages em 7 Dias · R$ 990 Sem Mensalidade",
+    description: "Páginas rápidas que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Entrega em 7 dias úteis em contrato, sem mensalidade obrigatória.",
     images: [
       {
         url: "https://pagemaster.com.br/assets/fundo.png",
@@ -59,8 +59,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PageMaster | Sites, Landing Pages e Sistemas Web",
-    description: "Sites institucionais, landing pages e sistemas web claros, rápidos e pensados para transformar visitas em oportunidades de negócio.",
+    title: "PageMaster | Landing Pages em 7 Dias · R$ 990 Sem Mensalidade",
+    description: "Páginas rápidas que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Entrega em 7 dias úteis em contrato, sem mensalidade obrigatória.",
     images: ["https://pagemaster.com.br/assets/fundo.png"],
   },
 };
