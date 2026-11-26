@@ -4,55 +4,55 @@ import { useState } from 'react';
 
 const packages = [
   {
-    badge: 'Entrada enxuta · 5 dias úteis',
-    name: 'LP Essencial',
+    badge: 'Entrada enxuta · HTML puro · 5 dias',
+    name: 'LP Essencial (HTML)',
     price: 'R$ 490',
-    billing: 'pagamento único · sem mensalidade obrigatória',
-    description: 'Para quem já tem a oferta clara e quer colocar uma página profissional e rápida no ar direto pro WhatsApp, sem cara de template.',
+    billing: 'pagamento único (50/50 ou integral) · sem mensalidade',
+    description: 'Opção mais econômica em HTML puro: leve, rápida e direta ao ponto para quem quer colocar 1 oferta profissional no ar sem gastar muito.',
     featured: false,
     items: [
-      'Landing page enxuta em Next.js (até 4 seções de conversão)',
+      'Landing page leve em HTML puro (até 4 seções de conversão)',
       'Visual profissional adaptado à sua marca (zero cara de amador)',
-      'Botão WhatsApp com mensagem pré-pronta + carregamento <1s no 4G',
+      'Botão WhatsApp com mensagem pré-pronta + carregamento rápido no 4G',
       'Você envia os textos base e fotos; eu organizo e publico',
-      'Hospedagem gratuita Vercel + código-fonte 100% no seu nome',
+      'Hospedagem gratuita no Netlify + código-fonte 100% no seu nome',
       'Entrega em até 5 dias úteis + 30 dias de suporte para ajustes',
     ],
-    ctaLabel: 'Quero a LP Essencial',
-    selectValue: 'LP Essencial — R$ 490',
+    ctaLabel: 'Quero a LP Essencial (HTML)',
+    selectValue: 'LP Essencial (HTML) — R$ 490',
   },
   {
-    badge: 'Mais escolhido · 6 vagas/mês',
-    name: 'LP Express 7 Dias (Completa)',
+    badge: 'Mais escolhido · Next.js · 6 vagas/mês',
+    name: 'LP Express 7 Dias (Next.js)',
     price: 'R$ 790',
-    billing: 'pagamento único · chave na mão, sem mensalidade',
-    description: 'Para quem roda anúncios (Meta/Google Ads) ou não tem tempo para escrever textos e quer tudo resolvido com um áudio de 10 minutos.',
+    billing: 'pagamento único (50/50 ou integral) · chave na mão',
+    description: 'Estrutura moderna em Next.js pronta para escalar e anunciar no Meta/Google Ads — com copy escrita por nós a partir de um áudio de 10 min.',
     featured: true,
     items: [
       'Briefing por áudio de 10 min no WhatsApp (nós escrevemos toda a copy)',
+      'Código moderno em Next.js: mais fácil de evoluir, SEO técnico e alta performance',
       'Design sob medida focado em conversão + todas as seções necessárias',
-      'Código Next.js ultra-rápido no 4G + botão WhatsApp rastreado',
-      'Kit Rastreamento: Pixel Meta + Google Tag Manager configurados',
-      '1º ano de domínio .com.br + hospedagem + código 100% no seu nome',
+      'Kit Rastreamento: Pixel Meta + Google Tag Manager + WhatsApp rastreado',
+      '1º ano de domínio .com.br + hospedagem Netlify + código no seu nome',
       '30 dias de suporte inclusos + manual rápido de edição',
     ],
-    ctaLabel: 'Quero a LP Express Completa',
-    selectValue: 'LP Express 7 Dias (Completa) — R$ 790',
+    ctaLabel: 'Quero a LP Express (Next.js)',
+    selectValue: 'LP Express 7 Dias (Next.js) — R$ 790',
   },
   {
-    badge: 'Site Completo ou Sistema',
+    badge: 'Site Completo ou Sistema · Next.js',
     name: 'Institucional ou Sistema Web',
     price: 'R$ 1.190',
-    billing: 'pagamento único · sem comissão por pedido',
-    description: 'Escolha entre um Site Institucional multi-páginas ou uma página com sistema integrado (Cardápio, Catálogo ou Agendamento 24h).',
+    billing: 'pagamento único (50/50 ou integral) · sem comissão',
+    description: 'Em Next.js para máxima flexibilidade: escolha entre Site Institucional (até 5 páginas) ou página com Cardápio, Catálogo ou Agendamento 24h.',
     featured: false,
     items: [
-      'Site Institucional (até 5 páginas) OU LP + Sistema Web',
+      'Site Institucional (até 5 páginas) OU LP + Sistema Web em Next.js',
       'Sistemas: Cardápio Digital sem comissão, Catálogo ou Agendamento 24h',
       'Pixel Meta, Google Tag Manager e SEO local estruturado',
-      '1º ano de domínio .com.br + hospedagem + código no seu nome',
+      '1º ano de domínio .com.br + hospedagem Netlify + código no seu nome',
       'Manual rápido de edição + 30 dias de suporte pós-publicação',
-      'Entrega garantida em contrato em até 10 dias úteis',
+      'Entrega em até 10 dias úteis (contrato e NF opcionais)',
     ],
     ctaLabel: 'Quero Institucional ou Sistema',
     selectValue: 'Institucional ou Sistema Web — R$ 1.190',
@@ -63,35 +63,35 @@ const steps = [
   {
     number: '01',
     title: 'Você manda um áudio de 10 minutos',
-    description: 'Sem formulários gigantes nem precisar escrever texto. Você explica seu negócio pelo WhatsApp e eu cuido da copy, da estrutura e do design.',
+    description: 'Sem formulários gigantes. Você explica seu negócio pelo WhatsApp, escolhe se prefere HTML puro (enxuto) ou Next.js (completo) e eu cuido da estrutura e do design.',
   },
   {
     number: '02',
-    title: 'Aprova o visual antes de pagar',
-    description: 'Você vê a prévia visual do seu projeto no ar. Só paga os primeiros 50% depois de aprovar o layout — risco zero de levar bolo ou receber algo amador.',
+    title: 'Aprova o visual e escolhe como pagar',
+    description: 'Você vê a prévia visual do seu projeto. Pode pagar 50% só após aprovar o layout + 50% na entrega, ou fazer o pagamento completo de uma vez se preferir.',
   },
   {
     number: '03',
-    title: 'No ar em até 7 dias úteis, 100% seu',
-    description: 'Publico no seu domínio .com.br com Pixel, GTM e botão de WhatsApp testados. Você paga os 50% finais na entrega e fica com domínio, hospedagem e código no seu nome.',
+    title: 'No ar no Netlify em 5 a 7 dias úteis',
+    description: 'Publico no seu domínio .com.br hospedado no Netlify com Pixel/GTM e botão de WhatsApp testados. Domínio, hospedagem e código ficam 100% no seu nome.',
   },
 ];
 
 const guarantees = [
   {
-    kicker: 'Risco zero na entrada',
-    title: '50% só após aprovar o visual',
-    description: 'Você não paga 100% adiantado. Só faz o primeiro pagamento depois de ver e aprovar a prévia da sua página.',
+    kicker: 'Pagamento flexível',
+    title: '50/50 após prévia ou integral',
+    description: 'Você escolhe: paga 50% só depois de aprovar o visual + 50% na entrega, ou faz o pagamento completo de uma vez. Sem surpresas.',
   },
   {
-    kicker: 'Prazo em contrato',
-    title: '7 dias úteis ou 50% de desconto',
-    description: 'Após receber seu áudio e materiais, o prazo é garantido em contrato. Se atrasar por culpa minha, 50% de desconto automático na parcela final.',
+    kicker: 'Formalização opcional',
+    title: 'Contrato e Nota Fiscal se quiser',
+    description: 'Ofereço contrato de prestação de serviços (com prazo de 5 a 7 dias úteis) e emissão de Nota Fiscal de forma opcional, conforme a necessidade da sua empresa.',
   },
   {
     kicker: 'Zero prisão',
-    title: 'Domínio e código no seu nome',
-    description: 'Registro o domínio .com.br no seu CPF/CNPJ, publico na sua conta Vercel gratuita e entrego o código-fonte. O site é 100% seu.',
+    title: 'Netlify, domínio e código seus',
+    description: 'Seu site roda com hospedagem gratuita no Netlify na sua conta, domínio no seu CPF/CNPJ e código-fonte entregue a você desde o dia 1.',
   },
   {
     kicker: 'Transparência no dia 31',
@@ -163,35 +163,35 @@ const projects = [
 
 const faqs = [
   {
+    question: 'Qual a diferença entre o site em HTML puro (R$ 490) e em Next.js (R$ 790+)?',
+    answer: 'O HTML puro é mais barato, leve e ideal para uma landing page direta de 1 oferta que não precisa de recursos complexos. Já o Next.js é uma tecnologia mais moderna e escalável: permite SEO técnico avançado, otimização automática de imagens/velocidade, múltiplas páginas e evolução futura para sistemas (cardápio, catálogo, agendamento) sem precisar refazer o site do zero.',
+  },
+  {
     question: 'E depois dos 30 dias de suporte? Fico na mão se precisar mudar algo?',
     answer: 'Não. Você recebe um manual prático para alterar textos e ofertas quando quiser, sem depender de ninguém. Se preferir que eu faça alterações depois dos 30 dias, a regra é 100% transparente: R$ 149 por rodada avulsa de ajustes ou plano opcional de manutenção contínua por R$ 199/mês (sem fidelidade).',
   },
   {
     question: 'O domínio, a hospedagem e o código ficam no meu nome?',
-    answer: 'Sim, 100%. O domínio .com.br (1º ano incluso no pacote) é registrado diretamente no seu CPF/CNPJ no Registro.br, a hospedagem roda na sua própria conta gratuita da Vercel e o código-fonte é entregue a você. Sem prisão e sem taxa surpresa.',
+    answer: 'Sim, 100%. O domínio .com.br é registrado diretamente no seu CPF/CNPJ no Registro.br, a hospedagem roda na sua própria conta gratuita do Netlify e o código-fonte é entregue a você. Sem prisão e sem taxa surpresa.',
+  },
+  {
+    question: 'Você emite Nota Fiscal e faz contrato? Como funciona o pagamento?',
+    answer: 'Sim! Tanto o contrato de prestação de serviços quanto a emissão de Nota Fiscal são opcionais — se você ou sua empresa precisarem, emitimos sem problema. No pagamento, você escolhe entre 50% após aprovar a prévia visual + 50% na entrega, ou pagamento integral de uma vez.',
   },
   {
     question: 'Quem escreve os textos da página? Eu não tenho tempo para isso.',
-    answer: 'Eu escrevo. Você só precisa mandar um áudio de 10 minutos no WhatsApp contando sobre seu serviço, seus diferenciais e o perfil dos seus clientes. A partir disso, estruturo toda a redação focada em conversão (copy) e submeto para sua aprovação.',
+    answer: 'Na LP Express (R$ 790) e no pacote Completo (R$ 1.190), eu escrevo tudo a partir de um áudio de 10 minutos que você manda no WhatsApp. Já na LP Essencial em HTML (R$ 490), você envia os textos base e fotos e eu organizo na página.',
   },
   {
-    question: 'Por que investir em uma landing page em Next.js se já uso Linktree ou posso tentar no Wix?',
-    answer: 'Se você anuncia no Meta ou Google Ads, cada segundo de carregamento no 4G custa cliques perdidos. Páginas em Next.js carregam em menos de 1 segundo, passam autoridade imediata, filtram curiosos e vêm com Pixel Meta + Google Tag Manager configurados para o algoritmo otimizar suas campanhas.',
-  },
-  {
-    question: 'Como funciona o pagamento 50/50 e a garantia de 7 dias úteis?',
-    answer: 'Assinamos um contrato simples de 1 página. Você envia o áudio e suas fotos/logo, eu monto a prévia visual e você só paga os primeiros 50% depois de aprovar o layout. Os 50% finais só são pagos com o site no ar. Se a entrega passar de 7 dias úteis por culpa minha, você recebe 50% de desconto automático na parcela final.',
-  },
-  {
-    question: 'Por que apenas 6 vagas por mês?',
-    answer: 'Porque não terceirizo seu projeto para estagiários nem uso linha de montagem. Eu mesmo projeto, escrevo a estrutura e programo cada página diretamente com você — limitar a 6 vagas mensais é o que garante o prazo de 7 dias úteis e o padrão de acabamento.',
+    question: 'Por que investir em uma landing page se já uso Linktree ou posso tentar no Wix?',
+    answer: 'Se você anuncia no Meta ou Google Ads, cada segundo de carregamento no 4G custa cliques perdidos. Páginas em HTML limpo ou Next.js hospedadas no Netlify carregam muito mais rápido, passam autoridade imediata, filtram curiosos e vêm com Pixel Meta + Google Tag Manager configurados para o algoritmo otimizar suas campanhas.',
   },
 ];
 
 export default function Home() {
   const [formData, setFormData] = useState({
     nome: '',
-    servico: 'LP Express 7 Dias (Completa) — R$ 790',
+    servico: 'LP Express 7 Dias (Next.js) — R$ 790',
     anuncia: 'Já rodo anúncios (Meta/Google Ads)',
     mensagem: '',
   });
@@ -263,7 +263,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base md:text-xl text-blue-50 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-md mb-10">
-            Landing pages e sites em Next.js com preço fechado de R$ 490 a R$ 1.190, sem mensalidade obrigatória e 100% no seu nome. Você só paga 50% depois de aprovar o visual.
+            Landing pages e sites em HTML ou Next.js hospedados no Netlify, com preço fechado de R$ 490 a R$ 1.190, sem mensalidade obrigatória e 100% no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
           </p>
 
           <div className="flex flex-col items-center gap-5 relative z-30 mb-14">
@@ -466,8 +466,8 @@ export default function Home() {
             onChange={(event) => setFormData({ ...formData, servico: event.target.value })}
             required
           >
-            <option>LP Essencial — R$ 490</option>
-            <option>LP Express 7 Dias (Completa) — R$ 790</option>
+            <option>LP Essencial (HTML) — R$ 490</option>
+            <option>LP Express 7 Dias (Next.js) — R$ 790</option>
             <option>Institucional ou Sistema Web — R$ 1.190</option>
             <option>Projeto Personalizado — Sob análise</option>
           </select>

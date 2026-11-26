@@ -213,55 +213,55 @@ const SVG_CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" s
 
 const PACKAGES = {
   lpEssencial: {
-    name: 'LP Essencial',
-    badge: { cls: 'badge-neutral', txt: 'Entrada enxuta · 5 dias úteis' },
+    name: 'LP Essencial (HTML)',
+    badge: { cls: 'badge-neutral', txt: 'Mais barata · HTML puro · 5 dias' },
     price: 490,
-    billing: 'Pagamento único · sem mensalidade obrigatória',
-    desc: 'Para quem já tem a oferta clara e quer colocar uma landing page rápida em Next.js no ar direto pro WhatsApp, sem cara de amador.',
-    delivery: 'Até 5 dias úteis em contrato',
+    billing: 'Pagamento único (50/50 ou integral) · sem mensalidade',
+    desc: 'Opção mais econômica em HTML puro: página leve, estática e rápida para 1 oferta direta no WhatsApp, sem recursos complexos.',
+    delivery: 'Até 5 dias úteis',
     support: '30 dias de suporte e ajustes inclusos',
     included: [
-      'Landing page enxuta em Next.js (até 4 seções)',
+      'Landing page leve em HTML puro (até 4 seções)',
       'Visual profissional adaptado à sua marca',
       'Botão WhatsApp com mensagem pré-pronta',
-      'Carregamento ultra-rápido (<1s no 4G)',
-      'Hospedagem gratuita Vercel na sua conta + código-fonte',
+      'Carregamento rápido no 4G',
+      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
       'Manual rápido de edição + 30 dias de suporte'
     ]
   },
   lpExpress: {
-    name: 'LP Express 7 Dias (Completa)',
-    badge: { cls: 'badge-popular', txt: 'Mais escolhido · 6 vagas/mês' },
+    name: 'LP Express 7 Dias (Next.js)',
+    badge: { cls: 'badge-popular', txt: 'Mais escolhido · Next.js · 6 vagas/mês' },
     price: 790,
-    billing: 'Pagamento único · chave na mão, sem mensalidade',
-    desc: 'Para quem roda anúncios (Google/Meta Ads) ou não tem tempo para escrever textos e quer tudo resolvido com um áudio de 10 minutos.',
-    delivery: 'Até 7 dias úteis em contrato',
+    billing: 'Pagamento único (50/50 ou integral) · chave na mão',
+    desc: 'Estrutura moderna em Next.js (SEO técnico avançado, alta performance e pronta para escalar) + copy feita por nós a partir de um áudio de 10 min.',
+    delivery: 'Até 7 dias úteis',
     support: '30 dias de suporte e ajustes inclusos',
     included: [
       'Briefing por áudio de 10 min (nós escrevemos a copy)',
-      'Design exclusivo de alto padrão (zero template)',
-      'Código Next.js ultra-rápido no 4G + WhatsApp rastreado',
+      'Código moderno em Next.js (fácil de escalar + SEO avançado)',
+      'Design exclusivo de alto padrão + WhatsApp rastreado',
       'Kit Rastreamento: Pixel Meta + Google Tag Manager',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
-      'Hospedagem gratuita Vercel na sua conta + código-fonte',
+      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
       'Manual rápido de edição + 30 dias de suporte'
     ]
   },
   institucionalSistema: {
-    name: 'Institucional ou Sistema Web',
-    badge: { cls: 'badge-rec', txt: 'Site completo ou Sistema' },
+    name: 'Institucional ou Sistema Web (Next.js)',
+    badge: { cls: 'badge-rec', txt: 'Site completo ou Sistema · Next.js' },
     price: 1190,
-    billing: 'Pagamento único · sem comissão por pedido',
-    desc: 'Escolha entre um Site Institucional (até 5 páginas) OU uma página com sistema integrado (Cardápio Digital, Catálogo ou Agendamento 24h).',
-    delivery: 'Até 10 dias úteis em contrato',
+    billing: 'Pagamento único (50/50 ou integral) · sem comissão',
+    desc: 'Em Next.js para máxima flexibilidade: escolha entre Site Institucional (até 5 páginas) OU página com Cardápio, Catálogo ou Agendamento 24h.',
+    delivery: 'Até 10 dias úteis',
     support: '30 dias de suporte e ajustes inclusos',
     hasSystemChoice: true,
     included: [
-      'Site Institucional (até 5 páginas) OU LP + Sistema Web',
+      'Site Institucional (até 5 páginas) OU LP + Sistema Web em Next.js',
       'Cardápio sem comissão, Catálogo Interativo ou Agendamento 24h',
       'Pixel Meta + Google Tag Manager + SEO local estruturado',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
-      'Hospedagem gratuita Vercel na sua conta + código-fonte',
+      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
       'Manual rápido + 30 dias de suporte pós-publicação'
     ]
   },
@@ -271,11 +271,11 @@ const PACKAGES = {
     price: null,
     billing: 'Orçamento fechado após alinhamento rápido',
     desc: 'Para portais maiores, áreas de membros, integrações específicas ou sistemas web sob medida para a operação da sua empresa.',
-    delivery: 'Prazo definido no contrato',
+    delivery: 'Prazo definido juntos',
     support: 'Suporte sob medida incluso',
     included: [
       'Escopo fechado e transparente antes de começar',
-      'Arquitetura moderna em Next.js',
+      'Arquitetura moderna em Next.js hospedada no Netlify',
       'Propriedade 100% no nome da sua empresa',
       'Atendimento direto com o desenvolvedor'
     ]
@@ -367,7 +367,7 @@ function renderStep0() {
   return '<div class="step-panel ' + (state.step === 0 ? 'active' : '') + '">' +
     '<div class="step-eyebrow">Passo 1 de 3 · Preço fechado e transparente</div>' +
     '<h1 class="step-title">Escolha o pacote ideal para o seu momento</h1>' +
-    '<p class="step-subtitle">Sem cobranças separadas por texto, botão ou pixel. Todos os pacotes já entregam padrão completo de velocidade, design e rastreamento no seu nome.</p>' +
+    '<p class="step-subtitle"><strong>HTML puro (R$ 490)</strong> é a opção mais barata e leve para 1 oferta simples. <strong>Next.js (R$ 790+)</strong> traz SEO avançado, performance máxima para anúncios e facilidade para crescer para múltiplas páginas ou sistemas.</p>' +
     '<div class="cards-grid">' + cards + '</div>' +
   '</div>';
 }
@@ -423,9 +423,9 @@ function renderStep2() {
     '<h1 class="step-title">Garanta sua vaga deste mês</h1>' +
     '<p class="step-subtitle">Preencha o básico abaixo para enviar sua escolha no WhatsApp. Eu respondo em até 2h úteis para combinarmos o áudio de 10 minutos.</p>' +
     '<div class="guarantee-strip">' +
-      '<div class="guarantee-pill"><strong>50% só após prévia</strong>Você só faz o primeiro pagamento depois de aprovar o visual.</div>' +
-      '<div class="guarantee-pill"><strong>Prazo em contrato</strong>7 dias úteis (LP Express) ou 50% de desconto por atraso nosso.</div>' +
-      '<div class="guarantee-pill"><strong>100% no seu nome</strong>Domínio .com.br, hospedagem e código-fonte seus desde o dia 1.</div>' +
+      '<div class="guarantee-pill"><strong>50/50 ou integral</strong>Pague 50% só após aprovar o visual + 50% na entrega, ou integral se preferir.</div>' +
+      '<div class="guarantee-pill"><strong>Contrato e NF opcionais</strong>Emitimos contrato de prestação e Nota Fiscal se você ou sua empresa precisarem.</div>' +
+      '<div class="guarantee-pill"><strong>100% no seu nome</strong>Hospedagem gratuita no Netlify, domínio .com.br e código-fonte seus desde o dia 1.</div>' +
     '</div>' +
     '<div class="form-row">' +
       '<div class="form-group"><label class="form-label">Seu nome *</label><input class="form-input" type="text" placeholder="Como posso te chamar?" value="' + esc(state.nome) + '" oninput="state.nome=this.value" /></div>' +
@@ -457,7 +457,7 @@ function renderSummaryHTML() {
 
   const priceBlock = totals.custom
     ? '<div class="summary-price" style="font-size:1.5rem">Sob análise</div><div class="summary-sub">Orçamento fechado após alinhamento rápido.</div>'
-    : '<div class="summary-price">' + money(totals.oneTime) + '</div><div class="summary-sub">Pagamento único (50% após aprovar prévia + 50% na entrega)</div>';
+    : '<div class="summary-price">' + money(totals.oneTime) + '</div><div class="summary-sub">Pagamento único (50/50 após prévia ou integral · contrato e NF opcionais)</div>';
 
   const monthlyBlock = totals.monthly > 0
     ? '<div class="summary-monthly">+ ' + money(totals.monthly) + '/mês (manutenção opcional · sem fidelidade)</div>'

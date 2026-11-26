@@ -32,7 +32,7 @@ const spaceMono = Space_Mono({
 
 export const metadata = {
   title: "PageMaster | Landing Pages e Sites a partir de R$ 490 · Sem Mensalidade",
-  description: "Landing pages rápidas em Next.js a partir de R$ 490 e pacote completo Chave na Mão por R$ 790 em 7 dias úteis — sem mensalidade obrigatória e 100% no seu nome.",
+  description: "Landing pages rápidas em HTML ou Next.js a partir de R$ 490 e pacote completo Chave na Mão por R$ 790 em 7 dias úteis — hospedagem no Netlify, sem mensalidade obrigatória.",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
@@ -48,7 +48,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     title: "PageMaster | Landing Pages e Sites a partir de R$ 490 · Sem Mensalidade",
-    description: "Páginas rápidas em Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
+    description: "Páginas rápidas em HTML ou Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
     images: [
       {
         url: "https://pagemaster.com.br/assets/fundo.png",
@@ -60,7 +60,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "PageMaster | Landing Pages e Sites a partir de R$ 490 · Sem Mensalidade",
-    description: "Páginas rápidas em Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
+    description: "Páginas rápidas em HTML ou Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
     images: ["https://pagemaster.com.br/assets/fundo.png"],
   },
 };
