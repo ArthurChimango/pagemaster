@@ -194,7 +194,7 @@ textarea.form-input{resize:vertical;min-height:92px}
   </div>
 
   <button class="mobile-summary-btn" type="button" onclick="openSheet()">
-    Resumo <span id="mobileBadge" style="background:var(--primary);padding:.15rem .55rem;border-radius:9999px;font-size:.74rem">R$ 990</span>
+    Resumo <span id="mobileBadge" style="background:var(--primary);padding:.15rem .55rem;border-radius:9999px;font-size:.74rem">R$ 790</span>
   </button>
 
   <div class="mobile-sheet" id="mobileSheet">
@@ -212,58 +212,57 @@ const WHATSAPP_NUMBER = '553499778403';
 const SVG_CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
 const PACKAGES = {
-  lpExpress: {
-    name: 'LP Express 7 Dias',
-    badge: { cls: 'badge-popular', txt: 'Mais escolhido · 6 vagas/mês' },
-    price: 990,
+  lpEssencial: {
+    name: 'LP Essencial',
+    badge: { cls: 'badge-neutral', txt: 'Entrada enxuta · 5 dias úteis' },
+    price: 490,
     billing: 'Pagamento único · sem mensalidade obrigatória',
-    desc: 'Landing page em Next.js feita sob medida para converter cliques de Google/Meta Ads e Instagram direto no seu WhatsApp.',
+    desc: 'Para quem já tem a oferta clara e quer colocar uma landing page rápida em Next.js no ar direto pro WhatsApp, sem cara de amador.',
+    delivery: 'Até 5 dias úteis em contrato',
+    support: '30 dias de suporte e ajustes inclusos',
+    included: [
+      'Landing page enxuta em Next.js (até 4 seções)',
+      'Visual profissional adaptado à sua marca',
+      'Botão WhatsApp com mensagem pré-pronta',
+      'Carregamento ultra-rápido (<1s no 4G)',
+      'Hospedagem gratuita Vercel na sua conta + código-fonte',
+      'Manual rápido de edição + 30 dias de suporte'
+    ]
+  },
+  lpExpress: {
+    name: 'LP Express 7 Dias (Completa)',
+    badge: { cls: 'badge-popular', txt: 'Mais escolhido · 6 vagas/mês' },
+    price: 790,
+    billing: 'Pagamento único · chave na mão, sem mensalidade',
+    desc: 'Para quem roda anúncios (Google/Meta Ads) ou não tem tempo para escrever textos e quer tudo resolvido com um áudio de 10 minutos.',
     delivery: 'Até 7 dias úteis em contrato',
     support: '30 dias de suporte e ajustes inclusos',
     included: [
       'Briefing por áudio de 10 min (nós escrevemos a copy)',
       'Design exclusivo de alto padrão (zero template)',
-      'Código Next.js ultra-rápido no 4G',
-      'Botão WhatsApp rastreado + formulário direto',
+      'Código Next.js ultra-rápido no 4G + WhatsApp rastreado',
       'Kit Rastreamento: Pixel Meta + Google Tag Manager',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
       'Hospedagem gratuita Vercel na sua conta + código-fonte',
       'Manual rápido de edição + 30 dias de suporte'
     ]
   },
-  lpSistema: {
-    name: 'LP + Sistema de Conversão',
-    badge: { cls: 'badge-rec', txt: 'Negócios locais & Serviços' },
-    price: 1690,
+  institucionalSistema: {
+    name: 'Institucional ou Sistema Web',
+    badge: { cls: 'badge-rec', txt: 'Site completo ou Sistema' },
+    price: 1190,
     billing: 'Pagamento único · sem comissão por pedido',
-    desc: 'Tudo da LP Express + um sistema web pronto (Cardápio Digital, Catálogo Interativo ou Agendamento 24h) integrado ao WhatsApp.',
+    desc: 'Escolha entre um Site Institucional (até 5 páginas) OU uma página com sistema integrado (Cardápio Digital, Catálogo ou Agendamento 24h).',
     delivery: 'Até 10 dias úteis em contrato',
     support: '30 dias de suporte e ajustes inclusos',
     hasSystemChoice: true,
     included: [
-      'Tudo incluso na LP Express 7 Dias',
-      '1 Sistema completo: Cardápio, Catálogo ou Agendamento 24h',
-      'Pedidos ou horários direto no WhatsApp sem comissão',
-      'Setup inicial de campanha (Google Ads ou Meta Ads)',
-      'Domínio .com.br (1º ano), hospedagem e código no seu nome',
+      'Site Institucional (até 5 páginas) OU LP + Sistema Web',
+      'Cardápio sem comissão, Catálogo Interativo ou Agendamento 24h',
+      'Pixel Meta + Google Tag Manager + SEO local estruturado',
+      '1º ano de domínio .com.br no seu CPF/CNPJ',
+      'Hospedagem gratuita Vercel na sua conta + código-fonte',
       'Manual rápido + 30 dias de suporte pós-publicação'
-    ]
-  },
-  institucional: {
-    name: 'Site Institucional Completo',
-    badge: { cls: 'badge-neutral', txt: 'Autoridade completa' },
-    price: 2490,
-    billing: 'Pagamento único · estrutura completa',
-    desc: 'Para clínicas, escritórios e empresas que precisam apresentar múltiplos serviços, portfólio e equipe + LP dedicada para anúncios.',
-    delivery: 'Até 12 dias úteis em contrato',
-    support: '60 dias de acompanhamento inclusos',
-    included: [
-      'Site multi-páginas sob medida (até 5 páginas)',
-      '1 Landing Page dedicada para campanhas pagas',
-      'SEO local estruturado (Schema + Google)',
-      'Pixel Meta + Google Tag Manager configurados',
-      'Domínio .com.br (1º ano), hospedagem e código no seu nome',
-      '60 dias de acompanhamento e ajustes pós-lançamento'
     ]
   },
   personalizado: {
@@ -271,7 +270,7 @@ const PACKAGES = {
     badge: { cls: 'badge-opt', txt: 'Sob análise' },
     price: null,
     billing: 'Orçamento fechado após alinhamento rápido',
-    desc: 'Para portais, áreas de membros, integrações específicas ou sistemas web sob medida para a operação da sua empresa.',
+    desc: 'Para portais maiores, áreas de membros, integrações específicas ou sistemas web sob medida para a operação da sua empresa.',
     delivery: 'Prazo definido no contrato',
     support: 'Suporte sob medida incluso',
     included: [
@@ -284,6 +283,7 @@ const PACKAGES = {
 };
 
 const SYSTEMS = [
+  { key: 'institucional', name: 'Site Institucional (até 5 páginas)', desc: 'Estrutura completa para clínicas, escritórios e empresas apresentarem serviços, portfólio e equipe.' },
   { key: 'cardapio', name: 'Cardápio Digital sem Comissão', desc: 'Para restaurantes, buffets e delivery receberem pedidos direto no WhatsApp sem pagar taxa por pedido.' },
   { key: 'catalogo', name: 'Catálogo Interativo de Produtos', desc: 'Vitrine rápida para lojas, móveis planejados e varejo apresentarem coleções e gerarem orçamentos.' },
   { key: 'agendamento', name: 'Agendamento Online 24h', desc: 'Para clínicas, consultórios e serviços receberem marcações automáticas pelo celular.' }
@@ -293,8 +293,8 @@ const ADDONS = [
   {
     key: 'setupAds',
     name: 'Setup Inicial de Campanha (Google ou Meta Ads)',
-    desc: 'Configuração de conta, públicos e primeira campanha pronta para levar cliques para sua página. (Já incluso no pacote LP + Sistema.)',
-    price: 350,
+    desc: 'Configuração de conta, públicos e primeira campanha pronta para levar cliques para sua página.',
+    price: 250,
     isMonthly: false,
     badge: 'Pagamento único'
   },
@@ -311,7 +311,7 @@ const ADDONS = [
 const state = {
   step: 0,
   pkg: 'lpExpress',
-  system: 'cardapio',
+  system: 'institucional',
   addons: [],
   nome: '',
   empresa: '',
@@ -385,8 +385,8 @@ function renderStep1() {
         '<div><div class="feature-name">' + s.name + '</div><div class="feature-desc">' + s.desc + '</div></div>' +
       '</div>';
     }).join('');
-    systemBlock = '<div class="section-label">Qual sistema você quer incluir no pacote?</div>' +
-      '<p class="section-hint">Já incluso nos R$ 1.690 sem custo adicional.</p>' +
+    systemBlock = '<div class="section-label">Qual formato você quer incluir no pacote?</div>' +
+      '<p class="section-hint">Já incluso nos R$ 1.190 sem custo adicional.</p>' +
       '<div class="feature-grid">' + sysCards + '</div>';
   }
 
@@ -519,7 +519,7 @@ function goStep(n) {
 function resetFlow() {
   state.step = 0;
   state.pkg = 'lpExpress';
-  state.system = 'cardapio';
+  state.system = 'institucional';
   state.addons = [];
   render();
 }

@@ -4,58 +4,58 @@ import { useState } from 'react';
 
 const packages = [
   {
-    badge: 'Mais escolhido · 6 vagas/mês',
-    name: 'LP Express 7 Dias',
-    price: 'R$ 990',
+    badge: 'Entrada enxuta · 5 dias úteis',
+    name: 'LP Essencial',
+    price: 'R$ 490',
     billing: 'pagamento único · sem mensalidade obrigatória',
-    description: 'Para empreendedores e profissionais que rodam anúncios ou usam o Instagram e querem transformar cliques em conversas no WhatsApp sem dor de cabeça.',
+    description: 'Para quem já tem a oferta clara e quer colocar uma página profissional e rápida no ar direto pro WhatsApp, sem cara de template.',
+    featured: false,
+    items: [
+      'Landing page enxuta em Next.js (até 4 seções de conversão)',
+      'Visual profissional adaptado à sua marca (zero cara de amador)',
+      'Botão WhatsApp com mensagem pré-pronta + carregamento <1s no 4G',
+      'Você envia os textos base e fotos; eu organizo e publico',
+      'Hospedagem gratuita Vercel + código-fonte 100% no seu nome',
+      'Entrega em até 5 dias úteis + 30 dias de suporte para ajustes',
+    ],
+    ctaLabel: 'Quero a LP Essencial',
+    selectValue: 'LP Essencial — R$ 490',
+  },
+  {
+    badge: 'Mais escolhido · 6 vagas/mês',
+    name: 'LP Express 7 Dias (Completa)',
+    price: 'R$ 790',
+    billing: 'pagamento único · chave na mão, sem mensalidade',
+    description: 'Para quem roda anúncios (Meta/Google Ads) ou não tem tempo para escrever textos e quer tudo resolvido com um áudio de 10 minutos.',
     featured: true,
     items: [
-      'Briefing por áudio de 10 min no WhatsApp (nós escrevemos a copy)',
-      'Design sob medida focado em conversão (zero cara de template)',
+      'Briefing por áudio de 10 min no WhatsApp (nós escrevemos toda a copy)',
+      'Design sob medida focado em conversão + todas as seções necessárias',
       'Código Next.js ultra-rápido no 4G + botão WhatsApp rastreado',
       'Kit Rastreamento: Pixel Meta + Google Tag Manager configurados',
       '1º ano de domínio .com.br + hospedagem + código 100% no seu nome',
-      '30 dias de suporte e ajustes inclusos + manual rápido de edição',
+      '30 dias de suporte inclusos + manual rápido de edição',
     ],
-    ctaLabel: 'Quero a LP Express 7 Dias',
-    selectValue: 'LP Express 7 Dias — R$ 990',
+    ctaLabel: 'Quero a LP Express Completa',
+    selectValue: 'LP Express 7 Dias (Completa) — R$ 790',
   },
   {
-    badge: 'Negócios locais & Serviços',
-    name: 'LP + Sistema de Conversão',
-    price: 'R$ 1.690',
+    badge: 'Site Completo ou Sistema',
+    name: 'Institucional ou Sistema Web',
+    price: 'R$ 1.190',
     billing: 'pagamento único · sem comissão por pedido',
-    description: 'Tudo da LP Express somado a um sistema web pronto para economizar comissões de aplicativos ou automatizar agendamentos 24h.',
+    description: 'Escolha entre um Site Institucional multi-páginas ou uma página com sistema integrado (Cardápio, Catálogo ou Agendamento 24h).',
     featured: false,
     items: [
-      'Tudo incluso na LP Express 7 Dias',
-      'Escolha 1 sistema: Cardápio Digital, Catálogo Interativo ou Agendamento 24h',
-      'Pedidos ou agendamentos integrados direto ao seu WhatsApp',
-      'Setup inicial de campanha (Google Ads ou Meta Ads)',
-      'Domínio, hospedagem e código 100% no seu nome',
-      '30 dias de suporte e acompanhamento pós-publicação',
+      'Site Institucional (até 5 páginas) OU LP + Sistema Web',
+      'Sistemas: Cardápio Digital sem comissão, Catálogo ou Agendamento 24h',
+      'Pixel Meta, Google Tag Manager e SEO local estruturado',
+      '1º ano de domínio .com.br + hospedagem + código no seu nome',
+      'Manual rápido de edição + 30 dias de suporte pós-publicação',
+      'Entrega garantida em contrato em até 10 dias úteis',
     ],
-    ctaLabel: 'Quero LP + Sistema',
-    selectValue: 'LP + Sistema de Conversão — R$ 1.690',
-  },
-  {
-    badge: 'Autoridade completa',
-    name: 'Site Institucional Completo',
-    price: 'R$ 2.490',
-    billing: 'pagamento único · estrutura completa',
-    description: 'Para clínicas, escritórios e empresas consolidadas que precisam apresentar portfólio, equipe e múltiplos serviços com autoridade.',
-    featured: false,
-    items: [
-      'Site multi-páginas sob medida (até 5 páginas completas)',
-      '1 Landing Page dedicada para campanhas de tráfego pago',
-      'SEO local estruturado (Schema + otimização Google)',
-      'Pixel Meta, Google Tag Manager e rastreamento de cliques',
-      'Domínio .com.br (1º ano), hospedagem e código no seu nome',
-      '60 dias de acompanhamento e ajustes pós-lançamento',
-    ],
-    ctaLabel: 'Quero Site Institucional',
-    selectValue: 'Site Institucional Completo — R$ 2.490',
+    ctaLabel: 'Quero Institucional ou Sistema',
+    selectValue: 'Institucional ou Sistema Web — R$ 1.190',
   },
 ];
 
@@ -191,7 +191,7 @@ const faqs = [
 export default function Home() {
   const [formData, setFormData] = useState({
     nome: '',
-    servico: 'LP Express 7 Dias — R$ 990',
+    servico: 'LP Express 7 Dias (Completa) — R$ 790',
     anuncia: 'Já rodo anúncios (Meta/Google Ads)',
     mensagem: '',
   });
@@ -249,9 +249,9 @@ export default function Home() {
           />
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-blue-50 text-xs font-mono font-bold uppercase tracking-widest mb-6">
-            <span>Entrega em 7 dias úteis</span>
+            <span>A partir de R$ 490</span>
             <span>·</span>
-            <span>R$ 990 fechados</span>
+            <span>Entrega em 5 a 7 dias</span>
             <span>·</span>
             <span>Sem mensalidade</span>
           </div>
@@ -263,7 +263,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base md:text-xl text-blue-50 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-md mb-10">
-            Sua landing page em Next.js pronta em 7 dias úteis com copy, Pixel/GTM e domínio no seu nome. Você manda um áudio de 10 minutos e só paga 50% depois de aprovar o visual.
+            Landing pages e sites em Next.js com preço fechado de R$ 490 a R$ 1.190, sem mensalidade obrigatória e 100% no seu nome. Você só paga 50% depois de aprovar o visual.
           </p>
 
           <div className="flex flex-col items-center gap-5 relative z-30 mb-14">
@@ -466,9 +466,9 @@ export default function Home() {
             onChange={(event) => setFormData({ ...formData, servico: event.target.value })}
             required
           >
-            <option>LP Express 7 Dias — R$ 990</option>
-            <option>LP + Sistema de Conversão — R$ 1.690</option>
-            <option>Site Institucional Completo — R$ 2.490</option>
+            <option>LP Essencial — R$ 490</option>
+            <option>LP Express 7 Dias (Completa) — R$ 790</option>
+            <option>Institucional ou Sistema Web — R$ 1.190</option>
             <option>Projeto Personalizado — Sob análise</option>
           </select>
 
