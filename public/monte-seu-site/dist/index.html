@@ -225,8 +225,8 @@ const PACKAGES = {
       'Visual profissional adaptado à sua marca',
       'Botão WhatsApp com mensagem pré-pronta',
       'Carregamento rápido no 4G',
-      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
-      'Manual rápido de edição + 30 dias de suporte'
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes inclusos'
     ]
   },
   lpExpress: {
@@ -243,8 +243,8 @@ const PACKAGES = {
       'Design exclusivo de alto padrão + WhatsApp rastreado',
       'Kit Rastreamento: Pixel Meta + Google Tag Manager',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
-      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
-      'Manual rápido de edição + 30 dias de suporte'
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes inclusos'
     ]
   },
   lojaCatalogo: {
@@ -261,7 +261,7 @@ const PACKAGES = {
       'Painel administrativo próprio para gerenciar itens e estoque',
       'Carrinho de compras com pedido pronto direto no seu WhatsApp',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
-      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
       'Sem mensalidade obrigatória + 30 dias de suporte'
     ]
   },
@@ -279,8 +279,8 @@ const PACKAGES = {
       'Cardápio sem comissão, Catálogo Interativo ou Agendamento 24h',
       'Pixel Meta + Google Tag Manager + SEO local estruturado',
       '1º ano de domínio .com.br no seu CPF/CNPJ',
-      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
-      'Manual rápido + 30 dias de suporte pós-publicação'
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes pós-publicação'
     ]
   },
   personalizado: {
@@ -293,8 +293,8 @@ const PACKAGES = {
     support: 'Suporte sob medida incluso',
     included: [
       'Escopo fechado e transparente antes de começar',
-      'Arquitetura moderna em Next.js hospedada no Netlify',
-      'Propriedade 100% no nome da sua empresa',
+      'Arquitetura moderna em Next.js hospedada no Netlify ou Cloudflare',
+      'Domínio e hospedagem no nome da sua empresa (código licenciado em contrato)',
       'Atendimento direto com o desenvolvedor'
     ]
   }
@@ -438,7 +438,7 @@ function renderStep1() {
     '<div class="included-box"><div class="included-title">✓ Já incluso sem custo extra</div><div class="included-grid">' + includedHtml + '</div></div>' +
     systemBlock +
     '<div class="section-label">Opcionais (marque apenas se quiser)</div>' +
-    '<p class="section-hint">Lembrando: não há mensalidade obrigatória. Depois dos 30 dias inclusos, você pode editar sozinho com o manual ou pedir ajustes avulsos por R$ 149.</p>' +
+    '<p class="section-hint">Lembrando: não há mensalidade obrigatória. Depois dos 30 dias inclusos, você pode contratar ajustes técnicos avulsos por R$ 149 ou manutenção opcional.</p>' +
     '<div class="feature-grid">' + addonsHtml + '</div>' +
   '</div>';
 }
@@ -452,7 +452,7 @@ function renderStep2() {
     '<div class="guarantee-strip">' +
       '<div class="guarantee-pill"><strong>50/50 ou integral</strong>Pague 50% só após aprovar o visual + 50% na entrega, ou integral se preferir.</div>' +
       '<div class="guarantee-pill"><strong>Contrato e NF opcionais</strong>Emitimos contrato de prestação e Nota Fiscal se você ou sua empresa precisarem.</div>' +
-      '<div class="guarantee-pill"><strong>100% no seu nome</strong>Hospedagem gratuita no Netlify, domínio .com.br e código-fonte seus desde o dia 1.</div>' +
+      '<div class="guarantee-pill"><strong>Domínio e hospedagem seus</strong>Domínio .com.br e hospedagem (Netlify ou Cloudflare) no seu nome. Código licenciado em contrato pela PageMaster.</div>' +
     '</div>' +
     '<div class="form-row">' +
       '<div class="form-group"><label class="form-label">Seu nome *</label><input class="form-input" type="text" placeholder="Como posso te chamar?" value="' + esc(state.nome) + '" oninput="state.nome=this.value" /></div>' +

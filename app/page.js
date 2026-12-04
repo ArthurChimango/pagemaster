@@ -15,7 +15,7 @@ const packages = [
       'Visual profissional adaptado à sua marca (zero cara de amador)',
       'Botão WhatsApp com mensagem pré-pronta + carregamento rápido no 4G',
       'Você envia os textos base e fotos; eu organizo e publico',
-      'Hospedagem gratuita no Netlify + código-fonte 100% no seu nome',
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
       'Entrega em até 5 dias úteis + 30 dias de suporte para ajustes',
     ],
     ctaLabel: 'Quero a LP Essencial (HTML)',
@@ -33,8 +33,8 @@ const packages = [
       'Código moderno em Next.js: mais fácil de evoluir, SEO técnico e alta performance',
       'Design sob medida focado em conversão + todas as seções necessárias',
       'Kit Rastreamento: Pixel Meta + Google Tag Manager + WhatsApp rastreado',
-      '1º ano de domínio .com.br + hospedagem Netlify + código no seu nome',
-      '30 dias de suporte inclusos + manual rápido de edição',
+      '1º ano de domínio .com.br + hospedagem Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes inclusos pós-publicação',
     ],
     ctaLabel: 'Quero a LP Express (Next.js)',
     selectValue: 'LP Express 7 Dias (Next.js) — R$ 790',
@@ -51,7 +51,7 @@ const packages = [
       'Painel administrativo próprio para cadastrar, editar e pausar itens',
       'Modelo base (R$ 950): carrinho com pedido pronto direto no seu WhatsApp',
       'Opcional (+R$ 350 → R$ 1.300): checkout com pagamento direto no site (PIX/cartão)',
-      'Hospedagem no Netlify + 1º ano de domínio .com.br + código no seu nome',
+      'Hospedagem no Netlify ou Cloudflare + 1º ano de domínio .com.br no seu nome',
       'Sem mensalidade obrigatória + 30 dias de suporte pós-entrega',
     ],
     ctaLabel: 'Quero minha Loja Online',
@@ -68,8 +68,8 @@ const packages = [
       'Site Institucional (até 5 páginas) OU LP + Sistema Web em Next.js',
       'Sistemas: Cardápio Digital sem comissão ou Agendamento Online 24h',
       'Pixel Meta, Google Tag Manager e SEO local estruturado',
-      '1º ano de domínio .com.br + hospedagem Netlify + código no seu nome',
-      'Manual rápido de edição + 30 dias de suporte pós-publicação',
+      '1º ano de domínio .com.br + hospedagem Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes pós-publicação',
       'Entrega em até 10 dias úteis (contrato e NF opcionais)',
     ],
     ctaLabel: 'Quero Institucional ou Sistema',
@@ -90,8 +90,8 @@ const steps = [
   },
   {
     number: '03',
-    title: 'No ar no Netlify em 5 a 7 dias úteis',
-    description: 'Publico no seu domínio .com.br hospedado no Netlify com Pixel/GTM e botão de WhatsApp testados. Domínio, hospedagem e código ficam 100% no seu nome.',
+    title: 'No ar no Netlify ou Cloudflare em 5 a 7 dias úteis',
+    description: 'Publico no seu domínio .com.br hospedado no Netlify ou Cloudflare com Pixel/GTM e botão de WhatsApp testados. Domínio e hospedagem ficam no seu nome, com licença de uso exclusiva do projeto.',
   },
 ];
 
@@ -107,14 +107,14 @@ const guarantees = [
     description: 'Ofereço contrato de prestação de serviços (com prazo de 5 a 7 dias úteis) e emissão de Nota Fiscal de forma opcional, conforme a necessidade da sua empresa.',
   },
   {
-    kicker: 'Zero prisão',
-    title: 'Netlify, domínio e código seus',
-    description: 'Seu site roda com hospedagem gratuita no Netlify na sua conta, domínio no seu CPF/CNPJ e código-fonte entregue a você desde o dia 1.',
+    kicker: 'Domínio e hospedagem seus',
+    title: 'Netlify ou Cloudflare no seu nome',
+    description: 'Domínio .com.br registrado no seu CPF/CNPJ e hospedagem gratuita na sua conta do Netlify ou Cloudflare. A estrutura do código é propriedade intelectual da PageMaster, licenciada para uso do seu negócio em contrato.',
   },
   {
     kicker: 'Transparência no dia 31',
     title: 'Sem mensalidade obrigatória',
-    description: '30 dias de suporte inclusos + manual para editar textos sozinho. Depois disso, ajuste avulso fixo (R$ 149) ou manutenção opcional (R$ 199/mês).',
+    description: '30 dias de suporte inclusos (e painel admin nas lojas). Depois disso, ajuste avulso fixo (R$ 149) ou manutenção opcional (R$ 199/mês).',
   },
 ];
 
@@ -190,11 +190,11 @@ const faqs = [
   },
   {
     question: 'E depois dos 30 dias de suporte? Fico na mão se precisar mudar algo?',
-    answer: 'Não. Você recebe um manual prático para alterar textos e ofertas quando quiser, sem depender de ninguém. Se preferir que eu faça alterações depois dos 30 dias, a regra é 100% transparente: R$ 149 por rodada avulsa de ajustes ou plano opcional de manutenção contínua por R$ 199/mês (sem fidelidade).',
+    answer: 'Não. Nas lojas e sistemas com painel administrativo, você gerencia seus produtos e conteúdos sozinho. Para alterações técnicas ou atualizações depois dos 30 dias, a regra é 100% transparente: R$ 149 por rodada avulsa de ajustes ou plano opcional de manutenção contínua por R$ 199/mês (sem fidelidade).',
   },
   {
     question: 'O domínio, a hospedagem e o código ficam no meu nome?',
-    answer: 'Sim, 100%. O domínio .com.br é registrado diretamente no seu CPF/CNPJ no Registro.br, a hospedagem roda na sua própria conta gratuita do Netlify e o código-fonte é entregue a você. Sem prisão e sem taxa surpresa.',
+    answer: 'O domínio .com.br (Registro.br) e a conta de hospedagem (Netlify ou Cloudflare) ficam 100% no seu nome/CPF/CNPJ. Já o código-fonte e a estrutura técnica desenvolvida são de propriedade intelectual da PageMaster, licenciados para uso exclusivo do seu negócio conforme contrato — modificações técnicas devem ser feitas pela PageMaster ou mediante autorização.',
   },
   {
     question: 'Você emite Nota Fiscal e faz contrato? Como funciona o pagamento?',
@@ -206,7 +206,7 @@ const faqs = [
   },
   {
     question: 'Por que investir em uma landing page se já uso Linktree ou posso tentar no Wix?',
-    answer: 'Se você anuncia no Meta ou Google Ads, cada segundo de carregamento no 4G custa cliques perdidos. Páginas em HTML limpo ou Next.js hospedadas no Netlify carregam muito mais rápido, passam autoridade imediata, filtram curiosos e vêm com Pixel Meta + Google Tag Manager configurados para o algoritmo otimizar suas campanhas.',
+    answer: 'Se você anuncia no Meta ou Google Ads, cada segundo de carregamento no 4G custa cliques perdidos. Páginas em HTML limpo ou Next.js hospedadas no Netlify ou Cloudflare carregam muito mais rápido, passam autoridade imediata, filtram curiosos e vêm com Pixel Meta + Google Tag Manager configurados para o algoritmo otimizar suas campanhas.',
   },
 ];
 
@@ -285,7 +285,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base md:text-xl text-blue-50 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-md mb-10">
-            Landing pages, sites e lojas online em HTML ou Next.js hospedados no Netlify, a partir de R$ 490 — sem mensalidade obrigatória e 100% no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
+            Landing pages, sites e lojas online em HTML ou Next.js hospedados no Netlify ou Cloudflare, a partir de R$ 490 — sem mensalidade obrigatória, com domínio e hospedagem no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
           </p>
 
           <div className="flex flex-col items-center gap-5 relative z-30 mb-14">
@@ -369,7 +369,7 @@ export default function Home() {
           <p className="eyebrow">Preço transparente · sem surpresa</p>
           <h2>Pacotes fechados, sem micro-adicionais escondidos.</h2>
           <p className="pricing-lead">
-            Esqueça cobranças separadas por texto, botão ou pixel. Todo projeto já sai completo, rápido no celular e 100% no seu nome.
+            Esqueça cobranças separadas por texto, botão ou pixel. Todo projeto já sai completo, rápido no celular e com domínio e hospedagem no seu nome.
           </p>
         </div>
 
@@ -399,7 +399,7 @@ export default function Home() {
 
         <div className="pricing-footnote">
           <div>
-            <strong>Transparência após os 30 dias inclusos:</strong> sem mensalidade obrigatória. Você recebe manual para editar sozinho ou, quando precisar, contrata ajuste avulso fixo (<strong>R$ 149</strong>) ou manutenção contínua opcional (<strong>R$ 199/mês</strong>, sem fidelidade).
+            <strong>Transparência após os 30 dias inclusos:</strong> sem mensalidade obrigatória. Quando precisar de ajustes técnicos, você contrata rodada avulsa fixa (<strong>R$ 149</strong>) ou manutenção contínua opcional (<strong>R$ 199/mês</strong>, sem fidelidade). A estrutura do código permanece sob propriedade intelectual da PageMaster, licenciada para seu negócio em contrato.
           </div>
           <a href="/monte-seu-site/index.html" className="pricing-footnote-link">
             Personalizar no Monte seu Site ↗

@@ -32,7 +32,7 @@ const spaceMono = Space_Mono({
 
 export const metadata = {
   title: "PageMaster | Sites, Landing Pages e Lojas Online · Sem Mensalidade",
-  description: "Landing pages a partir de R$ 490, Loja Catálogo com painel admin por R$ 950 (ou R$ 1.300 com pagamento no site) e sites em Next.js no Netlify, sem mensalidade obrigatória.",
+  description: "Landing pages a partir de R$ 490, Loja Catálogo com painel admin por R$ 950 (ou R$ 1.300 com pagamento no site) e sites em Next.js no Netlify ou Cloudflare, sem mensalidade obrigatória.",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
