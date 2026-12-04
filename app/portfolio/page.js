@@ -8,11 +8,11 @@ const portfolioItems = [
         id: 7,
         title: "Ecossistema IsaBlack",
         category: "b2b",
-        categoryLabel: "Site Institucional — Arquitetura, Mídia & Ensino",
+        categoryLabel: "Site Institucional (Arquitetura, Mídia e Ensino)",
         badge: "Cliente Real",
         image: "/assets/images/isablack.jpg",
         link: "https://www.isablack.com.br/",
-        description: "Ecossistema institucional que reúne arquitetura, mídia, conteúdo e ensino em uma experiência editorial."
+        description: "Site institucional que reúne arquitetura, mídia, conteúdo e ensino em um só lugar."
     },
     {
         id: 8,
@@ -22,27 +22,27 @@ const portfolioItems = [
         badge: "Cliente Real",
         image: "/assets/images/dr-marcio-irber.jpg",
         link: "https://drmarcioirber.com.br/",
-        description: "Landing page médica focada em autoridade profissional, serviços e agendamento de consultas."
+        description: "Landing page médica focada em serviços e agendamento de consultas pelo celular."
     },
     {
         id: 1,
         title: "Carlos Alberto Arquitetura",
         category: "b2b",
-        categoryLabel: "Site Institucional — Arquitetura",
+        categoryLabel: "Site Institucional (Arquitetura)",
         badge: "Cliente Real",
         image: "/assets/images/carlos-alberto.jpg",
         link: "https://carlosalbertoarquitetura.com.br",
-        description: "Site institucional desenvolvido para apresentar o portfólio e os projetos do escritório de arquitetura."
+        description: "Site institucional feito para exibir o portfólio e os projetos do escritório."
     },
     {
         id: 2,
         title: "CR Buffet",
         category: "gastronomia",
-        categoryLabel: "Institucional & Cardápio Online",
+        categoryLabel: "Institucional e Cardápio Online",
         badge: "Cliente Real",
         image: "/assets/images/cr-buffet.jpg",
         link: "https://crbuffet.com.br",
-        description: "Site institucional completo sobre o buffet integrado com cardápio online interativo."
+        description: "Site institucional do buffet integrado a um cardápio online fácil de consultar."
     },
     {
         id: 3,
@@ -52,37 +52,17 @@ const portfolioItems = [
         badge: "Cliente Real",
         image: "/assets/images/ecap-jr.jpg",
         link: "https://ecapjr.com.br",
-        description: "Landing page institucional desenvolvida para a Empresa Júnior Ecap Jr."
+        description: "Landing page institucional feita para a empresa júnior Ecap Jr."
     },
     {
         id: 4,
-        title: "Catálogo Interativo — Casa Pronta Udi",
+        title: "Casa Pronta Udi",
         category: "varejo",
-        categoryLabel: "Lojas & Varejo (Casa Pronta Udi)",
-        badge: "Casa Pronta Udi",
+        categoryLabel: "Catálogo Digital (Móveis Planejados)",
+        badge: "Cliente Real",
         image: "/assets/images/casa-pronta-udi.jpg",
         link: "https://casaprontaudia.com.br/",
-        description: "Catálogo digital interativo desenvolvido sob medida para a empresa Casa Pronta Udi."
-    },
-    {
-        id: 5,
-        title: "Agenda Automática 24h",
-        category: "saude",
-        categoryLabel: "Sistema de Agendamento",
-        badge: "Sistema Web",
-        image: "/assets/images/agenda-automatica.jpg",
-        link: "/agendamento",
-        description: "Sistema de agendamento online automático 24h para serviços e consultas."
-    },
-    {
-        id: 6,
-        title: "Cardápio Digital & Delivery",
-        category: "gastronomia",
-        categoryLabel: "Gastronomia & Delivery",
-        badge: "Cardápio Online",
-        image: "/assets/images/cardapio-digital.jpg",
-        link: "/catalogo",
-        description: "Plataforma de cardápio digital interativo integrado ao WhatsApp sem comissões."
+        description: "Catálogo digital sob medida feito para a Casa Pronta Udi."
     }
 ];
 
@@ -97,7 +77,7 @@ export default function Portfolio() {
         { key: "gastronomia", label: "Gastronomia" },
         { key: "b2b", label: "B2B & Arquitetura" },
         { key: "varejo", label: "Varejo & Catálogos" },
-        { key: "saude", label: "Agendamento" }
+        { key: "saude", label: "Saúde" }
     ];
 
     const filteredItems = portfolioItems.filter(item => {

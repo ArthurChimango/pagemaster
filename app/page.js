@@ -2,96 +2,98 @@
 
 import { useState } from 'react';
 
+const WHATSAPP_URL = 'https://wa.me/553499778403?text=' + encodeURIComponent('Olá, PageMaster! Vim pelo site e quero conversar sobre um projeto.');
+
 const packages = [
   {
-    badge: 'Entrada enxuta · HTML puro · 5 dias',
+    badge: 'HTML puro · até 5 dias úteis',
     name: 'LP Essencial (HTML)',
     price: 'R$ 490',
-    billing: 'pagamento único (50/50 ou integral) · sem mensalidade',
-    description: 'Opção mais econômica em HTML puro: leve, rápida e direta ao ponto para quem quer colocar 1 oferta profissional no ar sem gastar muito.',
+    billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
+    description: 'A opção mais acessível para colocar uma oferta direta no ar com carregamento leve no celular.',
     featured: false,
     items: [
-      'Landing page leve em HTML puro (até 4 seções de conversão)',
-      'Visual profissional adaptado à sua marca (zero cara de amador)',
-      'Botão WhatsApp com mensagem pré-pronta + carregamento rápido no 4G',
-      'Você envia os textos base e fotos; eu organizo e publico',
+      'Landing page em HTML puro com até 4 seções',
+      'Visual adaptado às cores e identidade da sua marca',
+      'Botão de WhatsApp com mensagem pronta para o cliente enviar',
+      'Você manda os textos base e fotos; eu organizo e publico',
       'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
-      'Entrega em até 5 dias úteis + 30 dias de suporte para ajustes',
+      'Entrega em até 5 dias úteis e 30 dias de suporte para ajustes',
     ],
-    ctaLabel: 'Quero a LP Essencial (HTML)',
-    selectValue: 'LP Essencial (HTML) — R$ 490',
+    ctaLabel: 'Escolher LP Essencial',
+    selectValue: 'LP Essencial (HTML) - R$ 490',
   },
   {
     badge: 'Mais escolhido · Next.js · 6 vagas/mês',
     name: 'LP Express 7 Dias (Next.js)',
     price: 'R$ 790',
-    billing: 'pagamento único (50/50 ou integral) · chave na mão',
-    description: 'Estrutura moderna em Next.js pronta para escalar e anunciar no Meta/Google Ads — com copy escrita por nós a partir de um áudio de 10 min.',
+    billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
+    description: 'Feita em Next.js para quem anuncia no Google ou Meta Ads e prefere mandar um áudio em vez de escrever os textos.',
     featured: true,
     items: [
-      'Briefing por áudio de 10 min no WhatsApp (nós escrevemos toda a copy)',
-      'Código moderno em Next.js: mais fácil de evoluir, SEO técnico e alta performance',
-      'Design sob medida focado em conversão + todas as seções necessárias',
-      'Kit Rastreamento: Pixel Meta + Google Tag Manager + WhatsApp rastreado',
-      '1º ano de domínio .com.br + hospedagem Netlify ou Cloudflare no seu nome',
-      '30 dias de suporte e ajustes inclusos pós-publicação',
+      'Você manda um áudio de 10 minutos no WhatsApp e eu escrevo os textos',
+      'Estrutura em Next.js, preparada para SEO e futuras expansões',
+      'Design sob medida com as seções necessárias para sua oferta',
+      'Pixel Meta, Google Tag Manager e rastreamento de cliques no WhatsApp',
+      '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
+      'Entrega em até 7 dias úteis e 30 dias de suporte após publicar',
     ],
-    ctaLabel: 'Quero a LP Express (Next.js)',
-    selectValue: 'LP Express 7 Dias (Next.js) — R$ 790',
+    ctaLabel: 'Escolher LP Express',
+    selectValue: 'LP Express 7 Dias (Next.js) - R$ 790',
   },
   {
     badge: 'Loja Online · Painel Admin',
     name: 'Loja Catálogo / Online',
     price: 'R$ 950',
-    billing: 'modelo base (WhatsApp) · ou R$ 1.300 com pagamento direto no site',
-    description: 'Sua loja virtual completa com todos os seus produtos e painel administrativo — venda direto pelo WhatsApp sem comissão ou com pagamento online integrado.',
+    billing: 'Modelo base (WhatsApp). Com pagamento direto no site: R$ 1.300.',
+    description: 'Loja com todos os seus produtos e painel administrativo próprio. Venda pelo WhatsApp sem comissão ou com pagamento online.',
     featured: false,
     items: [
       'Todos os seus produtos organizados com fotos, preços e categorias',
-      'Painel administrativo próprio para cadastrar, editar e pausar itens',
-      'Modelo base (R$ 950): carrinho com pedido pronto direto no seu WhatsApp',
-      'Opcional (+R$ 350 → R$ 1.300): checkout com pagamento direto no site (PIX/cartão)',
-      'Hospedagem no Netlify ou Cloudflare + 1º ano de domínio .com.br no seu nome',
-      'Sem mensalidade obrigatória + 30 dias de suporte pós-entrega',
+      'Painel administrativo para você cadastrar, editar e pausar itens',
+      'Modelo base (R$ 950): carrinho envia o pedido pronto no seu WhatsApp',
+      'Upgrade opcional (R$ 1.300 total): checkout com pagamento direto no site (PIX e cartão)',
+      '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
+      'Sem mensalidade obrigatória e 30 dias de suporte pós-entrega',
     ],
-    ctaLabel: 'Quero minha Loja Online',
-    selectValue: 'Loja Catálogo (Painel Admin + WhatsApp) — R$ 950',
+    ctaLabel: 'Escolher Loja Online',
+    selectValue: 'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
   },
   {
     badge: 'Site Completo ou Sistema · Next.js',
     name: 'Institucional ou Sistema Web',
     price: 'R$ 1.190',
-    billing: 'pagamento único (50/50 ou integral) · sem comissão',
-    description: 'Em Next.js para máxima flexibilidade: escolha entre Site Institucional (até 5 páginas) ou página com Cardápio Digital ou Agendamento 24h.',
+    billing: 'Pagamento único (50/50 ou integral). Sem comissão.',
+    description: 'Site institucional com até 5 páginas ou página com cardápio digital ou agendamento online em Next.js.',
     featured: false,
     items: [
-      'Site Institucional (até 5 páginas) OU LP + Sistema Web em Next.js',
-      'Sistemas: Cardápio Digital sem comissão ou Agendamento Online 24h',
-      'Pixel Meta, Google Tag Manager e SEO local estruturado',
-      '1º ano de domínio .com.br + hospedagem Netlify ou Cloudflare no seu nome',
-      '30 dias de suporte e ajustes pós-publicação',
-      'Entrega em até 10 dias úteis (contrato e NF opcionais)',
+      'Site institucional (até 5 páginas) ou LP com sistema web',
+      'Opções de sistema: cardápio digital ou agendamento online 24h',
+      'Pixel Meta, Google Tag Manager e SEO local configurados',
+      '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
+      'Entrega em até 10 dias úteis (contrato e Nota Fiscal opcionais)',
+      '30 dias de suporte e ajustes após a publicação',
     ],
-    ctaLabel: 'Quero Institucional ou Sistema',
-    selectValue: 'Institucional ou Sistema Web — R$ 1.190',
+    ctaLabel: 'Escolher Institucional ou Sistema',
+    selectValue: 'Institucional ou Sistema Web - R$ 1.190',
   },
 ];
 
 const steps = [
   {
     number: '01',
-    title: 'Você manda um áudio de 10 minutos',
-    description: 'Sem formulários gigantes. Você explica seu negócio pelo WhatsApp, escolhe se prefere HTML puro (enxuto) ou Next.js (completo) e eu cuido da estrutura e do design.',
+    title: 'Você conta o que vende em um áudio de 10 minutos',
+    description: 'Sem formulários longos. Você explica seu negócio no WhatsApp, escolhe o pacote e eu cuido da estrutura e do visual.',
   },
   {
     number: '02',
-    title: 'Aprova o visual e escolhe como pagar',
-    description: 'Você vê a prévia visual do seu projeto. Pode pagar 50% só após aprovar o layout + 50% na entrega, ou fazer o pagamento completo de uma vez se preferir.',
+    title: 'Você aprova a prévia e escolhe como pagar',
+    description: 'Eu monto a prévia do projeto para você revisar. Você escolhe pagar 50% após aprovar o visual e 50% na entrega, ou fazer o pagamento integral.',
   },
   {
     number: '03',
-    title: 'No ar no Netlify ou Cloudflare em 5 a 7 dias úteis',
-    description: 'Publico no seu domínio .com.br hospedado no Netlify ou Cloudflare com Pixel/GTM e botão de WhatsApp testados. Domínio e hospedagem ficam no seu nome, com licença de uso exclusiva do projeto.',
+    title: 'Site publicado no Netlify ou Cloudflare em 5 a 7 dias úteis',
+    description: 'Eu configuro o domínio .com.br, a hospedagem na sua conta e os testes no celular. Seu site entra no ar pronto para receber contatos.',
   },
 ];
 
@@ -99,22 +101,22 @@ const guarantees = [
   {
     kicker: 'Pagamento flexível',
     title: '50/50 após prévia ou integral',
-    description: 'Você escolhe: paga 50% só depois de aprovar o visual + 50% na entrega, ou faz o pagamento completo de uma vez. Sem surpresas.',
+    description: 'Você decide: paga metade só depois de aprovar o visual e o restante na entrega, ou quita de uma vez.',
   },
   {
     kicker: 'Formalização opcional',
-    title: 'Contrato e Nota Fiscal se quiser',
-    description: 'Ofereço contrato de prestação de serviços (com prazo de 5 a 7 dias úteis) e emissão de Nota Fiscal de forma opcional, conforme a necessidade da sua empresa.',
+    title: 'Contrato e Nota Fiscal se precisar',
+    description: 'Faço contrato de prestação de serviços e emito Nota Fiscal sempre que você ou sua empresa precisarem.',
   },
   {
     kicker: 'Domínio e hospedagem seus',
     title: 'Netlify ou Cloudflare no seu nome',
-    description: 'Domínio .com.br registrado no seu CPF/CNPJ e hospedagem gratuita na sua conta do Netlify ou Cloudflare. A estrutura do código é propriedade intelectual da PageMaster, licenciada para uso do seu negócio em contrato.',
+    description: 'O domínio .com.br fica no seu CPF/CNPJ e a hospedagem na sua conta. A estrutura do código é propriedade intelectual da PageMaster, licenciada para uso do seu negócio em contrato.',
   },
   {
-    kicker: 'Transparência no dia 31',
-    title: 'Sem mensalidade obrigatória',
-    description: '30 dias de suporte inclusos (e painel admin nas lojas). Depois disso, ajuste avulso fixo (R$ 149) ou manutenção opcional (R$ 199/mês).',
+    kicker: 'Sem mensalidade obrigatória',
+    title: 'Regras claras após 30 dias',
+    description: 'Você tem 30 dias de suporte inclusos (e painel admin nas lojas). Depois disso, ajustes avulsos custam R$ 149 ou R$ 199/mês no plano opcional.',
   },
 ];
 
@@ -122,7 +124,7 @@ const projects = [
   {
     title: 'Ecossistema IsaBlack',
     category: 'Site institucional',
-    description: 'Arquitetura, mídia, conteúdo e ensino reunidos em uma experiência digital editorial.',
+    description: 'Arquitetura, mídia, conteúdo e ensino reunidos em um único endereço.',
     image: '/assets/images/isablack.jpg',
     href: 'https://www.isablack.com.br/',
     featured: true,
@@ -130,7 +132,7 @@ const projects = [
   {
     title: 'Dr. Marcio Irber',
     category: 'Landing page médica',
-    description: 'Autoridade profissional, serviços e agendamento organizados em uma jornada simples.',
+    description: 'Apresentação médica, serviços e agendamento direto pelo celular.',
     image: '/assets/images/dr-marcio-irber.jpg',
     href: 'https://drmarcioirber.com.br/',
     featured: true,
@@ -138,7 +140,7 @@ const projects = [
   {
     title: 'Carlos Alberto Arquitetura',
     category: 'Site institucional',
-    description: 'Portfólio de arquitetura apresentado com foco visual e navegação objetiva.',
+    description: 'Portfólio de arquitetura com foco nas fotos dos projetos e contato rápido.',
     image: '/assets/images/carlos-alberto.jpg',
     href: 'https://carlosalbertoarquitetura.com.br',
   },
@@ -152,68 +154,54 @@ const projects = [
   {
     title: 'Ecap Jr',
     category: 'Landing page institucional',
-    description: 'Página institucional para comunicar serviços, equipe e posicionamento da empresa júnior.',
+    description: 'Página institucional para apresentar serviços e equipe da empresa júnior.',
     image: '/assets/images/ecap-jr.jpg',
     href: 'https://ecapjr.com.br',
   },
   {
     title: 'Casa Pronta Udi',
     category: 'Catálogo interativo',
-    description: 'Catálogo digital sob medida para apresentar produtos e gerar pedidos com menos atrito.',
+    description: 'Catálogo digital de móveis planejados feito para gerar pedidos de orçamento.',
     image: '/assets/images/casa-pronta-udi.jpg',
     href: 'https://casaprontaudia.com.br/',
-  },
-  {
-    title: 'Agenda Automática',
-    category: 'Simulador · Agendamento',
-    description: 'Fluxo de agendamento online disponível 24 horas para serviços e consultas.',
-    image: '/assets/images/agenda-automatica.jpg',
-    href: '/agendamento',
-  },
-  {
-    title: 'Cardápio Digital',
-    category: 'Simulador · Delivery direto',
-    description: 'Cardápio interativo integrado ao WhatsApp, sem comissão por pedido.',
-    image: '/assets/images/cardapio-digital.jpg',
-    href: '/catalogo',
   },
 ];
 
 const faqs = [
   {
-    question: 'Qual a diferença entre o site em HTML puro (R$ 490) e em Next.js (R$ 790+)?',
-    answer: 'O HTML puro é mais barato, leve e ideal para uma landing page direta de 1 oferta que não precisa de recursos complexos. Já o Next.js é uma tecnologia mais moderna e escalável: permite SEO técnico avançado, otimização automática de imagens/velocidade, múltiplas páginas e evolução futura para sistemas (cardápio, catálogo, agendamento) sem precisar refazer o site do zero.',
+    question: 'Qual a diferença entre HTML puro (R$ 490) e Next.js (R$ 790+)?',
+    answer: 'O HTML puro custa menos e resolve bem uma landing page simples de uma única oferta. O Next.js é uma base moderna que facilita SEO técnico, otimização de carregamento e crescimento futuro para várias páginas, loja ou sistemas sem precisar refazer o projeto.',
   },
   {
-    question: 'Como funciona a Loja Catálogo (R$ 950) vs. Loja com Pagamento no Site (R$ 1.300)?',
-    answer: 'Nos dois formatos você recebe sua loja completa com todos os seus produtos e um painel administrativo para gerenciar tudo sozinho (sem mensalidade obrigatória). No modelo base (R$ 950), o cliente monta o carrinho e finaliza enviando o pedido pronto direto para o seu WhatsApp. Se você quiser que o cliente pague direto no site (PIX ou cartão), eu faço toda a configuração do checkout online e o pacote completo sai por R$ 1.300.',
+    question: 'Como funciona a Loja Catálogo (R$ 950) e a Loja com Pagamento no Site (R$ 1.300)?',
+    answer: 'Nos dois modelos você recebe a loja com todos os seus produtos e um painel administrativo para cadastrar e editar itens sozinho. No modelo base (R$ 950), o carrinho envia o pedido pronto no seu WhatsApp. Se você quiser receber PIX e cartão direto no site, eu configuro o checkout online e tudo sai por R$ 1.300.',
   },
   {
-    question: 'E depois dos 30 dias de suporte? Fico na mão se precisar mudar algo?',
-    answer: 'Não. Nas lojas e sistemas com painel administrativo, você gerencia seus produtos e conteúdos sozinho. Para alterações técnicas ou atualizações depois dos 30 dias, a regra é 100% transparente: R$ 149 por rodada avulsa de ajustes ou plano opcional de manutenção contínua por R$ 199/mês (sem fidelidade).',
+    question: 'E depois dos 30 dias de suporte? Como faço alterações?',
+    answer: 'Nas lojas e sistemas com painel administrativo, você atualiza produtos e preços sozinho. Quando precisar de mudanças técnicas na página após os 30 dias, você pode contratar uma rodada avulsa por R$ 149 ou optar pelo plano de manutenção mensal de R$ 199 (sem fidelidade).',
   },
   {
     question: 'O domínio, a hospedagem e o código ficam no meu nome?',
-    answer: 'O domínio .com.br (Registro.br) e a conta de hospedagem (Netlify ou Cloudflare) ficam 100% no seu nome/CPF/CNPJ. Já o código-fonte e a estrutura técnica desenvolvida são de propriedade intelectual da PageMaster, licenciados para uso exclusivo do seu negócio conforme contrato — modificações técnicas devem ser feitas pela PageMaster ou mediante autorização.',
+    answer: 'O domínio .com.br (Registro.br) e a hospedagem (Netlify ou Cloudflare) ficam no seu nome e CPF/CNPJ. O código-fonte e a estrutura técnica pertencem legalmente à PageMaster e são licenciados para uso exclusivo da sua empresa conforme contrato. Alterações no código devem ser feitas pela PageMaster ou com autorização prévia.',
   },
   {
     question: 'Você emite Nota Fiscal e faz contrato? Como funciona o pagamento?',
-    answer: 'Sim! Tanto o contrato de prestação de serviços quanto a emissão de Nota Fiscal são opcionais — se você ou sua empresa precisarem, emitimos sem problema. No pagamento, você escolhe entre 50% após aprovar a prévia visual + 50% na entrega, ou pagamento integral de uma vez.',
+    answer: 'Sim. Contrato de prestação de serviços e Nota Fiscal são opcionais e emitidos sempre que você precisar. No pagamento, você escolhe entre 50% após aprovar a prévia visual e 50% na entrega, ou pagamento integral.',
   },
   {
-    question: 'Quem escreve os textos da página? Eu não tenho tempo para isso.',
-    answer: 'Na LP Express (R$ 790) e no pacote Completo (R$ 1.190), eu escrevo tudo a partir de um áudio de 10 minutos que você manda no WhatsApp. Já na LP Essencial em HTML (R$ 490), você envia os textos base e fotos e eu organizo na página.',
+    question: 'Quem escreve os textos da página?',
+    answer: 'Na LP Express (R$ 790) e no pacote Institucional ou Sistema (R$ 1.190), eu escrevo os textos a partir de um áudio de 10 minutos que você envia no WhatsApp. Na LP Essencial em HTML (R$ 490), você envia os textos base e fotos e eu monto a página.',
   },
   {
-    question: 'Por que investir em uma landing page se já uso Linktree ou posso tentar no Wix?',
-    answer: 'Se você anuncia no Meta ou Google Ads, cada segundo de carregamento no 4G custa cliques perdidos. Páginas em HTML limpo ou Next.js hospedadas no Netlify ou Cloudflare carregam muito mais rápido, passam autoridade imediata, filtram curiosos e vêm com Pixel Meta + Google Tag Manager configurados para o algoritmo otimizar suas campanhas.',
+    question: 'Por que fazer uma landing page se eu já uso Linktree ou Wix?',
+    answer: 'Quem anuncia no Google ou Meta Ads perde cliques quando a página demora para abrir no 4G. Uma página em HTML limpo ou Next.js hospedada no Netlify ou Cloudflare abre rápido, passa mais confiança e já sai com Pixel Meta e Google Tag Manager configurados para medir seus contatos.',
   },
 ];
 
 export default function Home() {
   const [formData, setFormData] = useState({
     nome: '',
-    servico: 'LP Express 7 Dias (Next.js) — R$ 790',
+    servico: 'LP Express 7 Dias (Next.js) - R$ 790',
     anuncia: 'Já rodo anúncios (Meta/Google Ads)',
     mensagem: '',
   });
@@ -242,20 +230,25 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="PageMaster — início">
-          <span>P</span>M.
-        </a>
-        <nav aria-label="Navegação principal">
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#pacotes">Preços</a>
-          <a href="#portfolio">Portfólio</a>
-          <a href="#faq">Dúvidas</a>
-          <a className="nav-cta" href="#contato">Reservar vaga</a>
-        </nav>
+        <div className="site-header-inner">
+          <a className="brand" href="#top" aria-label="PageMaster, início">
+            <span>P</span>M.
+          </a>
+          <nav aria-label="Navegação principal">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#pacotes">Pacotes</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#faq">Dúvidas</a>
+            <div className="nav-actions">
+              <a className="nav-cta-outline" href="/monte-seu-site/index.html">Simular orçamento</a>
+              <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </nav>
+        </div>
       </header>
 
       <section
-        className="legacy-hero relative pt-32 md:pt-40 px-6 flex flex-col items-center overflow-visible bg-brand-primary rounded-b-[3rem] shadow-2xl"
+        className="legacy-hero relative pt-24 md:pt-32 px-6 flex flex-col items-center overflow-visible bg-brand-primary rounded-b-[3rem] shadow-2xl"
         id="top"
       >
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-40 rounded-b-[3rem]" />
@@ -273,61 +266,49 @@ export default function Home() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-blue-50 text-xs font-mono font-bold uppercase tracking-widest mb-6">
             <span>A partir de R$ 490</span>
             <span>·</span>
-            <span>Entrega em 5 a 7 dias</span>
+            <span>Pronto em 5 a 7 dias</span>
             <span>·</span>
             <span>Sem mensalidade</span>
           </div>
 
           <h1 className="text-[10vw] md:text-[5.5vw] font-extrabold leading-[0.95] text-white mb-6 tracking-tight font-outfit">
             PÁGINAS RÁPIDAS QUE<br />
-            <span className="text-blue-200">TRANSFORMAM CLIQUES</span><br />
-            EM CONVERSAS.
+            <span className="text-blue-200">GERAM CONTATOS</span><br />
+            NO WHATSAPP.
           </h1>
 
           <p className="text-base md:text-xl text-blue-50 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-md mb-10">
-            Landing pages, sites e lojas online em HTML ou Next.js hospedados no Netlify ou Cloudflare, a partir de R$ 490 — sem mensalidade obrigatória, com domínio e hospedagem no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
+            Crio landing pages, sites institucionais e lojas online em HTML ou Next.js, hospedados no Netlify ou Cloudflare no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
           </p>
 
-          <div className="flex flex-col items-center gap-5 relative z-30 mb-14">
+          <div className="flex flex-col items-center gap-4 relative z-30 mb-14">
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="#pacotes"
+                href="/monte-seu-site/index.html"
                 className="group relative inline-flex items-center gap-4 px-8 py-4 bg-brand-secondary text-white rounded-full overflow-hidden shadow-[0_0_40px_rgba(15,23,42,0.4)] hover:shadow-[0_0_60px_rgba(6,182,212,0.5)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex flex-col text-left relative z-10">
-                  <span className="legacy-hero-kicker text-[10px] font-mono font-bold uppercase tracking-widest leading-none mb-1">6 vagas por mês</span>
-                  <span className="text-base md:text-lg font-extrabold uppercase tracking-wider leading-none">Ver pacotes e preços</span>
+                  <span className="legacy-hero-kicker text-[10px] font-mono font-bold uppercase tracking-widest leading-none mb-1">Veja quanto fica na hora</span>
+                  <span className="text-base md:text-lg font-extrabold uppercase tracking-wider leading-none">Simular orçamento</span>
                 </div>
                 <span className="text-xl transform group-hover:translate-x-2 transition-transform relative z-10" aria-hidden="true">→</span>
               </a>
 
               <a
-                href="/monte-seu-site/index.html"
+                href="#pacotes"
                 className="inline-flex items-center gap-2 px-7 py-4 bg-white text-brand-secondary rounded-full text-sm font-extrabold uppercase tracking-wider shadow-lg hover:-translate-y-1 transition-all duration-200"
                 style={{ color: '#0F172A' }}
               >
-                Simular orçamento ↗
+                Ver pacotes completos
               </a>
-            </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
               <a
-                href="/laboratorio"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white rounded-full text-xs font-bold uppercase tracking-widest transition-all"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-[#25D366] text-white rounded-full text-sm font-extrabold uppercase tracking-wider shadow-lg hover:bg-[#128C7E] hover:-translate-y-1 transition-all duration-200"
               >
-                Laboratório visual
-              </a>
-              <a
-                href="/catalogo"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white rounded-full text-xs font-bold uppercase tracking-widest transition-all"
-              >
-                Simulador cardápio
-              </a>
-              <a
-                href="/agendamento"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white rounded-full text-xs font-bold uppercase tracking-widest transition-all"
-              >
-                Simulador agendamento
+                Chamar no WhatsApp ↗
               </a>
             </div>
           </div>
@@ -340,8 +321,8 @@ export default function Home() {
 
       <section className="section services-section" id="como-funciona">
         <div className="section-heading">
-          <p className="eyebrow">Zero esforço técnico</p>
-          <h2>Do seu áudio no WhatsApp até a página no ar em 7 dias úteis.</h2>
+          <p className="eyebrow">Como funciona</p>
+          <h2>Do seu áudio no WhatsApp até o site publicado.</h2>
         </div>
         <div className="services-list">
           {steps.map((step) => (
@@ -362,14 +343,25 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <div className="cta-strip">
+          <div className="cta-strip-copy">
+            <strong>Quer ver quanto fica para o seu negócio?</strong>
+            <span>Monte seu pacote em menos de 2 minutos ou tire suas dúvidas direto comigo no WhatsApp.</span>
+          </div>
+          <div className="cta-strip-actions">
+            <a href="/monte-seu-site/index.html" className="cta-btn-primary">Simular orçamento →</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cta-btn-wa">Falar no WhatsApp ↗</a>
+          </div>
+        </div>
       </section>
 
       <section className="section pricing-section" id="pacotes">
         <div className="section-heading">
-          <p className="eyebrow">Preço transparente · sem surpresa</p>
-          <h2>Pacotes fechados, sem micro-adicionais escondidos.</h2>
+          <p className="eyebrow">Pacotes e valores</p>
+          <h2>Preços abertos para você decidir sem surpresa.</h2>
           <p className="pricing-lead">
-            Esqueça cobranças separadas por texto, botão ou pixel. Todo projeto já sai completo, rápido no celular e com domínio e hospedagem no seu nome.
+            Escolha o formato que combina com o momento do seu negócio. Todos os projetos saem prontos para celular, com domínio e hospedagem no seu nome.
           </p>
         </div>
 
@@ -399,21 +391,26 @@ export default function Home() {
 
         <div className="pricing-footnote">
           <div>
-            <strong>Transparência após os 30 dias inclusos:</strong> sem mensalidade obrigatória. Quando precisar de ajustes técnicos, você contrata rodada avulsa fixa (<strong>R$ 149</strong>) ou manutenção contínua opcional (<strong>R$ 199/mês</strong>, sem fidelidade). A estrutura do código permanece sob propriedade intelectual da PageMaster, licenciada para seu negócio em contrato.
+            <strong>Após os 30 dias de suporte:</strong> sem mensalidade obrigatória. Se precisar de ajustes técnicos depois desse prazo, você contrata uma rodada avulsa por <strong>R$ 149</strong> ou o plano opcional de <strong>R$ 199/mês</strong> (sem fidelidade). O código permanece sob propriedade intelectual da PageMaster, licenciado para seu negócio em contrato.
           </div>
-          <a href="/monte-seu-site/index.html" className="pricing-footnote-link">
-            Personalizar no Monte seu Site ↗
-          </a>
+          <div className="cta-strip-actions">
+            <a href="/monte-seu-site/index.html" className="pricing-footnote-link">
+              Abrir simulador de orçamento ↗
+            </a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cta-btn-wa">
+              Falar no WhatsApp ↗
+            </a>
+          </div>
         </div>
       </section>
 
       <section className="section portfolio-section" id="portfolio">
         <div className="section-heading portfolio-heading">
           <div>
-            <p className="eyebrow">Projetos reais em produção</p>
-            <h2>Abra cada link no celular e teste a velocidade.</h2>
+            <p className="eyebrow">Projetos reais no ar</p>
+            <h2>Abra cada site no celular e teste a velocidade.</h2>
           </div>
-          <p>6 clientes reais no ar + 2 simuladores interativos prontos para testar agora.</p>
+          <p>6 projetos reais desenvolvidos para médicos, arquitetos, buffet, varejo e empresas.</p>
         </div>
 
         <div className="project-grid">
@@ -422,8 +419,8 @@ export default function Home() {
               className={`project-card${project.featured ? ' project-card-featured' : ''}`}
               href={project.href}
               key={project.title}
-              target={project.href.startsWith('http') ? '_blank' : undefined}
-              rel={project.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={`Abrir projeto ${project.title}`}
             >
               <img src={project.image} alt="" loading="lazy" />
@@ -437,12 +434,24 @@ export default function Home() {
             </a>
           ))}
         </div>
+
+        <div className="cta-strip cta-strip-light">
+          <div className="cta-strip-copy">
+            <strong>Gostou do padrão de entrega?</strong>
+            <span>Simule o valor do seu site agora ou mande uma mensagem para reservar sua vaga deste mês.</span>
+          </div>
+          <div className="cta-strip-actions">
+            <a href="/monte-seu-site/index.html" className="cta-btn-primary">Simular orçamento →</a>
+            <a href="#pacotes" className="pricing-footnote-link">Ver pacotes completos</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cta-btn-wa">Falar no WhatsApp ↗</a>
+          </div>
+        </div>
       </section>
 
       <section className="section faq-section" id="faq">
         <div className="section-heading">
-          <p className="eyebrow">Dúvidas diretas</p>
-          <h2>Tudo claro antes de você gastar 1 real.</h2>
+          <p className="eyebrow">Perguntas frequentes</p>
+          <h2>Respostas diretas antes de fecharmos.</h2>
         </div>
         <div className="faq-list">
           {faqs.map((item) => (
@@ -459,14 +468,19 @@ export default function Home() {
 
       <section className="contact-section" id="contato">
         <div className="contact-copy">
-          <p className="eyebrow">Atendimento direto com o fundador · máx. 6 vagas/mês</p>
-          <h2>Conte o que você vende. Eu respondo em até 2h úteis.</h2>
+          <p className="eyebrow">Atendimento direto · máx. 6 vagas/mês</p>
+          <h2>Me conte o que você vende. Eu respondo em até 2h úteis.</h2>
           <p>
-            Sem reunião demorada nem enrolação. Preencha o básico abaixo para abrir a conversa no WhatsApp com seu pacote selecionado e combinarmos o áudio de 10 minutos.
+            Preencha os campos abaixo para abrir sua mensagem pronta no WhatsApp com o pacote escolhido. Se preferir calcular antes, use o simulador de orçamento.
           </p>
-          <a href="https://wa.me/553499778403" target="_blank" rel="noopener noreferrer">
-            WhatsApp direto: (34) 9977-8403 ↗
-          </a>
+          <div className="cta-strip-actions" style={{ marginTop: '1.75rem' }}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cta-btn-wa">
+              Chamar direto no WhatsApp: (34) 9977-8403 ↗
+            </a>
+            <a href="/monte-seu-site/index.html" className="nav-cta-outline">
+              Simular orçamento ↗
+            </a>
+          </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -476,7 +490,7 @@ export default function Home() {
             type="text"
             value={formData.nome}
             onChange={(event) => setFormData({ ...formData, nome: event.target.value })}
-            placeholder="Como você se chama?"
+            placeholder="Como posso te chamar?"
             autoComplete="name"
             required
           />
@@ -488,12 +502,12 @@ export default function Home() {
             onChange={(event) => setFormData({ ...formData, servico: event.target.value })}
             required
           >
-            <option>LP Essencial (HTML) — R$ 490</option>
-            <option>LP Express 7 Dias (Next.js) — R$ 790</option>
-            <option>Loja Catálogo (Painel Admin + WhatsApp) — R$ 950</option>
-            <option>Loja Online (Pagamento Direto no Site) — R$ 1.300</option>
-            <option>Institucional ou Sistema Web — R$ 1.190</option>
-            <option>Projeto Personalizado — Sob análise</option>
+            <option>LP Essencial (HTML) - R$ 490</option>
+            <option>LP Express 7 Dias (Next.js) - R$ 790</option>
+            <option>Loja Catálogo (Painel Admin + WhatsApp) - R$ 950</option>
+            <option>Loja Online (Pagamento Direto no Site) - R$ 1.300</option>
+            <option>Institucional ou Sistema Web - R$ 1.190</option>
+            <option>Projeto Personalizado - Sob análise</option>
           </select>
 
           <label htmlFor="anuncia">Como você capta clientes hoje?</label>
@@ -515,19 +529,30 @@ export default function Home() {
             rows="4"
             value={formData.mensagem}
             onChange={(event) => setFormData({ ...formData, mensagem: event.target.value })}
-            placeholder="Qual o seu ramo e objetivo com a página?"
+            placeholder="Qual o seu ramo e o que você espera do site?"
             required
           />
 
-          <button type="submit">Verificar vaga no WhatsApp ↗</button>
+          <button type="submit">Enviar no WhatsApp ↗</button>
         </form>
       </section>
 
       <footer>
         <a className="brand footer-brand" href="#top"><span>P</span>M.</a>
-        <p>PageMaster · Landing pages e sistemas web em Uberlândia (MG) e todo o Brasil.</p>
+        <p>PageMaster · Sites, landing pages e lojas online em Uberlândia (MG) e todo o Brasil.</p>
         <p>© 2026</p>
       </footer>
+
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="wa-float"
+        aria-label="Falar no WhatsApp com a PageMaster"
+      >
+        <span>WhatsApp</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </main>
   );
 }

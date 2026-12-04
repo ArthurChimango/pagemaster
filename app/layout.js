@@ -31,8 +31,8 @@ const spaceMono = Space_Mono({
 
 
 export const metadata = {
-  title: "PageMaster | Sites, Landing Pages e Lojas Online · Sem Mensalidade",
-  description: "Landing pages a partir de R$ 490, Loja Catálogo com painel admin por R$ 950 (ou R$ 1.300 com pagamento no site) e sites em Next.js no Netlify ou Cloudflare, sem mensalidade obrigatória.",
+  title: "PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade",
+  description: "Landing pages a partir de R$ 490, loja catalogo com painel admin por R$ 950 (ou R$ 1.300 com pagamento no site) e sites em Next.js no Netlify ou Cloudflare.",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
@@ -47,8 +47,8 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    title: "PageMaster | Landing Pages e Sites a partir de R$ 490 · Sem Mensalidade",
-    description: "Páginas rápidas em HTML ou Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
+    title: "PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade",
+    description: "Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatoria. Simule o orcamento online ou fale no WhatsApp.",
     images: [
       {
         url: "https://pagemaster.com.br/assets/fundo.png",
@@ -59,8 +59,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PageMaster | Landing Pages e Sites a partir de R$ 490 · Sem Mensalidade",
-    description: "Páginas rápidas em HTML ou Next.js que transformam cliques de anúncios e Instagram em conversas no WhatsApp. Pacotes fechados de R$ 490 a R$ 1.190, sem mensalidade obrigatória.",
+    title: "PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade",
+    description: "Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatoria. Simule o orcamento online ou fale no WhatsApp.",
     images: ["https://pagemaster.com.br/assets/fundo.png"],
   },
 };

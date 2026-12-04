@@ -275,20 +275,32 @@ a {
   color: #06b6d4;
 }
 
+/* Header fixo no topo acompanhando a rolagem */
 .site-header {
-  width: min(100% - 40px, 1240px);
-  min-height: 84px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #d8deea;
+}
+
+.site-header-inner {
+  width: min(100% - 32px, 1240px);
+  min-height: 76px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #d8deea;
+  gap: 1rem;
 }
 
 .brand {
   font-size: 1.4rem;
   font-weight: 900;
   letter-spacing: -0.08em;
+  flex-shrink: 0;
 }
 
 .brand span {
@@ -298,31 +310,58 @@ a {
 .site-header nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.4rem;
   font-size: 0.83rem;
   font-weight: 750;
 }
 
-.site-header nav a:not(.nav-cta) {
-  color: #596174;
+.site-header nav a:not(.nav-cta):not(.nav-cta-outline) {
+  color: #475569;
   transition: color 180ms ease;
 }
 
-.site-header nav a:not(.nav-cta):hover {
+.site-header nav a:not(.nav-cta):not(.nav-cta-outline):hover {
   color: #0c1324;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nav-cta-outline {
+  padding: 0.72rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid #2457ff;
+  color: #2457ff;
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.nav-cta-outline:hover {
+  background: #2457ff;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 .nav-cta {
-  padding: 0.8rem 1.15rem;
+  padding: 0.75rem 1.15rem;
   border-radius: 999px;
   background: #0c1324;
   color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
   transition: transform 180ms ease, background 180ms ease;
 }
 
 .nav-cta:hover {
   background: #2457ff;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .hero {
@@ -758,16 +797,18 @@ footer p:last-child {
 }
 
 @media (max-width: 680px) {
-  .site-header {
-    min-height: 72px;
+.site-header-inner {
+    min-height: 68px;
   }
 
-  .site-header nav {
-    gap: 0.65rem;
-  }
-
-  .site-header nav > a:not(.nav-cta) {
+  .site-header nav > a:not(.nav-cta):not(.nav-cta-outline) {
     display: none;
+  }
+
+  .nav-cta,
+  .nav-cta-outline {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.74rem;
   }
 
   .hero {
@@ -1138,6 +1179,106 @@ footer p:last-child {
   .guarantee-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Faixas de CTA intermediarias e botao flutuante de WhatsApp */
+.cta-strip {
+  margin-top: 2.5rem;
+  padding: 1.65rem 1.85rem;
+  border-radius: 1.35rem;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cta-strip-light {
+  background: #eff6ff;
+  color: #0f172a;
+  border: 1px solid #bfdbfe;
+}
+
+.cta-strip-copy strong {
+  display: block;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cta-strip-copy span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.cta-strip-light .cta-strip-copy span {
+  color: #475569;
+}
+
+.cta-strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cta-btn-primary {
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  background: #2962ff;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cta-btn-primary:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.cta-btn-wa {
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cta-btn-wa:hover {
+  background: #128c7e;
+  transform: translateY(-2px);
+}
+
+.wa-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 14px 32px -10px rgba(18, 140, 126, 0.65);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.wa-float:hover {
+  background: #128c7e;
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
