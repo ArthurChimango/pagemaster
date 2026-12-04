@@ -1,0 +1,25 @@
+export default function sitemap() {
+  const baseUrl = 'https://pagemaster.com.br';
+  const lastModified = new Date();
+
+  return [
+    {
+      url: `${baseUrl}/`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/portfolio`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/monte-seu-site/index.html`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+  ];
+}
