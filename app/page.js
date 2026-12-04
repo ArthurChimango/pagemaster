@@ -122,6 +122,14 @@ const guarantees = [
 
 const projects = [
   {
+    title: 'Instituto Ferreira Filippo',
+    category: 'Landing page',
+    description: 'Landing page de alto padrão com páginas complementares para psicoterapia, constelação e mentorias.',
+    image: '/assets/images/instituto-ferreira-filippo.webp',
+    href: 'https://institutoferreirafilippo.com.br/',
+    featured: true,
+  },
+  {
     title: 'Ecossistema IsaBlack',
     category: 'Site institucional',
     description: 'Arquitetura, mídia, conteúdo e ensino reunidos em um único endereço.',
@@ -131,11 +139,10 @@ const projects = [
   },
   {
     title: 'Dr. Marcio Irber',
-    category: 'Landing page médica',
+    category: 'Landing page',
     description: 'Apresentação médica, serviços e agendamento direto pelo celular.',
     image: '/assets/images/dr-marcio-irber.jpg',
     href: 'https://drmarcioirber.com.br/',
-    featured: true,
   },
   {
     title: 'Carlos Alberto Arquitetura',
@@ -410,7 +417,7 @@ export default function Home() {
             <p className="eyebrow">Projetos reais no ar</p>
             <h2>Abra cada site no celular e teste a velocidade.</h2>
           </div>
-          <p>6 projetos reais desenvolvidos para médicos, arquitetos, buffet, varejo e empresas.</p>
+          <p>7 projetos reais desenvolvidos para clínicas, terapeutas, arquitetos, buffet, varejo e empresas.</p>
         </div>
 
         <div className="project-grid">

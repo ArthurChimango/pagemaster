@@ -5,6 +5,16 @@ import Link from 'next/link';
 
 const portfolioItems = [
     {
+        id: 9,
+        title: "Instituto Ferreira Filippo",
+        category: "landing",
+        categoryLabel: "Landing page",
+        badge: "Cliente Real",
+        image: "/assets/images/instituto-ferreira-filippo.webp",
+        link: "https://institutoferreirafilippo.com.br/",
+        description: "Landing page de alto padrão com páginas complementares para psicoterapia, constelação e mentorias."
+    },
+    {
         id: 7,
         title: "Ecossistema IsaBlack",
         category: "b2b",
@@ -73,6 +83,7 @@ export default function Portfolio() {
 
     const categories = [
         { key: "all", label: "Todos" },
+        { key: "landing", label: "Landing pages" },
         { key: "cases", label: "Clientes Reais" },
         { key: "gastronomia", label: "Gastronomia" },
         { key: "b2b", label: "B2B & Arquitetura" },
