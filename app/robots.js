@@ -4,6 +4,6 @@ export default function robots() {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://pagemaster.com.br/sitemap.xml',
+    sitemap: 'https://pagemaster26.com.br/sitemap.xml',
   };
 }

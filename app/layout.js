@@ -43,7 +43,7 @@ export const metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://pagemaster.com.br/",
+    canonical: "https://pagemaster26.com.br/",
   },
   openGraph: {
     type: "website",
@@ -51,17 +51,17 @@ export const metadata = {
     description: "Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatoria. Simule o orcamento online ou fale no WhatsApp.",
     images: [
       {
-        url: "https://pagemaster.com.br/assets/fundo.png",
+        url: "https://pagemaster26.com.br/assets/fundo.png",
       },
     ],
-    url: "https://pagemaster.com.br/",
+    url: "https://pagemaster26.com.br/",
     siteName: "PageMaster",
   },
   twitter: {
     card: "summary_large_image",
     title: "PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade",
     description: "Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatoria. Simule o orcamento online ou fale no WhatsApp.",
-    images: ["https://pagemaster.com.br/assets/fundo.png"],
+    images: ["https://pagemaster26.com.br/assets/fundo.png"],
   },
 };
 
@@ -88,11 +88,11 @@ export default function RootLayout({ children }) {
               "@graph": [
                 {
                   "@type": "LocalBusiness",
-                  "@id": "https://pagemaster.com.br/#organization",
+                  "@id": "https://pagemaster26.com.br/#organization",
                   "name": "PageMaster",
-                  "url": "https://pagemaster.com.br/",
-                  "logo": "https://pagemaster.com.br/assets/logo.png",
-                  "image": "https://pagemaster.com.br/assets/fundo.png",
+                  "url": "https://pagemaster26.com.br/",
+                  "logo": "https://pagemaster26.com.br/assets/logo.png",
+                  "image": "https://pagemaster26.com.br/assets/fundo.png",
                   "description": "Desenvolvimento de sites profissionais, landing pages de alta conversão e sistemas web sob medida em Uberlândia.",
                   "address": {
                     "@type": "PostalAddress",
@@ -110,19 +110,19 @@ export default function RootLayout({ children }) {
                 },
                 {
                   "@type": "WebSite",
-                  "@id": "https://pagemaster.com.br/#website",
-                  "url": "https://pagemaster.com.br/",
+                  "@id": "https://pagemaster26.com.br/#website",
+                  "url": "https://pagemaster26.com.br/",
                   "name": "PageMaster",
                   "description": "Engenharia Digital Premium - Criação de Sites e Sistemas Web",
                   "publisher": {
-                    "@id": "https://pagemaster.com.br/#organization"
+                    "@id": "https://pagemaster26.com.br/#organization"
                   }
                 },
                 {
                   "@type": "Service",
                   "name": "Criação de Sites e Desenvolvimento de Sistemas Web",
                   "provider": {
-                    "@id": "https://pagemaster.com.br/#organization"
+                    "@id": "https://pagemaster26.com.br/#organization"
                   },
                   "areaServed": {
                     "@type": "AdministrativeArea",

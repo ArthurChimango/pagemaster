@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = 'https://pagemaster.com.br';
+  const baseUrl = 'https://pagemaster26.com.br';
   const lastModified = new Date();
 
   return [
