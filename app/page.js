@@ -40,15 +40,33 @@ const packages = [
     selectValue: 'LP Express 7 Dias (Next.js) — R$ 790',
   },
   {
+    badge: 'Loja Online · Painel Admin',
+    name: 'Loja Catálogo / Online',
+    price: 'R$ 950',
+    billing: 'modelo base (WhatsApp) · ou R$ 1.300 com pagamento direto no site',
+    description: 'Sua loja virtual completa com todos os seus produtos e painel administrativo — venda direto pelo WhatsApp sem comissão ou com pagamento online integrado.',
+    featured: false,
+    items: [
+      'Todos os seus produtos organizados com fotos, preços e categorias',
+      'Painel administrativo próprio para cadastrar, editar e pausar itens',
+      'Modelo base (R$ 950): carrinho com pedido pronto direto no seu WhatsApp',
+      'Opcional (+R$ 350 → R$ 1.300): checkout com pagamento direto no site (PIX/cartão)',
+      'Hospedagem no Netlify + 1º ano de domínio .com.br + código no seu nome',
+      'Sem mensalidade obrigatória + 30 dias de suporte pós-entrega',
+    ],
+    ctaLabel: 'Quero minha Loja Online',
+    selectValue: 'Loja Catálogo (Painel Admin + WhatsApp) — R$ 950',
+  },
+  {
     badge: 'Site Completo ou Sistema · Next.js',
     name: 'Institucional ou Sistema Web',
     price: 'R$ 1.190',
     billing: 'pagamento único (50/50 ou integral) · sem comissão',
-    description: 'Em Next.js para máxima flexibilidade: escolha entre Site Institucional (até 5 páginas) ou página com Cardápio, Catálogo ou Agendamento 24h.',
+    description: 'Em Next.js para máxima flexibilidade: escolha entre Site Institucional (até 5 páginas) ou página com Cardápio Digital ou Agendamento 24h.',
     featured: false,
     items: [
       'Site Institucional (até 5 páginas) OU LP + Sistema Web em Next.js',
-      'Sistemas: Cardápio Digital sem comissão, Catálogo ou Agendamento 24h',
+      'Sistemas: Cardápio Digital sem comissão ou Agendamento Online 24h',
       'Pixel Meta, Google Tag Manager e SEO local estruturado',
       '1º ano de domínio .com.br + hospedagem Netlify + código no seu nome',
       'Manual rápido de edição + 30 dias de suporte pós-publicação',
@@ -167,6 +185,10 @@ const faqs = [
     answer: 'O HTML puro é mais barato, leve e ideal para uma landing page direta de 1 oferta que não precisa de recursos complexos. Já o Next.js é uma tecnologia mais moderna e escalável: permite SEO técnico avançado, otimização automática de imagens/velocidade, múltiplas páginas e evolução futura para sistemas (cardápio, catálogo, agendamento) sem precisar refazer o site do zero.',
   },
   {
+    question: 'Como funciona a Loja Catálogo (R$ 950) vs. Loja com Pagamento no Site (R$ 1.300)?',
+    answer: 'Nos dois formatos você recebe sua loja completa com todos os seus produtos e um painel administrativo para gerenciar tudo sozinho (sem mensalidade obrigatória). No modelo base (R$ 950), o cliente monta o carrinho e finaliza enviando o pedido pronto direto para o seu WhatsApp. Se você quiser que o cliente pague direto no site (PIX ou cartão), eu faço toda a configuração do checkout online e o pacote completo sai por R$ 1.300.',
+  },
+  {
     question: 'E depois dos 30 dias de suporte? Fico na mão se precisar mudar algo?',
     answer: 'Não. Você recebe um manual prático para alterar textos e ofertas quando quiser, sem depender de ninguém. Se preferir que eu faça alterações depois dos 30 dias, a regra é 100% transparente: R$ 149 por rodada avulsa de ajustes ou plano opcional de manutenção contínua por R$ 199/mês (sem fidelidade).',
   },
@@ -263,7 +285,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base md:text-xl text-blue-50 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-md mb-10">
-            Landing pages e sites em HTML ou Next.js hospedados no Netlify, com preço fechado de R$ 490 a R$ 1.190, sem mensalidade obrigatória e 100% no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
+            Landing pages, sites e lojas online em HTML ou Next.js hospedados no Netlify, a partir de R$ 490 — sem mensalidade obrigatória e 100% no seu nome. Pagamento 50/50 ou integral, com contrato e Nota Fiscal opcionais.
           </p>
 
           <div className="flex flex-col items-center gap-5 relative z-30 mb-14">
@@ -468,6 +490,8 @@ export default function Home() {
           >
             <option>LP Essencial (HTML) — R$ 490</option>
             <option>LP Express 7 Dias (Next.js) — R$ 790</option>
+            <option>Loja Catálogo (Painel Admin + WhatsApp) — R$ 950</option>
+            <option>Loja Online (Pagamento Direto no Site) — R$ 1.300</option>
             <option>Institucional ou Sistema Web — R$ 1.190</option>
             <option>Projeto Personalizado — Sob análise</option>
           </select>

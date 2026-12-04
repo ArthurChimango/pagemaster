@@ -247,6 +247,24 @@ const PACKAGES = {
       'Manual rápido de edição + 30 dias de suporte'
     ]
   },
+  lojaCatalogo: {
+    name: 'Loja Catálogo / Online',
+    badge: { cls: 'badge-rec', txt: 'Painel Admin · WhatsApp ou Checkout' },
+    price: 950,
+    billing: 'Modelo base (WhatsApp) · +R$ 350 (R$ 1.300) p/ pagamento no site',
+    desc: 'Loja completa com todos os seus produtos e painel administrativo próprio. Venda direto pelo WhatsApp (R$ 950) ou com pagamento integrado no site (R$ 1.300).',
+    delivery: 'Até 10 dias úteis',
+    support: '30 dias de suporte e ajustes inclusos',
+    hasCheckoutUpgrade: true,
+    included: [
+      'Todos os seus produtos organizados com fotos, preços e categorias',
+      'Painel administrativo próprio para gerenciar itens e estoque',
+      'Carrinho de compras com pedido pronto direto no seu WhatsApp',
+      '1º ano de domínio .com.br no seu CPF/CNPJ',
+      'Hospedagem gratuita no Netlify na sua conta + código-fonte',
+      'Sem mensalidade obrigatória + 30 dias de suporte'
+    ]
+  },
   institucionalSistema: {
     name: 'Institucional ou Sistema Web (Next.js)',
     badge: { cls: 'badge-rec', txt: 'Site completo ou Sistema · Next.js' },
@@ -291,6 +309,15 @@ const SYSTEMS = [
 
 const ADDONS = [
   {
+    key: 'pagamentoSite',
+    name: 'Pagamento Direto no Site (Checkout Online PIX/Cartão)',
+    desc: 'Configuração completa para o cliente pagar direto na sua loja online (em vez de finalizar apenas no WhatsApp). Fecha a loja completa em R$ 1.300.',
+    price: 350,
+    isMonthly: false,
+    onlyFor: 'lojaCatalogo',
+    badge: 'Loja Completa · R$ 1.300'
+  },
+  {
     key: 'setupAds',
     name: 'Setup Inicial de Campanha (Google ou Meta Ads)',
     desc: 'Configuração de conta, públicos e primeira campanha pronta para levar cliques para sua página.',
@@ -331,7 +358,7 @@ function calcTotals() {
   state.addons.forEach(k => {
     const a = ADDONS.find(x => x.key === k);
     if (!a) return;
-    if (k === 'setupAds' && state.pkg === 'lpSistema') return;
+    if (a.onlyFor && a.onlyFor !== state.pkg) return;
     if (a.isMonthly) monthly += a.price;
     else oneTime += a.price;
   });
@@ -390,7 +417,7 @@ function renderStep1() {
       '<div class="feature-grid">' + sysCards + '</div>';
   }
 
-  const availableAddons = ADDONS.filter(a => !(a.key === 'setupAds' && state.pkg === 'lpSistema'));
+  const availableAddons = ADDONS.filter(a => !a.onlyFor || a.onlyFor === state.pkg);
   const addonsHtml = availableAddons.map(a => {
     const sel = state.addons.includes(a.key) ? 'selected' : '';
     const priceTxt = a.isMonthly ? '+ ' + money(a.price) + '/mês (opcional)' : '+ ' + money(a.price) + ' (pagamento único)';
@@ -449,11 +476,9 @@ function renderSummaryHTML() {
   const totals = calcTotals();
   const sysObj = SYSTEMS.find(s => s.key === state.system);
   const addonTags = state.addons
-    .filter(k => !(k === 'setupAds' && state.pkg === 'lpSistema'))
-    .map(k => {
-      const a = ADDONS.find(x => x.key === k);
-      return a ? '<span class="summary-tag">' + a.name + '</span>' : '';
-    }).join('');
+    .map(k => ADDONS.find(x => x.key === k))
+    .filter(a => a && (!a.onlyFor || a.onlyFor === state.pkg))
+    .map(a => '<span class="summary-tag">' + a.name + '</span>').join('');
 
   const priceBlock = totals.custom
     ? '<div class="summary-price" style="font-size:1.5rem">Sob análise</div><div class="summary-sub">Orçamento fechado após alinhamento rápido.</div>'
@@ -543,9 +568,9 @@ function sendWhatsApp() {
   const t = calcTotals();
   const sysObj = SYSTEMS.find(s => s.key === state.system);
   const activeAddons = state.addons
-    .filter(k => !(k === 'setupAds' && state.pkg === 'lpSistema'))
-    .map(k => ADDONS.find(x => x.key === k)?.name)
-    .filter(Boolean);
+    .map(k => ADDONS.find(x => x.key === k))
+    .filter(a => a && (!a.onlyFor || a.onlyFor === state.pkg))
+    .map(a => a.name);
 
   const lines = [
     'Olá, PageMaster! Montei meu projeto no site:',
