@@ -1,0 +1,259 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import SolarIcon from './SolarIcon';
+import { useSmoothScroll } from './SmoothScrollProvider';
+import { SIMULATOR_URL, WHATSAPP_URL } from '../lib/siteData';
+
+const HOME_NAV = [
+  { href: '#como-funciona', label: 'Processo' },
+  { href: '#pacotes', label: 'Pacotes' },
+  { href: '#portfolio', label: 'Portfólio' },
+  { href: '#faq', label: 'Dúvidas' },
+  { href: '#contato', label: 'Contato' },
+];
+
+export default function SiteHeader({ mode = 'home' }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const progressRef = useRef(null);
+  const menuToggleRef = useRef(null);
+  const { scrollTo, prefersReducedMotion } = useSmoothScroll();
+
+  useEffect(() => {
+    const updateScrollChrome = () => {
+      const scrollY = window.scrollY || 0;
+      setIsScrolled(scrollY > 24);
+
+      if (progressRef.current && !prefersReducedMotion) {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+
+    updateScrollChrome();
+    window.addEventListener('scroll', updateScrollChrome, { passive: true });
+    window.addEventListener('resize', updateScrollChrome, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateScrollChrome);
+      window.removeEventListener('resize', updateScrollChrome);
+    };
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const handleAnchorClick = (event, href) => {
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      setMenuOpen(false);
+      scrollTo(href);
+    } else {
+      setMenuOpen(false);
+    }
+  };
+
+  return (
+    <>
+      <a className="skip-link" href="#conteudo-principal">
+        Pular para o conteúdo principal
+      </a>
+
+      <header
+        className={`pm-header surface-obsidian${isScrolled ? ' is-scrolled' : ''}`}
+      >
+        <div className="pm-container pm-header-inner">
+          {mode === 'home' ? (
+            <a
+              className="pm-brand"
+              href="#top"
+              onClick={(e) => handleAnchorClick(e, '#top')}
+              aria-label="PageMaster, voltar ao início"
+            >
+              <span className="pm-brand-mark" aria-hidden="true">
+                PM.
+              </span>
+              <span className="pm-brand-name">PageMaster</span>
+            </a>
+          ) : (
+            <Link
+              className="pm-brand"
+              href="/"
+              aria-label="PageMaster, voltar à página inicial"
+            >
+              <span className="pm-brand-mark" aria-hidden="true">
+                PM.
+              </span>
+              <span className="pm-brand-name">PageMaster</span>
+            </Link>
+          )}
+
+          <nav className="pm-nav-desktop" aria-label="Navegação principal">
+            {mode === 'home' ? (
+              HOME_NAV.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="pm-nav-link"
+                  onClick={(e) => handleAnchorClick(e, item.href)}
+                >
+                  {item.label}
+                </a>
+              ))
+            ) : (
+              <>
+                <Link href="/" className="pm-nav-link">
+                  Voltar ao início
+                </Link>
+                <a
+                  href="#galeria"
+                  className="pm-nav-link"
+                  onClick={(e) => handleAnchorClick(e, '#galeria')}
+                >
+                  Galeria
+                </a>
+                <a
+                  href="#contato"
+                  className="pm-nav-link"
+                  onClick={(e) => handleAnchorClick(e, '#contato')}
+                >
+                  Solicitar orçamento
+                </a>
+              </>
+            )}
+          </nav>
+
+          <div className="pm-header-actions">
+            <a className="pm-btn-nav-ghost" href={SIMULATOR_URL}>
+              <SolarIcon name="calculator-minimalistic-linear" size={16} />
+              <span>Simular orçamento</span>
+            </a>
+            <a
+              className="pm-btn-nav-wa"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SolarIcon name="chat-round-dots-linear" size={16} />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <button
+            ref={menuToggleRef}
+            type="button"
+            className="pm-menu-toggle"
+            aria-label={menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation-drawer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <SolarIcon
+              name={menuOpen ? 'close-circle-linear' : 'hamburger-menu-linear'}
+              size={22}
+            />
+          </button>
+        </div>
+
+        <div
+          ref={progressRef}
+          className="pm-scroll-progress"
+          aria-hidden="true"
+        />
+      </header>
+
+      {menuOpen && (
+        <div
+          id="mobile-navigation-drawer"
+          className="pm-mobile-drawer surface-obsidian"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
+        >
+          <nav className="pm-mobile-nav-list" aria-label="Navegação móvel">
+            {mode === 'home' ? (
+              <>
+                {HOME_NAV.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleAnchorClick(e, item.href)}
+                  >
+                    <span>{item.label}</span>
+                    <SolarIcon name="arrow-right-up-linear" size={20} />
+                  </a>
+                ))}
+                <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
+                  <span>Arquivo de projetos</span>
+                  <SolarIcon name="arrow-right-up-linear" size={20} />
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/" onClick={() => setMenuOpen(false)}>
+                  <span>Voltar ao início</span>
+                  <SolarIcon name="arrow-left-linear" size={20} />
+                </Link>
+                <a
+                  href="#galeria"
+                  onClick={(e) => handleAnchorClick(e, '#galeria')}
+                >
+                  <span>Galeria de clientes</span>
+                  <SolarIcon name="arrow-right-up-linear" size={20} />
+                </a>
+                <a
+                  href="#contato"
+                  onClick={(e) => handleAnchorClick(e, '#contato')}
+                >
+                  <span>Solicitar orçamento</span>
+                  <SolarIcon name="arrow-right-up-linear" size={20} />
+                </a>
+              </>
+            )}
+          </nav>
+
+          <div className="pm-mobile-drawer-actions">
+            <a
+              href={SIMULATOR_URL}
+              className="pm-btn pm-btn-cobalt"
+              onClick={() => setMenuOpen(false)}
+            >
+              <SolarIcon name="calculator-minimalistic-linear" size={18} />
+              <span>Simular orçamento online</span>
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pm-btn pm-btn-wa-dark"
+              onClick={() => setMenuOpen(false)}
+            >
+              <SolarIcon name="chat-round-dots-linear" size={18} />
+              <span>Chamar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
