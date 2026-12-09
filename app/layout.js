@@ -13,12 +13,12 @@ export const metadata = {
   icons: {
     icon: [
       {
-        url: '/assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg',
+        url: '/favicon.svg',
         type: 'image/svg+xml',
       },
       { url: '/favicon.png', type: 'image/png' },
     ],
-    shortcut: '/favicon.png',
+    shortcut: '/favicon.svg',
     apple: '/favicon.png',
   },
   robots: {

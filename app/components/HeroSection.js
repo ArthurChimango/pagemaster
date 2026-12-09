@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
-import HeroShaderCanvas from './HeroShaderCanvas';
 import SplitHeading from './SplitHeading';
 import SolarIcon from './SolarIcon';
 import { useSmoothScroll } from './SmoothScrollProvider';
@@ -14,61 +13,35 @@ import {
   projects,
 } from '../lib/siteData';
 
-const STAGE_ITEMS = [
-  {
-    id: 'studio-architecture',
-    tabLabel: 'PageMaster',
-    title: 'Sistemas web e páginas leves no 4G',
-    subtitle: 'HTML ou Next.js · Netlify e Cloudflare',
-    image: '/assets/hero-stage.jpg',
-    alt: 'Painéis de vidro escuro com luz azul da identidade visual da PageMaster',
-    href: '#sistemas',
-    cta: 'Ver formatos',
-    external: false,
-  },
-  {
-    id: projects[0].id,
-    tabLabel: 'Ferreira Filippo',
-    title: projects[0].title,
-    subtitle: projects[0].domain,
-    image: projects[0].image,
-    alt: projects[0].alt,
-    href: projects[0].href,
-    cta: 'Abrir site',
-    external: true,
-  },
-  {
-    id: projects[1].id,
-    tabLabel: 'IsaBlack',
-    title: projects[1].title,
-    subtitle: projects[1].domain,
-    image: projects[1].image,
-    alt: projects[1].alt,
-    href: projects[1].href,
-    cta: 'Abrir site',
-    external: true,
-  },
-  {
-    id: projects[3].id,
-    tabLabel: 'Carlos Alberto',
-    title: projects[3].title,
-    subtitle: projects[3].domain,
-    image: projects[3].image,
-    alt: projects[3].alt,
-    href: projects[3].href,
-    cta: 'Abrir site',
-    external: true,
-  },
+const PHONE_SITES = [
+  projects[0], // Instituto Ferreira Filippo
+  projects[1], // Ecossistema IsaBlack
+  projects[3], // Carlos Alberto Arquitetura
+  projects[4], // CR Buffet
+  projects[6], // Casa Pronta Udi
 ];
 
 export default function HeroSection() {
   const heroRef = useRef(null);
-  const stageRef = useRef(null);
+  const phoneRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const { prefersReducedMotion, scrollTo } = useSmoothScroll();
 
-  const activeStage = STAGE_ITEMS[activeIndex];
+  const activeSite = PHONE_SITES[activeIndex];
 
+  // Auto-rotate sites inside the phone screen
+  useEffect(() => {
+    if (prefersReducedMotion || isPaused) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PHONE_SITES.length);
+    }, 3800);
+
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, isPaused]);
+
+  // Entrance choreography
   useEffect(() => {
     if (prefersReducedMotion || !heroRef.current) return undefined;
 
@@ -85,8 +58,8 @@ export default function HeroSection() {
         tl.from(words, {
           yPercent: 108,
           opacity: 0,
-          duration: 0.85,
-          stagger: 0.04,
+          duration: 0.8,
+          stagger: 0.035,
           clearProps: 'transform,opacity',
         });
       }
@@ -95,27 +68,27 @@ export default function HeroSection() {
         tl.from(
           copyEls,
           {
-            y: 22,
+            y: 20,
             opacity: 0,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.6,
+            stagger: 0.07,
             clearProps: 'transform,opacity',
           },
-          '-=0.52'
+          '-=0.5'
         );
       }
 
-      if (stageRef.current) {
+      if (phoneRef.current) {
         tl.from(
-          stageRef.current,
+          phoneRef.current,
           {
             y: 28,
-            scale: 0.975,
+            scale: 0.96,
             opacity: 0,
-            duration: 0.85,
+            duration: 0.8,
             clearProps: 'transform,opacity',
           },
-          '-=0.68'
+          '-=0.65'
         );
       }
 
@@ -123,10 +96,10 @@ export default function HeroSection() {
         tl.from(
           specEls,
           {
-            y: 16,
+            y: 14,
             opacity: 0,
-            duration: 0.55,
-            stagger: 0.06,
+            duration: 0.5,
+            stagger: 0.05,
             clearProps: 'transform,opacity',
           },
           '-=0.45'
@@ -137,66 +110,40 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  // Subtle additive pointer tilt on fine pointers (never required for usability)
-  useEffect(() => {
-    if (prefersReducedMotion || !stageRef.current) return undefined;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    if (!finePointer.matches) return undefined;
+  const handlePrev = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + PHONE_SITES.length) % PHONE_SITES.length
+    );
+  };
 
-    const el = stageRef.current;
-    let rafId = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    const applyTransform = () => {
-      rafId = 0;
-      el.style.transform = `perspective(1100px) rotateX(${targetY.toFixed(2)}deg) rotateY(${targetX.toFixed(2)}deg)`;
-    };
-
-    const handleMove = (event) => {
-      if (event.pointerType === 'touch') return;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const px = (event.clientX - rect.left) / rect.width - 0.5;
-      const py = (event.clientY - rect.top) / rect.height - 0.5;
-      targetX = px * 4.2;
-      targetY = -py * 4.2;
-      if (!rafId) rafId = window.requestAnimationFrame(applyTransform);
-    };
-
-    const reset = () => {
-      targetX = 0;
-      targetY = 0;
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      el.style.transform = '';
-    };
-
-    el.addEventListener('pointermove', handleMove, { passive: true });
-    el.addEventListener('pointerleave', reset);
-    window.addEventListener('blur', reset);
-
-    return () => {
-      reset();
-      el.removeEventListener('pointermove', handleMove);
-      el.removeEventListener('pointerleave', reset);
-      window.removeEventListener('blur', reset);
-    };
-  }, [prefersReducedMotion]);
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % PHONE_SITES.length);
+  };
 
   return (
     <section
       ref={heroRef}
       id="top"
-      className="pm-hero surface-obsidian"
+      className="pm-hero surface-cobalt"
       aria-label="Apresentação PageMaster"
     >
-      <HeroShaderCanvas containerRef={heroRef} />
+      <div className="pm-hero-grid-bg" aria-hidden="true" />
+      <div className="pm-hero-glow" aria-hidden="true" />
 
       <div className="pm-container pm-hero-grid">
-        <div>
+        <div className="pm-hero-copy">
+          <div className="pm-hero-pill" data-hero-reveal="">
+            <span>A partir de R$ 490</span>
+            <span className="pm-hero-pill-dot" aria-hidden="true">
+              ·
+            </span>
+            <span>Pronto em 5 a 10 dias</span>
+            <span className="pm-hero-pill-dot" aria-hidden="true">
+              ·
+            </span>
+            <span>Sem mensalidade</span>
+          </div>
+
           <SplitHeading
             as="h1"
             mode="hero"
@@ -210,13 +157,13 @@ export default function HeroSection() {
 
           <p className="pm-hero-lead" data-hero-reveal="">
             Crio sistemas web sob medida, lojas com painel próprio e landing
-            pages em HTML ou Next.js a partir de R$ 490. A hospedagem fica na
-            sua conta do Netlify ou Cloudflare, sem mensalidade, e você pode
-            pagar 50% só depois de aprovar a prévia.
+            pages em HTML ou Next.js. A hospedagem fica na sua conta do Netlify
+            ou Cloudflare, sem mensalidade, e você pode pagar 50% só depois de
+            aprovar a prévia.
           </p>
 
           <div className="pm-hero-actions" data-hero-reveal="">
-            <a href={SIMULATOR_URL} className="pm-btn pm-btn-cobalt">
+            <a href={SIMULATOR_URL} className="pm-btn pm-btn-light">
               <SolarIcon name="calculator-minimalistic-linear" size={18} />
               <span>Simular orçamento</span>
               <SolarIcon name="arrow-right-linear" size={18} />
@@ -254,74 +201,144 @@ export default function HeroSection() {
           </p>
         </div>
 
-        <div ref={stageRef} className="pm-hero-stage-shell">
-          <div className="pm-hero-stage-media">
-            <Image
-              key={activeStage.id}
-              src={activeStage.image}
-              alt={activeStage.alt}
-              fill
-              priority
-              sizes="(max-width: 1080px) 100vw, 46vw"
-              className="pm-hero-stage-artwork"
-            />
-            <div className="pm-hero-stage-vignette" aria-hidden="true" />
-          </div>
+        <div
+          ref={phoneRef}
+          className="pm-phone-showcase"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+        >
+          <div className="pm-phone-device" aria-label="Prévia de sites no celular">
+            <div className="pm-phone-side-btn pm-phone-btn-vol-up" aria-hidden="true" />
+            <div className="pm-phone-side-btn pm-phone-btn-vol-dn" aria-hidden="true" />
+            <div className="pm-phone-side-btn pm-phone-btn-power" aria-hidden="true" />
 
-          <div className="pm-hero-specimen-bar">
-            <div className="pm-hero-specimen-head">
-              <div className="pm-hero-specimen-meta">
-                <span className="pm-hero-specimen-title">
-                  {activeStage.title}
-                </span>
-                <span className="pm-hero-specimen-domain">
-                  {activeStage.subtitle}
+            <div className="pm-phone-screen">
+              {/* Top status bar + dynamic island */}
+              <div className="pm-phone-statusbar" aria-hidden="true">
+                <span className="pm-phone-time">9:41</span>
+                <span className="pm-phone-island" />
+                <span className="pm-phone-signals">
+                  <span className="pm-phone-signal-bar" />
+                  <span className="pm-phone-signal-bar" />
+                  <span className="pm-phone-signal-bar" />
+                  <span className="pm-phone-battery" />
                 </span>
               </div>
 
-              {activeStage.external ? (
-                <a
-                  href={activeStage.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pm-hero-specimen-open"
-                >
-                  <span>{activeStage.cta}</span>
-                  <SolarIcon name="arrow-right-up-linear" size={15} />
-                </a>
-              ) : (
-                <a
-                  href={activeStage.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(activeStage.href);
-                  }}
-                  className="pm-hero-specimen-open"
-                >
-                  <span>{activeStage.cta}</span>
-                  <SolarIcon name="arrow-right-linear" size={15} />
-                </a>
-              )}
-            </div>
+              {/* Mobile browser address bar */}
+              <div className="pm-phone-browser-bar">
+                <span className="pm-phone-lock" aria-hidden="true">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                </span>
+                <span className="pm-phone-url">{activeSite.domain}</span>
+                <span className="pm-phone-counter tabular">
+                  {activeIndex + 1}/{PHONE_SITES.length}
+                </span>
+              </div>
 
-            <div
-              className="pm-hero-tabs"
-              role="tablist"
-              aria-label="Alternar prévia em destaque"
+              {/* Viewport cycling through real sites */}
+              <div className="pm-phone-viewport">
+                {PHONE_SITES.map((site, idx) => (
+                  <div
+                    key={site.id}
+                    className={`pm-phone-slide${idx === activeIndex ? ' is-active' : ''}`}
+                    aria-hidden={idx !== activeIndex}
+                  >
+                    <Image
+                      src={site.image}
+                      alt={site.alt}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1080px) 300px, 310px"
+                      className="pm-phone-slide-img"
+                      style={{ objectPosition: site.focalPosition }}
+                    />
+                    <div className="pm-phone-slide-scrim" aria-hidden="true" />
+
+                    <div className="pm-phone-slide-top">
+                      <span className="pm-phone-slide-badge">
+                        {site.categoryLabel}
+                      </span>
+                    </div>
+
+                    <div className="pm-phone-slide-card">
+                      <span className="pm-phone-slide-segment">
+                        {site.segment}
+                      </span>
+                      <strong className="pm-phone-slide-title">
+                        {site.title}
+                      </strong>
+                      <p className="pm-phone-slide-desc">{site.description}</p>
+                      <a
+                        href={site.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={idx === activeIndex ? 0 : -1}
+                        className="pm-phone-slide-cta"
+                      >
+                        <span>Abrir site ao vivo</span>
+                        <SolarIcon name="arrow-right-up-linear" size={14} />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Home indicator */}
+              <div className="pm-phone-home-bar" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div
+            className="pm-phone-controls"
+            role="group"
+            aria-label="Navegar pelos sites no celular"
+          >
+            <button
+              type="button"
+              className="pm-phone-nav-btn"
+              onClick={handlePrev}
+              aria-label="Ver site anterior"
             >
-              {STAGE_ITEMS.map((item, idx) => (
+              <SolarIcon name="arrow-left-linear" size={16} />
+            </button>
+
+            <div className="pm-phone-dots" role="tablist" aria-label="Projetos em exibição">
+              {PHONE_SITES.map((site, idx) => (
                 <button
-                  key={item.id}
+                  key={site.id}
                   type="button"
                   role="tab"
-                  aria-selected={activeIndex === idx}
-                  className="pm-hero-tab"
+                  aria-selected={idx === activeIndex}
+                  aria-label={`Ver ${site.title}`}
+                  className={`pm-phone-dot${idx === activeIndex ? ' is-active' : ''}`}
                   onClick={() => setActiveIndex(idx)}
-                >
-                  {item.tabLabel}
-                </button>
+                />
               ))}
             </div>
+
+            <button
+              type="button"
+              className="pm-phone-nav-btn"
+              onClick={handleNext}
+              aria-label="Ver próximo site"
+            >
+              <SolarIcon name="arrow-right-linear" size={16} />
+            </button>
           </div>
         </div>
       </div>

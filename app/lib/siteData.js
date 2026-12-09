@@ -266,11 +266,11 @@ export const projects = [
     description:
       'Site reunindo os projetos de arquitetura, mídia, conteúdo e ensino em um só endereço.',
     image: '/assets/projects/isablack.webp',
-    alt: 'Projeto de arquitetura exibido no site Ecossistema IsaBlack',
+    alt: 'Isa Black no site Ecossistema IsaBlack',
     href: 'https://www.isablack.com.br/',
     domain: 'isablack.com.br',
     featured: true,
-    focalPosition: 'center 50%',
+    focalPosition: 'center 10%',
   },
   {
     id: 'dr-marcio-irber',
@@ -280,7 +280,7 @@ export const projects = [
     segment: 'Medicina',
     description:
       'Apresentação médica, lista de procedimentos e agendamento pelo celular.',
-    image: '/assets/projects/dr-marcio-irber.webp',
+    image: '/assets/images/dr-marcio-irber.jpg',
     alt: 'Recepção da clínica no site do Dr. Marcio Irber',
     href: 'https://drmarcioirber.com.br/',
     domain: 'drmarcioirber.com.br',
