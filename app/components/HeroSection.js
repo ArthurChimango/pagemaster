@@ -15,10 +15,12 @@ import {
 
 const PHONE_SITES = [
   projects[0], // Instituto Ferreira Filippo
+  projects[2], // NINNO Mercado do Bebê
+  projects[3], // Cris Teixeira Camuflagem
   projects[1], // Ecossistema IsaBlack
-  projects[3], // Carlos Alberto Arquitetura
-  projects[4], // CR Buffet
-  projects[6], // Casa Pronta Udi
+  projects[6], // CR Buffet
+  projects[7], // Ecap Jr
+  projects[8], // Casa Pronta Udi
 ];
 
 export default function HeroSection() {
@@ -250,52 +252,51 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              {/* Viewport cycling through real sites */}
+              {/* Viewport cycling through real mobile site screenshots */}
               <div className="pm-phone-viewport">
                 {PHONE_SITES.map((site, idx) => (
-                  <div
+                  <a
                     key={site.id}
-                    className={`pm-phone-slide${idx === activeIndex ? ' is-active' : ''}`}
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={idx === activeIndex ? 0 : -1}
                     aria-hidden={idx !== activeIndex}
+                    aria-label={`Abrir site real: ${site.title}`}
+                    className={`pm-phone-slide${idx === activeIndex ? ' is-active' : ''}`}
                   >
                     <Image
-                      src={site.image}
-                      alt={site.alt}
+                      src={site.mobilePreview || site.image}
+                      alt={`Prévia no celular do site ${site.title}`}
                       fill
                       priority={idx === 0}
-                      sizes="(max-width: 1080px) 300px, 310px"
+                      sizes="310px"
                       className="pm-phone-slide-img"
-                      style={{ objectPosition: site.focalPosition }}
+                      style={{ objectPosition: 'center top' }}
                     />
-                    <div className="pm-phone-slide-scrim" aria-hidden="true" />
-
-                    <div className="pm-phone-slide-top">
-                      <span className="pm-phone-slide-badge">
-                        {site.categoryLabel}
-                      </span>
-                    </div>
-
-                    <div className="pm-phone-slide-card">
-                      <span className="pm-phone-slide-segment">
-                        {site.segment}
-                      </span>
-                      <strong className="pm-phone-slide-title">
-                        {site.title}
-                      </strong>
-                      <p className="pm-phone-slide-desc">{site.description}</p>
-                      <a
-                        href={site.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={idx === activeIndex ? 0 : -1}
-                        className="pm-phone-slide-cta"
-                      >
-                        <span>Abrir site ao vivo</span>
-                        <SolarIcon name="arrow-right-up-linear" size={14} />
-                      </a>
-                    </div>
-                  </div>
+                  </a>
                 ))}
+              </div>
+
+              {/* Compact bottom bar with active site name + link */}
+              <div className="pm-phone-footer-bar">
+                <div className="pm-phone-footer-meta">
+                  <strong className="pm-phone-footer-title">
+                    {activeSite.title}
+                  </strong>
+                  <span className="pm-phone-footer-cat">
+                    {activeSite.categoryLabel}
+                  </span>
+                </div>
+                <a
+                  href={activeSite.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-phone-footer-cta"
+                >
+                  <span>Abrir</span>
+                  <SolarIcon name="arrow-right-up-linear" size={13} />
+                </a>
               </div>
 
               {/* Home indicator */}

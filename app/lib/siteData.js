@@ -251,6 +251,7 @@ export const projects = [
     description:
       'Landing page e páginas complementares para psicoterapia, constelação e mentorias.',
     image: '/assets/images/instituto-ferreira-filippo.webp',
+    mobilePreview: '/assets/mobile-previews/instituto-ferreira-filippo.webp',
     alt: 'Consultório do Instituto Ferreira Filippo',
     href: 'https://institutoferreirafilippo.com.br/',
     domain: 'institutoferreirafilippo.com.br',
@@ -266,11 +267,44 @@ export const projects = [
     description:
       'Site reunindo os projetos de arquitetura, mídia, conteúdo e ensino em um só endereço.',
     image: '/assets/projects/isablack.webp',
+    mobilePreview: '/assets/mobile-previews/ecossistema-isablack.webp',
     alt: 'Isa Black no site Ecossistema IsaBlack',
     href: 'https://www.isablack.com.br/',
     domain: 'isablack.com.br',
     featured: true,
     focalPosition: 'center 10%',
+  },
+  {
+    id: 'ninno-mercado',
+    title: 'NINNO Mercado do Bebê',
+    category: 'varejo',
+    categoryLabel: 'Loja online',
+    segment: 'Alimentação infantil e delivery',
+    description:
+      'Loja online de alimentação infantil natural com busca, filtros por faixa etária, promoções e sacola de pedidos.',
+    image: '/assets/images/ninno-mercado.webp',
+    mobilePreview: '/assets/mobile-previews/ninno-mercado.webp',
+    alt: 'Página inicial da loja online NINNO Mercado do Bebê',
+    href: 'https://ninnomercado.com.br/',
+    domain: 'ninnomercado.com.br',
+    featured: false,
+    focalPosition: 'center top',
+  },
+  {
+    id: 'cris-teixeira-camuflagem',
+    title: 'Cris Teixeira Camuflagem',
+    category: 'saude',
+    categoryLabel: 'Landing page estética',
+    segment: 'Estética e saúde',
+    description:
+      'Landing page de camuflagem estética de estrias e cicatrizes com resultados reais e agendamento de avaliação.',
+    image: '/assets/images/cris-teixeira-camuflagem.webp',
+    mobilePreview: '/assets/mobile-previews/cris-teixeira-camuflagem.webp',
+    alt: 'Página inicial do site Cris Teixeira Camuflagem Estética',
+    href: 'https://cristeixeiracamuflagem.com.br/',
+    domain: 'cristeixeiracamuflagem.com.br',
+    featured: false,
+    focalPosition: 'center top',
   },
   {
     id: 'dr-marcio-irber',
@@ -281,6 +315,7 @@ export const projects = [
     description:
       'Apresentação médica, lista de procedimentos e agendamento pelo celular.',
     image: '/assets/images/dr-marcio-irber.jpg',
+    mobilePreview: '/assets/mobile-previews/dr-marcio-irber.webp',
     alt: 'Recepção da clínica no site do Dr. Marcio Irber',
     href: 'https://drmarcioirber.com.br/',
     domain: 'drmarcioirber.com.br',
@@ -296,6 +331,7 @@ export const projects = [
     description:
       'Portfólio de projetos residenciais com destaque para as fotos e contato rápido.',
     image: '/assets/images/carlos-alberto.jpg',
+    mobilePreview: '/assets/mobile-previews/carlos-alberto-arquitetura.webp',
     alt: 'Fachada residencial no portfólio Carlos Alberto Arquitetura',
     href: 'https://carlosalbertoarquitetura.com.br',
     domain: 'carlosalbertoarquitetura.com.br',
@@ -311,6 +347,7 @@ export const projects = [
     description:
       'Site do buffet integrado a um cardápio online para consulta no celular.',
     image: '/assets/images/cr-buffet.jpg',
+    mobilePreview: '/assets/mobile-previews/cr-buffet.webp',
     alt: 'Mesa de buffet no site do CR Buffet',
     href: 'https://crbuffet.com.br',
     domain: 'crbuffet.com.br',
@@ -326,6 +363,7 @@ export const projects = [
     description:
       'Site institucional com serviços, projetos e apresentação da equipe.',
     image: '/assets/images/ecap-jr.jpg',
+    mobilePreview: '/assets/mobile-previews/ecap-jr.webp',
     alt: 'Equipe da Ecap Jr em notebooks na página institucional',
     href: 'https://ecapjr.com.br',
     domain: 'ecapjr.com.br',
@@ -341,6 +379,7 @@ export const projects = [
     description:
       'Catálogo online de móveis planejados voltado para pedidos de orçamento.',
     image: '/assets/images/casa-pronta-udi.jpg',
+    mobilePreview: '/assets/mobile-previews/casa-pronta-udi.webp',
     alt: 'Sala planejada no catálogo Casa Pronta Udi',
     href: 'https://casaprontaudia.com.br/',
     domain: 'casaprontaudia.com.br',

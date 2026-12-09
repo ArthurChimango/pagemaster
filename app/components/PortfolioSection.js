@@ -70,9 +70,9 @@ export default function PortfolioSection() {
             />
           </div>
           <p className="pm-section-summary">
-            7 projetos publicados para clínicas, terapeutas, arquitetos, buffet,
-            móveis e empresas. Clique em qualquer item para abrir o site real do
-            cliente.
+            {projects.length} projetos publicados para clínicas, estética, lojas
+            online, terapeutas, arquitetos, buffet e empresas. Clique em
+            qualquer item para abrir o site real do cliente.
           </p>
         </div>
 

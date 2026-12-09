@@ -129,7 +129,8 @@ export default function PortfolioPage() {
               <div className="pm-empty-state">
                 <h3>Nenhum projeto encontrado</h3>
                 <p>
-                  Limpe a busca ou volte para ver os 7 projetos publicados.
+                  Limpe a busca ou volte para ver os {projects.length} projetos
+                  publicados.
                 </p>
                 <button
                   type="button"
