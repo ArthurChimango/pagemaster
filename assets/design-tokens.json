@@ -1,0 +1,141 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "brand": "PageMaster (PM.)",
+  "version": "2.0.0",
+  "wcag": "2.1 AA/AAA Verified",
+  "primitive": {
+    "color": {
+      "cobalt": {
+        "100": { "$value": "#DCE8FF", "$type": "color" },
+        "300": { "$value": "#93C5FD", "$type": "color" },
+        "400": { "$value": "#7CA4FF", "$type": "color" },
+        "500": { "$value": "#2457FF", "$type": "color" },
+        "600": { "$value": "#1D4ED8", "$type": "color" },
+        "700": { "$value": "#153CB0", "$type": "color" }
+      },
+      "obsidian": {
+        "700": { "$value": "#273552", "$type": "color" },
+        "800": { "$value": "#11192A", "$type": "color" },
+        "900": { "$value": "#0D1320", "$type": "color" },
+        "950": { "$value": "#070B12", "$type": "color" }
+      },
+      "mineral": {
+        "0": { "$value": "#FFFFFF", "$type": "color" },
+        "50": { "$value": "#F4F5F0", "$type": "color" },
+        "100": { "$value": "#E9EEF9", "$type": "color" },
+        "200": { "$value": "#D6DCE6", "$type": "color" },
+        "300": { "$value": "#B8C2D3", "$type": "color" },
+        "400": { "$value": "#93A7C6", "$type": "color" },
+        "500": { "$value": "#525E75", "$type": "color" },
+        "600": { "$value": "#3E485C", "$type": "color" },
+        "950": { "$value": "#090E1A", "$type": "color" }
+      },
+      "whatsapp": {
+        "400": { "$value": "#4ADE80", "$type": "color" },
+        "500": { "$value": "#22C55E", "$type": "color" },
+        "700": { "$value": "#15803D", "$type": "color" },
+        "800": { "$value": "#166534", "$type": "color" },
+        "950": { "$value": "#042411", "$type": "color" }
+      },
+      "status": {
+        "error-light": { "$value": "#B91C1C", "$type": "color" },
+        "error-dark": { "$value": "#F87171", "$type": "color" },
+        "warning-light": { "$value": "#B45309", "$type": "color" },
+        "warning-dark": { "$value": "#FBBF24", "$type": "color" }
+      }
+    },
+    "typography": {
+      "font-display": { "$value": "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif", "$type": "fontFamily" },
+      "font-body": { "$value": "'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif", "$type": "fontFamily" },
+      "font-mono": { "$value": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace", "$type": "fontFamily" }
+    },
+    "spacing": {
+      "xs": { "$value": "4px", "$type": "dimension" },
+      "sm": { "$value": "8px", "$type": "dimension" },
+      "md": { "$value": "16px", "$type": "dimension" },
+      "lg": { "$value": "24px", "$type": "dimension" },
+      "xl": { "$value": "32px", "$type": "dimension" },
+      "2xl": { "$value": "48px", "$type": "dimension" },
+      "3xl": { "$value": "72px", "$type": "dimension" }
+    },
+    "radius": {
+      "sm": { "$value": "10px", "$type": "dimension" },
+      "md": { "$value": "14px", "$type": "dimension" },
+      "lg": { "$value": "16px", "$type": "dimension" },
+      "pill": { "$value": "999px", "$type": "dimension" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "surface-obsidian": { "$value": "{primitive.color.obsidian.950}", "$type": "color" },
+      "surface-obsidian-soft": { "$value": "{primitive.color.obsidian.900}", "$type": "color" },
+      "surface-obsidian-card": { "$value": "{primitive.color.obsidian.800}", "$type": "color" },
+      "surface-paper": { "$value": "{primitive.color.mineral.50}", "$type": "color" },
+      "surface-white": { "$value": "{primitive.color.mineral.0}", "$type": "color" },
+      "surface-cobalt": { "$value": "{primitive.color.cobalt.600}", "$type": "color" },
+      "surface-cobalt-strong": { "$value": "{primitive.color.cobalt.500}", "$type": "color" },
+      "surface-cobalt-deep": { "$value": "{primitive.color.cobalt.700}", "$type": "color" },
+      "ink-primary": { "$value": "{primitive.color.mineral.950}", "$type": "color" },
+      "ink-secondary": { "$value": "{primitive.color.mineral.600}", "$type": "color" },
+      "ink-tertiary": { "$value": "{primitive.color.mineral.500}", "$type": "color" },
+      "ink-on-dark": { "$value": "{primitive.color.mineral.50}", "$type": "color" },
+      "ink-on-dark-muted": { "$value": "#B3C0D4", "$type": "color" },
+      "ink-on-dark-subtle": { "$value": "{primitive.color.mineral.400}", "$type": "color" },
+      "ink-on-dark-accent": { "$value": "{primitive.color.cobalt.400}", "$type": "color" },
+      "ink-on-dark-link": { "$value": "{primitive.color.cobalt.300}", "$type": "color" },
+      "ink-on-cobalt": { "$value": "{primitive.color.mineral.0}", "$type": "color" },
+      "ink-on-cobalt-muted": { "$value": "{primitive.color.cobalt.100}", "$type": "color" },
+      "border-light": { "$value": "{primitive.color.mineral.200}", "$type": "color" },
+      "border-light-strong": { "$value": "{primitive.color.mineral.300}", "$type": "color" },
+      "border-dark": { "$value": "rgba(244, 245, 240, 0.14)", "$type": "color" },
+      "border-dark-strong": { "$value": "rgba(244, 245, 240, 0.26)", "$type": "color" },
+      "wa-light-bg": { "$value": "{primitive.color.whatsapp.700}", "$type": "color" },
+      "wa-light-bg-hover": { "$value": "{primitive.color.whatsapp.800}", "$type": "color" },
+      "wa-light-ink": { "$value": "{primitive.color.mineral.0}", "$type": "color" },
+      "wa-dark-bg": { "$value": "{primitive.color.whatsapp.500}", "$type": "color" },
+      "wa-dark-bg-hover": { "$value": "{primitive.color.whatsapp.400}", "$type": "color" },
+      "wa-dark-ink": { "$value": "{primitive.color.whatsapp.950}", "$type": "color" },
+      "success": { "$value": "{primitive.color.whatsapp.700}", "$type": "color" },
+      "warning": { "$value": "{primitive.color.status.warning-light}", "$type": "color" },
+      "error": { "$value": "{primitive.color.status.error-light}", "$type": "color" },
+      "info": { "$value": "{primitive.color.cobalt.600}", "$type": "color" }
+    },
+    "typography": {
+      "heading": { "$value": "{primitive.typography.font-display}", "$type": "fontFamily" },
+      "body": { "$value": "{primitive.typography.font-body}", "$type": "fontFamily" },
+      "mono": { "$value": "{primitive.typography.font-mono}", "$type": "fontFamily" }
+    }
+  },
+  "component": {
+    "button": {
+      "primary-bg": { "$value": "{semantic.color.surface-cobalt-strong}", "$type": "color" },
+      "primary-bg-hover": { "$value": "{semantic.color.surface-cobalt}", "$type": "color" },
+      "primary-ink": { "$value": "{semantic.color.ink-on-cobalt}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.pill}", "$type": "dimension" },
+      "min-height": { "$value": "50px", "$type": "dimension" }
+    },
+    "brand-mark": {
+      "bg": { "$value": "{semantic.color.surface-cobalt-strong}", "$type": "color" },
+      "ink": { "$value": "{semantic.color.ink-on-cobalt}", "$type": "color" },
+      "radius": { "$value": "9px", "$type": "dimension" }
+    },
+    "banner": {
+      "safe-zone-ratio": { "$value": "0.8", "$type": "number" },
+      "cta-min-height": { "$value": "44px", "$type": "dimension" }
+    }
+  },
+  "dark": {
+    "semantic": {
+      "color": {
+        "bg": { "$value": "{primitive.color.obsidian.950}", "$type": "color" },
+        "surface": { "$value": "{primitive.color.obsidian.900}", "$type": "color" },
+        "text-primary": { "$value": "{primitive.color.mineral.50}", "$type": "color" },
+        "text-secondary": { "$value": "#B3C0D4", "$type": "color" },
+        "success": { "$value": "{primitive.color.whatsapp.400}", "$type": "color" },
+        "warning": { "$value": "{primitive.color.status.warning-dark}", "$type": "color" },
+        "error": { "$value": "{primitive.color.status.error-dark}", "$type": "color" },
+        "info": { "$value": "{primitive.color.cobalt.400}", "$type": "color" }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+/* Design Tokens - Auto-generated from assets/design-tokens.json */
+/* PageMaster (PM.) v2.0 - WCAG 2.1 AA/AAA Verified */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-cobalt-100: #DCE8FF;
+  --primitive-color-cobalt-300: #93C5FD;
+  --primitive-color-cobalt-400: #7CA4FF;
+  --primitive-color-cobalt-500: #2457FF;
+  --primitive-color-cobalt-600: #1D4ED8;
+  --primitive-color-cobalt-700: #153CB0;
+  --primitive-color-obsidian-700: #273552;
+  --primitive-color-obsidian-800: #11192A;
+  --primitive-color-obsidian-900: #0D1320;
+  --primitive-color-obsidian-950: #070B12;
+  --primitive-color-mineral-0: #FFFFFF;
+  --primitive-color-mineral-50: #F4F5F0;
+  --primitive-color-mineral-100: #E9EEF9;
+  --primitive-color-mineral-200: #D6DCE6;
+  --primitive-color-mineral-300: #B8C2D3;
+  --primitive-color-mineral-400: #93A7C6;
+  --primitive-color-mineral-500: #525E75;
+  --primitive-color-mineral-600: #3E485C;
+  --primitive-color-mineral-950: #090E1A;
+  --primitive-color-whatsapp-400: #4ADE80;
+  --primitive-color-whatsapp-500: #22C55E;
+  --primitive-color-whatsapp-700: #15803D;
+  --primitive-color-whatsapp-800: #166534;
+  --primitive-color-whatsapp-950: #042411;
+  --primitive-color-status-error-light: #B91C1C;
+  --primitive-color-status-error-dark: #F87171;
+  --primitive-color-status-warning-light: #B45309;
+  --primitive-color-status-warning-dark: #FBBF24;
+  --primitive-typography-font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --primitive-typography-font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif;
+  --primitive-typography-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --primitive-spacing-xs: 4px;
+  --primitive-spacing-sm: 8px;
+  --primitive-spacing-md: 16px;
+  --primitive-spacing-lg: 24px;
+  --primitive-spacing-xl: 32px;
+  --primitive-spacing-2xl: 48px;
+  --primitive-spacing-3xl: 72px;
+  --primitive-radius-sm: 10px;
+  --primitive-radius-md: 14px;
+  --primitive-radius-lg: 16px;
+  --primitive-radius-pill: 999px;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-surface-obsidian: #070B12;
+  --color-surface-obsidian-soft: #0D1320;
+  --color-surface-obsidian-card: #11192A;
+  --color-surface-paper: #F4F5F0;
+  --color-surface-white: #FFFFFF;
+  --color-surface-cobalt: #1D4ED8;
+  --color-surface-cobalt-strong: #2457FF;
+  --color-surface-cobalt-deep: #153CB0;
+  --color-ink-primary: #090E1A;
+  --color-ink-secondary: #3E485C;
+  --color-ink-tertiary: #525E75;
+  --color-ink-on-dark: #F4F5F0;
+  --color-ink-on-dark-muted: #B3C0D4;
+  --color-ink-on-dark-subtle: #93A7C6;
+  --color-ink-on-dark-accent: #7CA4FF;
+  --color-ink-on-dark-link: #93C5FD;
+  --color-ink-on-cobalt: #FFFFFF;
+  --color-ink-on-cobalt-muted: #DCE8FF;
+  --color-border-light: #D6DCE6;
+  --color-border-light-strong: #B8C2D3;
+  --color-border-dark: rgba(244, 245, 240, 0.14);
+  --color-border-dark-strong: rgba(244, 245, 240, 0.26);
+  --color-wa-light-bg: #15803D;
+  --color-wa-light-bg-hover: #166534;
+  --color-wa-light-ink: #FFFFFF;
+  --color-wa-dark-bg: #22C55E;
+  --color-wa-dark-bg-hover: #4ADE80;
+  --color-wa-dark-ink: #042411;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-error: #B91C1C;
+  --color-info: #1D4ED8;
+  --typography-heading: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --typography-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif;
+  --typography-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-primary-bg: #2457FF;
+  --button-primary-bg-hover: #1D4ED8;
+  --button-primary-ink: #FFFFFF;
+  --button-radius: 999px;
+  --button-min-height: 50px;
+  --brand-mark-bg: #2457FF;
+  --brand-mark-ink: #FFFFFF;
+  --brand-mark-radius: 9px;
+  --banner-safe-zone-ratio: 0.8;
+  --banner-cta-min-height: 44px;
+}
+
+/* === DARK MODE === */
+.dark {
+  --color-bg: #070B12;
+  --color-surface: #0D1320;
+  --color-text-primary: #F4F5F0;
+  --color-text-secondary: #B3C0D4;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
+  --color-info: #7CA4FF;
+}

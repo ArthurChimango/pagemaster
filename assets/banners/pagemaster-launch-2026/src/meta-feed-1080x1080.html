@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>PageMaster — Meta/Instagram Feed 1080x1080</title>
+  <link rel="stylesheet" href="../../../../assets/design-tokens.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/manrope/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/jetbrains-mono/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--color-surface-obsidian);
+      color: var(--color-ink-on-dark);
+      font-family: var(--typography-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1080px;
+      background:
+        radial-gradient(ellipse 68% 58% at 80% 34%, rgba(36, 87, 255, 0.30) 0%, rgba(29, 78, 216, 0.08) 48%, transparent 72%),
+        radial-gradient(ellipse 52% 45% at 15% 88%, rgba(124, 164, 255, 0.14) 0%, transparent 65%),
+        var(--color-surface-obsidian);
+      overflow: hidden;
+      padding: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    /* Subtle architectural grid lines */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 245, 240, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 245, 240, 0.045) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(circle at 60% 45%, black 35%, transparent 90%);
+      pointer-events: none;
+    }
+    /* Right architectural glass monolith visual */
+    .visual-frame {
+      position: absolute;
+      right: -34px;
+      top: 150px;
+      width: 560px;
+      height: 540px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 245, 240, 0.14);
+      box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.85);
+      opacity: 0.92;
+    }
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      transform: scale(1.06);
+    }
+    .visual-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 11, 18, 0.92) 0%, rgba(7, 11, 18, 0.36) 44%, rgba(7, 11, 18, 0.12) 100%),
+        linear-gradient(180deg, rgba(7, 11, 18, 0.25) 0%, transparent 45%, rgba(7, 11, 18, 0.82) 100%);
+    }
+    .top-bar, .hero-copy, .bottom-bar {
+      position: relative;
+      z-index: 2;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(244, 245, 240, 0.14);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: var(--color-surface-cobalt-strong);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--typography-heading);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand-name {
+      font-family: var(--typography-heading);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--color-ink-on-dark);
+    }
+    .tag {
+      font-family: var(--typography-mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-ink-on-dark-link);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(147, 197, 253, 0.30);
+      background: rgba(13, 19, 32, 0.78);
+    }
+    .hero-copy {
+      max-width: 660px;
+      margin-top: 24px;
+      margin-bottom: auto;
+      padding-top: 38px;
+    }
+    h1 {
+      font-family: var(--typography-heading);
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.038em;
+      color: var(--color-ink-on-dark);
+    }
+    .accent {
+      color: var(--color-ink-on-dark-accent);
+    }
+    .lead {
+      margin-top: 30px;
+      max-width: 520px;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--color-ink-on-dark-muted);
+    }
+    .specs {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 720px;
+    }
+    .spec {
+      background: rgba(13, 19, 32, 0.88);
+      border: 1px solid rgba(244, 245, 240, 0.16);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .spec-k {
+      font-family: var(--typography-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-ink-on-dark-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .spec-v {
+      margin-top: 8px;
+      font-family: var(--typography-heading);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ink-on-dark);
+    }
+    .bottom-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(244, 245, 240, 0.16);
+    }
+    .proof {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .proof-main {
+      font-family: var(--typography-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-ink-on-dark-link);
+    }
+    .proof-sub {
+      font-size: 18px;
+      color: var(--color-ink-on-dark-muted);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 70px;
+      padding: 0 36px;
+      border-radius: 999px;
+      background: var(--color-wa-dark-bg);
+      color: var(--color-wa-dark-ink);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      box-shadow: 0 18px 40px -12px rgba(34, 197, 94, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-bg"></div>
+    <div class="visual-frame">
+      <img src="../../../../public/assets/hero-stage.jpg" alt="" />
+    </div>
+
+    <header class="top-bar">
+      <div class="brand">
+        <div class="mark">PM.</div>
+        <span class="brand-name">PageMaster</span>
+      </div>
+      <div class="tag">LP EXPRESS · NEXT.JS</div>
+    </header>
+
+    <main class="hero-copy">
+      <h1>
+        Páginas rápidas que <span class="accent">geram contatos</span> no WhatsApp.
+      </h1>
+      <p class="lead">
+        Copy por áudio de 10 min, Pixel Meta, GTM e 1º ano de .com.br no seu nome.
+      </p>
+
+      <div class="specs">
+        <div class="spec">
+          <div class="spec-k">LP Express</div>
+          <div class="spec-v">R$ 790</div>
+        </div>
+        <div class="spec">
+          <div class="spec-k">Entrega</div>
+          <div class="spec-v">7 dias úteis</div>
+        </div>
+        <div class="spec">
+          <div class="spec-k">Mensalidade</div>
+          <div class="spec-v">Zero</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="proof">
+        <span class="proof-main">pagemaster26.com.br</span>
+        <span class="proof-sub">50/50 após prévia · 7 sites reais no ar</span>
+      </div>
+      <div class="cta">
+        <span>Chamar no WhatsApp</span>
+        <span>→</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageMaster (PM.) — Brand Book &amp; Banner Kit 2026</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+  <link rel="stylesheet" href="../../../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+  <link rel="stylesheet" href="../../../node_modules/@fontsource-variable/manrope/index.css" />
+  <link rel="stylesheet" href="../../../node_modules/@fontsource-variable/jetbrains-mono/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--color-surface-obsidian);
+      color: var(--color-ink-on-dark);
+      font-family: var(--typography-body);
+      line-height: 1.55;
+      padding: 48px clamp(20px, 4vw, 64px) 96px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(244, 245, 240, 0.14);
+    }
+    h1, h2, h3 { font-family: var(--typography-heading); letter-spacing: -0.03em; }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; margin-top: 12px; }
+    .mono { font-family: var(--typography-mono); font-size: 0.8rem; color: var(--color-ink-on-dark-link); letter-spacing: 0.06em; text-transform: uppercase; }
+    .sub { color: var(--color-ink-on-dark-muted); max-width: 60ch; margin-top: 10px; }
+    section { margin-top: 56px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(244, 245, 240, 0.12);
+    }
+    .sec-head h2 { font-size: 1.75rem; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 245, 240, 0.14);
+      background: var(--color-surface-obsidian-soft);
+    }
+    .swatch-chip {
+      height: 86px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: var(--typography-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .swatch-body { padding: 14px; font-size: 0.85rem; }
+    .swatch-body strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+    .swatch-body span { color: var(--color-ink-on-dark-muted); font-size: 0.78rem; }
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .logo-card {
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1px solid rgba(244, 245, 240, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .logo-card.dark { background: #070B12; }
+    .logo-card.light { background: #F4F5F0; color: #090E1A; }
+    .logo-card.cobalt { background: #1D4ED8; }
+    .logo-card img { max-height: 62px; width: auto; }
+    .logo-card small { font-family: var(--typography-mono); font-size: 0.72rem; opacity: 0.8; }
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+    }
+    .banner-card {
+      background: var(--color-surface-obsidian-soft);
+      border: 1px solid rgba(244, 245, 240, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .banner-preview {
+      background: #04070D;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+    .banner-preview img {
+      max-width: 100%;
+      max-height: 440px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.75);
+    }
+    .banner-meta {
+      padding: 18px 22px 22px;
+      border-top: 1px solid rgba(244, 245, 240, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .banner-meta h3 { font-size: 1.15rem; }
+    .banner-meta p { font-size: 0.88rem; color: var(--color-ink-on-dark-muted); }
+    .banner-meta code {
+      margin-top: 6px;
+      font-family: var(--typography-mono);
+      font-size: 0.72rem;
+      color: var(--color-ink-on-dark-link);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="mono">Brand System &amp; Creative Kit · v2.0 · WCAG 2.1 AA/AAA</div>
+        <h1>PageMaster (`PM.`) — Identidade &amp; Banners</h1>
+        <p class="sub">Swiss-Brazilian Architectural Press &amp; Precision Engineering Studio. Todos os pares cromáticos validados matematicamente (≥ 4.5:1 AA) e criativos exportados nas dimensões exatas de cada canal.</p>
+      </div>
+      <img src="../../logos/logo_pagemaster-brand_horizontal_20261209_dark.svg" alt="PageMaster" height="58" />
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>Sistema de Logos Vetoriais (`PM.`)</h2>
+        <span class="mono">assets/logos/</span>
+      </div>
+      <div class="logos">
+        <div class="logo-card dark">
+          <img src="../../logos/logo_pagemaster-brand_horizontal_20261209_dark.svg" alt="Horizontal Dark" />
+          <small>Horizontal · Fundo Obsidiana</small>
+        </div>
+        <div class="logo-card light">
+          <img src="../../logos/logo_pagemaster-brand_horizontal_20261209_light.svg" alt="Horizontal Light" />
+          <small>Horizontal · Fundo Papel Mineral</small>
+        </div>
+        <div class="logo-card cobalt">
+          <img src="../../logos/logo_pagemaster-brand_monochrome_20261209_white.svg" alt="Mono White" />
+          <small>Monocromático Branco · Fundo Cobalto</small>
+        </div>
+        <div class="logo-card light">
+          <img src="../../logos/logo_pagemaster-brand_mark-cobalt_20261209.svg" alt="Mark Cobalt" />
+          <small>Monograma PM. · Avatar / Favicon</small>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Paleta de Cores &amp; Contraste WCAG 2.1</h2>
+        <span class="mono">60% Neutros · 30% Tinta · 10% Ação</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#070B12;color:#F4F5F0;"><span>#070B12</span><span>17.99:1 AAA</span></div>
+          <div class="swatch-body"><strong>Obsidian Surface</strong><span>Hero, Portfólio, Footer, Dark Ads</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#F4F5F0;color:#090E1A;"><span>#F4F5F0</span><span>17.59:1 AAA</span></div>
+          <div class="swatch-body"><strong>Mineral Paper</strong><span>Seções editoriais e banners claros</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#2457FF;color:#FFFFFF;"><span>#2457FF</span><span>5.41:1 AA</span></div>
+          <div class="swatch-body"><strong>Cobalt Strong</strong><span>CTA principal, selo PM., foco</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#1D4ED8;color:#FFFFFF;"><span>#1D4ED8</span><span>6.70:1 AA</span></div>
+          <div class="swatch-body"><strong>Cobalt Dark</strong><span>Hover, blocos de fechamento, links</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#7CA4FF;color:#070B12;"><span>#7CA4FF</span><span>8.08:1 AAA</span></div>
+          <div class="swatch-body"><strong>Cobalt Light</strong><span>Destaque tipográfico sobre obsidiana</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#15803D;color:#FFFFFF;"><span>#15803D</span><span>5.02:1 AA</span></div>
+          <div class="swatch-body"><strong>WhatsApp Light</strong><span>CTA WhatsApp em superfícies claras</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#22C55E;color:#042411;"><span>#22C55E</span><span>7.28:1 AAA</span></div>
+          <div class="swatch-body"><strong>WhatsApp Dark</strong><span>CTA WhatsApp sobre obsidiana (tinta #042411)</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#3E485C;color:#FFFFFF;"><span>#3E485C</span><span>9.19:1 AAA</span></div>
+          <div class="swatch-body"><strong>Ink Secondary</strong><span>Textos de apoio sobre papel/branco</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Kit Multi-Formato de Banners Exportados (PNG)</h2>
+        <span class="mono">6 Peças · 3 Direções de Arte</span>
+      </div>
+      <div class="banner-grid">
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_meta-feed-lp-express_20261209_1080x1080.png" alt="Meta Feed 1080x1080" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">1080 × 1080 · 1:1 · Dark Mode Architectural</span>
+            <h3>Meta / Instagram Feed — LP Express 7 Dias</h3>
+            <p>Oferta carro-chefe R$ 790 com prova técnica e CTA WhatsApp AAA (#22C55E / #042411).</p>
+            <code>banner_pagemaster-launch_meta-feed-lp-express_20261209_1080x1080.png</code>
+          </div>
+        </article>
+
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_ig-story-sem-risco_20261209_1080x1920.png" alt="Instagram Story 1080x1920" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">1080 × 1920 · 9:16 · Dark + Cobalt Conversion</span>
+            <h3>Instagram Stories / Reels — Zero Risco 50/50</h3>
+            <p>Respeita zona segura vertical (220px topo / 280px rodapé) para não colidir com UI do app.</p>
+            <code>banner_pagemaster-launch_ig-story-sem-risco_20261209_1080x1920.png</code>
+          </div>
+        </article>
+
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_og-link-pacotes_20261209_1200x628.png" alt="OG / Meta Link 1200x628" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">1200 × 628 · 1.91:1 · Swiss Editorial Paper</span>
+            <h3>OpenGraph / Meta Link Ad — Tabela de Pacotes</h3>
+            <p>Alternância Papel Mineral (#F4F5F0) + painel Obsidiana com todos os valores reais fechados.</p>
+            <code>banner_pagemaster-launch_og-link-pacotes_20261209_1200x628.png</code>
+          </div>
+        </article>
+
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_social-header_20261209_1500x500.png" alt="Social Header 1500x500" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">1500 × 500 · 3:1 · Obsidian Monolith</span>
+            <h3>LinkedIn / X — Capa Institucional</h3>
+            <p>Margem esquerda de 350px livre para evitar sobreposição do avatar do perfil.</p>
+            <code>banner_pagemaster-launch_social-header_20261209_1500x500.png</code>
+          </div>
+        </article>
+
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_gdn-med-rect_20261209_300x250.png" alt="GDN 300x250" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">300 × 250 · 6:5 · High-Contrast Cobalt</span>
+            <h3>Google Display — Medium Rectangle</h3>
+            <p>Unidade de maior CTR na rede de display, CTA 44px e leitura instantânea.</p>
+            <code>banner_pagemaster-launch_gdn-med-rect_20261209_300x250.png</code>
+          </div>
+        </article>
+
+        <article class="banner-card">
+          <div class="banner-preview">
+            <img src="banner_pagemaster-launch_gdn-leaderboard_20261209_728x90.png" alt="GDN 728x90" />
+          </div>
+          <div class="banner-meta">
+            <span class="mono">728 × 90 · 8:1 · Obsidian Precision Bar</span>
+            <h3>Google Display — Leaderboard</h3>
+            <p>Faixa horizontal enxuta com separação estrutural entre marca, proposta e CTA.</p>
+            <code>banner_pagemaster-launch_gdn-leaderboard_20261209_728x90.png</code>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

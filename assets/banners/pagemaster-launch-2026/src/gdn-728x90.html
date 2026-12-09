@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=728, initial-scale=1.0" />
+  <title>PageMaster — Google Display Leaderboard 728x90</title>
+  <link rel="stylesheet" href="../../../../assets/design-tokens.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/manrope/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/jetbrains-mono/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 728px;
+      height: 90px;
+      overflow: hidden;
+      background: var(--color-surface-obsidian);
+      color: var(--color-ink-on-dark);
+      font-family: var(--typography-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 728px;
+      height: 90px;
+      background:
+        radial-gradient(ellipse 40% 130% at 88% 50%, rgba(36, 87, 255, 0.34) 0%, transparent 72%),
+        var(--color-surface-obsidian);
+      border: 1px solid rgba(244, 245, 240, 0.14);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--color-surface-cobalt-strong);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--typography-heading);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .name {
+      font-family: var(--typography-heading);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(244, 245, 240, 0.18);
+      flex-shrink: 0;
+    }
+    .copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .headline {
+      font-family: var(--typography-heading);
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--color-ink-on-dark);
+      white-space: nowrap;
+    }
+    .accent {
+      color: var(--color-ink-on-dark-accent);
+    }
+    .meta {
+      font-family: var(--typography-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-ink-on-dark-muted);
+      white-space: nowrap;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--color-surface-cobalt-strong);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="brand">
+      <div class="mark">PM.</div>
+      <span class="name">PageMaster</span>
+    </div>
+    <div class="divider"></div>
+    <div class="copy">
+      <div class="headline">Landing pages rápidas <span class="accent">a partir de R$ 490</span></div>
+      <div class="meta">5–7 DIAS ÚTEIS · SEM MENSALIDADE · 50/50 APÓS PRÉVIA</div>
+    </div>
+    <div class="cta">Simular →</div>
+  </div>
+</body>
+</html>

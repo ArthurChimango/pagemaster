@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96" role="img" aria-label="PageMaster logo monocromático branco">
+  <title>PageMaster — Logo Monocromático Branco</title>
+  <rect x="0" y="12" width="72" height="72" rx="18" fill="#FFFFFF"/>
+  <text x="36" y="60" text-anchor="middle" fill="#070B12" font-family="'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif" font-size="31" font-weight="800" letter-spacing="-1.2">PM.</text>
+  <text x="92" y="54" fill="#FFFFFF" font-family="'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.4">PageMaster</text>
+  <text x="94" y="76" fill="#DCE8FF" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.8">ENGENHARIA WEB · BRASIL</text>
+</svg>

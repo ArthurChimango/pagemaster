@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>PageMaster — Instagram Stories 1080x1920</title>
+  <link rel="stylesheet" href="../../../../assets/design-tokens.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/manrope/index.css" />
+  <link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/jetbrains-mono/index.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--color-surface-obsidian);
+      color: var(--color-ink-on-dark);
+      font-family: var(--typography-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 24%, rgba(36, 87, 255, 0.30) 0%, rgba(29, 78, 216, 0.08) 54%, transparent 78%),
+        var(--color-surface-obsidian);
+      /* Respect Instagram Stories UI safe zones: 220px top, 280px bottom, 84px sides */
+      padding: 220px 84px 280px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 245, 240, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 245, 240, 0.04) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+    .top, .stage, .copy-block, .bottom { position: relative; z-index: 2; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--color-surface-cobalt-strong);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--typography-heading);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand-name {
+      font-family: var(--typography-heading);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .slot-pill {
+      font-family: var(--typography-mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #FBBF24;
+      background: rgba(13, 19, 32, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .stage {
+      margin-top: 44px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 245, 240, 0.16);
+      background: var(--color-surface-obsidian-soft);
+      box-shadow: 0 36px 80px -24px rgba(0, 0, 0, 0.85);
+    }
+    .stage-img {
+      position: relative;
+      height: 410px;
+      overflow: hidden;
+    }
+    .stage-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .stage-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,18,0.08) 0%, rgba(7,11,18,0.82) 100%);
+    }
+    .stage-bar {
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(244, 245, 240, 0.12);
+    }
+    .stage-bar-left {
+      font-family: var(--typography-mono);
+      font-size: 16px;
+      color: var(--color-ink-on-dark-link);
+    }
+    .stage-bar-right {
+      font-family: var(--typography-mono);
+      font-size: 16px;
+      color: var(--color-ink-on-dark-subtle);
+    }
+    .copy-block {
+      margin-top: 52px;
+    }
+    h1 {
+      font-family: var(--typography-heading);
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.038em;
+      color: var(--color-ink-on-dark);
+    }
+    .accent {
+      color: var(--color-ink-on-dark-accent);
+    }
+    .lead {
+      margin-top: 30px;
+      font-size: 28px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: var(--color-ink-on-dark-muted);
+    }
+    .price-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .price-card {
+      background: var(--color-surface-obsidian-card);
+      border: 1px solid rgba(244, 245, 240, 0.16);
+      border-radius: 16px;
+      padding: 24px 26px;
+    }
+    .price-card.featured {
+      background: var(--color-surface-cobalt);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .pc-label {
+      font-family: var(--typography-mono);
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-ink-on-dark-subtle);
+    }
+    .price-card.featured .pc-label {
+      color: var(--color-ink-on-cobalt-muted);
+    }
+    .pc-val {
+      margin-top: 8px;
+      font-family: var(--typography-heading);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+    .pc-sub {
+      margin-top: 6px;
+      font-size: 18px;
+      color: var(--color-ink-on-dark-muted);
+    }
+    .price-card.featured .pc-sub {
+      color: var(--color-ink-on-cobalt-muted);
+    }
+    .bottom {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(244, 245, 240, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .domain {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .domain strong {
+      font-family: var(--typography-mono);
+      font-size: 20px;
+      color: var(--color-ink-on-dark-link);
+    }
+    .domain span {
+      font-size: 18px;
+      color: var(--color-ink-on-dark-muted);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 76px;
+      padding: 0 40px;
+      border-radius: 999px;
+      background: var(--color-surface-cobalt-strong);
+      color: #FFFFFF;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      box-shadow: 0 20px 44px -12px rgba(36, 87, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-bg"></div>
+
+    <header class="top">
+      <div class="brand">
+        <div class="mark">PM.</div>
+        <span class="brand-name">PageMaster</span>
+      </div>
+      <div class="slot-pill">MÁX. 6 VAGAS / MÊS</div>
+    </header>
+
+    <section class="stage">
+      <div class="stage-img">
+        <img src="../../../../public/assets/hero-stage.jpg" alt="" />
+      </div>
+      <div class="stage-bar">
+        <span class="stage-bar-left">HTML &amp; NEXT.JS · NETLIFY / CLOUDFLARE</span>
+        <span class="stage-bar-right">7 SITES NO AR</span>
+      </div>
+    </section>
+
+    <main class="copy-block">
+      <h1>
+        Só pague 50% <span class="accent">depois de aprovar</span> o visual.
+      </h1>
+      <p class="lead">
+        Áudio de 10 min no WhatsApp. Domínio .com.br e hospedagem no seu CPF/CNPJ, sem mensalidade obrigatória.
+      </p>
+
+      <div class="price-strip">
+        <div class="price-card">
+          <div class="pc-label">LP Essencial · HTML</div>
+          <div class="pc-val">R$ 490</div>
+          <div class="pc-sub">Até 5 dias úteis</div>
+        </div>
+        <div class="price-card featured">
+          <div class="pc-label">LP Express · Next.js</div>
+          <div class="pc-val">R$ 790</div>
+          <div class="pc-sub">Copy + Pixel + .com.br</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <div class="domain">
+        <strong>pagemaster26.com.br</strong>
+        <span>(34) 9977-8403 · Contrato e NF opcionais</span>
+      </div>
+      <div class="cta">
+        <span>Simular orçamento</span>
+        <span>→</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

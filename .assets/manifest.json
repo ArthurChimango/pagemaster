@@ -1,0 +1,97 @@
+{
+  "brand": "PageMaster (PM.)",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-09",
+  "sourceOfTruth": "docs/brand-guidelines.md",
+  "assets": [
+    {
+      "path": "assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg",
+      "type": "logo",
+      "campaign": "pagemaster-brand",
+      "dimensions": "128x128",
+      "status": "approved"
+    },
+    {
+      "path": "assets/logos/logo_pagemaster-brand_horizontal_20261209_dark.svg",
+      "type": "logo",
+      "campaign": "pagemaster-brand",
+      "dimensions": "420x96",
+      "status": "approved"
+    },
+    {
+      "path": "assets/logos/logo_pagemaster-brand_horizontal_20261209_light.svg",
+      "type": "logo",
+      "campaign": "pagemaster-brand",
+      "dimensions": "420x96",
+      "status": "approved"
+    },
+    {
+      "path": "assets/logos/logo_pagemaster-brand_monochrome_20261209_white.svg",
+      "type": "logo",
+      "campaign": "pagemaster-brand",
+      "dimensions": "420x96",
+      "status": "approved"
+    },
+    {
+      "path": "assets/logos/logo_pagemaster-brand_monochrome_20261209_dark.svg",
+      "type": "logo",
+      "campaign": "pagemaster-brand",
+      "dimensions": "420x96",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_meta-feed-lp-express_20261209_1080x1080.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "Meta / Instagram Feed",
+      "dimensions": "1080x1080",
+      "artDirection": "Dark Mode Architectural Obsidian",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_ig-story-sem-risco_20261209_1080x1920.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "Instagram Stories / Reels",
+      "dimensions": "1080x1920",
+      "artDirection": "Dark + Cobalt Conversion",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_og-link-pacotes_20261209_1200x628.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "Meta Link Ad / OpenGraph",
+      "dimensions": "1200x628",
+      "artDirection": "Swiss Editorial Paper + Cobalt",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_social-header_20261209_1500x500.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "LinkedIn / X Header",
+      "dimensions": "1500x500",
+      "artDirection": "Obsidian Monolith",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_gdn-med-rect_20261209_300x250.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "Google Display Medium Rectangle",
+      "dimensions": "300x250",
+      "artDirection": "High-Contrast Cobalt Conversion",
+      "status": "approved"
+    },
+    {
+      "path": "assets/banners/pagemaster-launch-2026/banner_pagemaster-launch_gdn-leaderboard_20261209_728x90.png",
+      "type": "banner",
+      "campaign": "pagemaster-launch",
+      "channel": "Google Display Leaderboard",
+      "dimensions": "728x90",
+      "artDirection": "Obsidian Precision Bar",
+      "status": "approved"
+    }
+  ]
+}
