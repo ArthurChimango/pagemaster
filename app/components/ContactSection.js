@@ -14,6 +14,7 @@ import {
 
 export default function ContactSection({ selectedPackage, selectionStamp }) {
   const [nome, setNome] = useState('');
+  const [empresa, setEmpresa] = useState('');
   const [customServico, setCustomServico] = useState({
     value: 'LP Express 7 Dias (Next.js) - R$ 790',
     stamp: -1,
@@ -32,11 +33,11 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
   const validate = () => {
     const nextErrors = {};
     if (!nome.trim()) {
-      nextErrors.nome = 'Informe seu nome para eu saber como te chamar.';
+      nextErrors.nome = 'Coloque seu nome para eu saber como te chamar.';
     }
     if (!mensagem.trim() || mensagem.trim().length < 6) {
       nextErrors.mensagem =
-        'Conte em poucas palavras qual é o seu ramo e o que espera do site.';
+        'Conte em poucas palavras o seu ramo e o que precisa no site ou sistema.';
     }
     return nextErrors;
   };
@@ -54,20 +55,20 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
     }
 
     setErrors({});
-    const message = [
+    const lines = [
       `Olá, PageMaster! Meu nome é *${nome.trim()}*.`,
-      '',
+      empresa.trim() ? `*Empresa / Nicho:* ${empresa.trim()}` : '',
       `*Pacote de interesse:* ${servico}`,
       `*Momento atual:* ${anuncia}`,
-      `*Sobre o negócio:* ${mensagem.trim()}`,
+      `*Sobre o projeto:* ${mensagem.trim()}`,
       '',
       'Quero verificar disponibilidade de vaga para começar.',
-    ].join('\n');
+    ].filter(Boolean);
 
-    const url = buildWhatsAppUrl(message);
+    const url = buildWhatsAppUrl(lines.join('\n'));
     window.open(url, '_blank', 'noopener,noreferrer');
     setSubmittedNotice(
-      'Mensagem pronta aberta no WhatsApp em uma nova aba. Se o bloqueador impediu a abertura, use o botão direto ao lado.'
+      'Abri sua mensagem pronta no WhatsApp em outra aba. Se o navegador bloqueou, use o botão direto ao lado.'
     );
   };
 
@@ -83,21 +84,22 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
         <div className="pm-contact-copy">
           <div className="pm-contact-availability">
             <span className="pm-availability-dot" aria-hidden="true" />
-            <span>Atendimento direto · máx. 6 vagas/mês</span>
+            <span>Atendimento direto · até 6 vagas/mês</span>
           </div>
 
           <div id="heading-contato">
             <SplitHeading
               as="h2"
               className="pm-section-title"
-              text="Me conte o que você vende. Eu respondo em até 2h úteis."
+              text="Me conte o que você vende. Eu indico o formato certo."
             />
           </div>
 
           <p>
-            Preencha os campos ao lado para abrir sua mensagem pronta no WhatsApp
-            já com o pacote selecionado. Se preferir calcular antes, abra o
-            simulador de orçamento online.
+            Preencha ao lado para abrir o WhatsApp com sua mensagem pronta e o
+            pacote escolhido. Se preferir, mande um áudio direto no{' '}
+            <strong className="tabular">{WHATSAPP_DISPLAY}</strong>. Atendo
+            Uberlândia (MG) e todo o Brasil.
           </p>
 
           <div className="pm-contact-links">
@@ -155,28 +157,43 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
             </div>
           )}
 
-          <div className="pm-field">
-            <label htmlFor="contato-nome">Seu nome</label>
-            <input
-              id="contato-nome"
-              name="nome"
-              type="text"
-              value={nome}
-              onChange={(event) => {
-                setNome(event.target.value);
-                if (errors.nome) setErrors((prev) => ({ ...prev, nome: '' }));
-              }}
-              placeholder="Como posso te chamar?"
-              autoComplete="name"
-              aria-invalid={Boolean(errors.nome)}
-              aria-describedby={errors.nome ? 'erro-nome' : undefined}
-              required
-            />
-            {errors.nome && (
-              <span id="erro-nome" className="pm-field-error">
-                {errors.nome}
-              </span>
-            )}
+          <div className="pm-field-grid">
+            <div className="pm-field">
+              <label htmlFor="contato-nome">Seu nome</label>
+              <input
+                id="contato-nome"
+                name="nome"
+                type="text"
+                value={nome}
+                onChange={(event) => {
+                  setNome(event.target.value);
+                  if (errors.nome) setErrors((prev) => ({ ...prev, nome: '' }));
+                }}
+                placeholder="Como posso te chamar?"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.nome)}
+                aria-describedby={errors.nome ? 'erro-nome' : undefined}
+                required
+              />
+              {errors.nome && (
+                <span id="erro-nome" className="pm-field-error">
+                  {errors.nome}
+                </span>
+              )}
+            </div>
+
+            <div className="pm-field">
+              <label htmlFor="contato-empresa">Empresa ou ramo</label>
+              <input
+                id="contato-empresa"
+                name="empresa"
+                type="text"
+                value={empresa}
+                onChange={(event) => setEmpresa(event.target.value)}
+                placeholder="Ex.: Clínica, restaurante, loja..."
+                autoComplete="organization"
+              />
+            </div>
           </div>
 
           <div className="pm-field">
@@ -221,7 +238,7 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
           </div>
 
           <div className="pm-field">
-            <label htmlFor="contato-mensagem">Sobre o seu negócio</label>
+            <label htmlFor="contato-mensagem">Sobre o seu projeto</label>
             <textarea
               id="contato-mensagem"
               name="mensagem"
@@ -233,7 +250,7 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
                   setErrors((prev) => ({ ...prev, mensagem: '' }));
                 }
               }}
-              placeholder="Qual o seu ramo e o que você espera do site?"
+              placeholder="Conte o que você vende e se precisa de página, loja ou sistema (agendamento / cardápio)..."
               aria-invalid={Boolean(errors.mensagem)}
               aria-describedby={errors.mensagem ? 'erro-mensagem' : undefined}
               required
@@ -247,7 +264,7 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
 
           <button
             type="submit"
-            className="pm-btn pm-btn-ink"
+            className="pm-btn pm-btn-cobalt"
             style={{ width: '100%' }}
           >
             <SolarIcon name="chat-round-dots-linear" size={18} />

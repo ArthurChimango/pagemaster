@@ -1,24 +1,102 @@
-export const WHATSAPP_NUMBER = '553499778403';
+export const WHATSAPP_NUMBER = '5534999778403';
 
-export const WHATSAPP_DISPLAY = '(34) 9977-8403';
+export const WHATSAPP_DISPLAY = '(34) 99977-8403';
 
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export const WHATSAPP_URL = buildWhatsAppUrl(
-  'Olá, PageMaster! Vim pelo site e quero conversar sobre um projeto.'
+  'Olá! Vim pelo site da PageMaster e quero conversar sobre um projeto para o meu negócio.'
 );
 
 export const SIMULATOR_URL = '/monte-seu-site/index.html';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/pagemaster26/';
 
+export const BRAND_LOGOS = {
+  horizontalDark:
+    '/assets/logos/logo_pagemaster-brand_horizontal_20261209_dark.svg',
+  horizontalLight:
+    '/assets/logos/logo_pagemaster-brand_horizontal_20261209_light.svg',
+  markCobalt:
+    '/assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg',
+  monoWhite:
+    '/assets/logos/logo_pagemaster-brand_monochrome_20261209_white.svg',
+};
+
 export const heroSpecs = [
-  { label: 'Investimento inicial', value: 'A partir de R$ 490' },
-  { label: 'Prazo médio', value: '5 a 7 dias úteis' },
-  { label: 'Modelo', value: 'Sem mensalidade' },
-  { label: 'Agenda direta', value: 'Máx. 6 vagas/mês' },
+  { label: 'Investimento', value: 'A partir de R$ 490' },
+  { label: 'Entrega', value: '5 a 10 dias úteis' },
+  { label: 'Pagamento', value: 'Sem mensalidade' },
+  { label: 'Agenda', value: 'Até 6 vagas/mês' },
+];
+
+export const webSystems = [
+  {
+    id: 'sistemas-sob-medida',
+    index: '01',
+    icon: 'calendar-linear',
+    title: 'Sistemas web sob medida',
+    stack: 'Next.js · Agendamento 24h · Cardápio digital',
+    priceHint: 'A partir de R$ 1.190',
+    packageValue: 'Institucional ou Sistema Web - R$ 1.190',
+    summary:
+      'Agendamento online 24h, cardápios digitais e pedidos de orçamento enviados no WhatsApp, sem comissão por venda nem mensalidade.',
+    bullets: [
+      'Agenda por horário ou cardápio com filtro no celular',
+      'Resumo do pedido enviado direto no seu WhatsApp',
+      'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+    ],
+  },
+  {
+    id: 'lojas-catalogos',
+    index: '02',
+    icon: 'shop-2-linear',
+    title: 'Lojas online e catálogos com painel',
+    stack: 'Painel admin · WhatsApp ou PIX e cartão',
+    priceHint: 'R$ 950 ou R$ 1.300',
+    packageValue: 'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
+    summary:
+      'Catálogo com painel próprio para você cadastrar, editar preços e pausar itens sozinho. Escolha pedidos no WhatsApp ou pagamento direto no site.',
+    bullets: [
+      'Você cadastra, muda preços e pausa produtos no painel',
+      'Modelo base (R$ 950): o cliente monta o carrinho e envia no WhatsApp',
+      'Upgrade (R$ 1.300): pagamento por PIX e cartão direto no site',
+    ],
+  },
+  {
+    id: 'landing-pages',
+    index: '03',
+    icon: 'bolt-circle-linear',
+    title: 'Landing pages para anúncios',
+    stack: 'HTML puro ou Next.js · Pixel Meta + GTM',
+    priceHint: 'R$ 490 ou R$ 790',
+    packageValue: 'LP Express 7 Dias (Next.js) - R$ 790',
+    summary:
+      'Páginas leves para tráfego no Google e Meta Ads. Abrem rápido no 4G e medem os cliques no seu botão de WhatsApp.',
+    bullets: [
+      'Briefing por áudio de 10 minutos no WhatsApp na LP Express',
+      'Pixel Meta, Google Tag Manager e cliques no WhatsApp configurados',
+      '1º ano de domínio .com.br incluso no pacote Next.js',
+    ],
+  },
+  {
+    id: 'sites-institucionais',
+    index: '04',
+    icon: 'server-square-linear',
+    title: 'Sites institucionais',
+    stack: 'Next.js · Até 5 páginas · SEO local',
+    priceHint: 'R$ 1.190',
+    packageValue: 'Institucional ou Sistema Web - R$ 1.190',
+    summary:
+      'Para clínicas, escritórios, consultorias e empresas B2B apresentarem serviços e equipe com domínio .com.br no próprio CPF ou CNPJ.',
+    bullets: [
+      'Até 5 páginas feitas em Next.js sob medida',
+      'SEO técnico, dados estruturados e leitura limpa no celular',
+      'Entrega em até 10 dias úteis, com contrato e Nota Fiscal opcionais',
+    ],
+  },
 ];
 
 export const packages = [
@@ -29,75 +107,75 @@ export const packages = [
     price: 'R$ 490',
     billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
     description:
-      'A opção mais acessível para colocar uma oferta direta no ar com carregamento leve no celular.',
+      'A opção mais econômica para colocar uma oferta no ar com carregamento rápido no celular.',
     featured: false,
     items: [
       'Landing page em HTML puro com até 4 seções',
-      'Visual adaptado às cores e identidade da sua marca',
+      'Visual montado com as cores e a identidade da sua marca',
       'Botão de WhatsApp com mensagem pronta para o cliente enviar',
-      'Você manda os textos base e fotos; eu organizo e publico',
-      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
-      'Entrega em até 5 dias úteis e 30 dias de suporte para ajustes',
+      'Você manda os textos e as fotos; eu organizo e publico',
+      'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+      'Entrega em até 5 dias úteis e 30 dias de suporte',
     ],
     ctaLabel: 'Escolher LP Essencial',
     selectValue: 'LP Essencial (HTML) - R$ 490',
   },
   {
     id: 'lp-express',
-    tag: 'Mais escolhido · Next.js · 6 vagas/mês',
+    tag: 'Next.js · até 6 vagas/mês',
     name: 'LP Express 7 Dias (Next.js)',
     price: 'R$ 790',
     billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
     description:
-      'Feita em Next.js para quem anuncia no Google ou Meta Ads e prefere mandar um áudio em vez de escrever os textos.',
+      'Em Next.js, para quem anuncia no Google ou Meta Ads e prefere mandar um áudio em vez de escrever os textos.',
     featured: true,
     items: [
       'Você manda um áudio de 10 minutos no WhatsApp e eu escrevo os textos',
-      'Estrutura em Next.js, preparada para SEO e futuras expansões',
-      'Design sob medida com as seções necessárias para sua oferta',
-      'Pixel Meta, Google Tag Manager e rastreamento de cliques no WhatsApp',
+      'Código em Next.js, pronto para SEO e futuras páginas',
+      'Layout montado para a sua oferta, sem modelo engessado',
+      'Pixel Meta, Google Tag Manager e cliques no WhatsApp medidos',
       '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
-      'Entrega em até 7 dias úteis e 30 dias de suporte após publicar',
+      'Entrega em até 7 dias úteis e 30 dias de suporte',
     ],
     ctaLabel: 'Escolher LP Express',
     selectValue: 'LP Express 7 Dias (Next.js) - R$ 790',
   },
   {
     id: 'loja-online',
-    tag: 'Loja Online · Painel Admin',
+    tag: 'Loja online · painel admin',
     name: 'Loja Catálogo / Online',
     price: 'R$ 950',
-    billing: 'Modelo base (WhatsApp). Com pagamento direto no site: R$ 1.300.',
+    billing: 'Base no WhatsApp (R$ 950). Pagamento no site: R$ 1.300.',
     description:
-      'Loja com todos os seus produtos e painel administrativo próprio. Venda pelo WhatsApp sem comissão ou com pagamento online.',
+      'Sua loja com painel para gerenciar produtos. Venda pelo WhatsApp sem comissão ou receba por PIX e cartão no site.',
     featured: false,
     items: [
-      'Todos os seus produtos organizados com fotos, preços e categorias',
-      'Painel administrativo para você cadastrar, editar e pausar itens',
-      'Modelo base (R$ 950): carrinho envia o pedido pronto no seu WhatsApp',
-      'Upgrade opcional (R$ 1.300 total): checkout com pagamento direto no site (PIX e cartão)',
+      'Catálogo organizado com fotos, preços e categorias',
+      'Painel admin para você cadastrar, editar e pausar itens',
+      'Modelo base (R$ 950): carrinho envia o pedido pronto no WhatsApp',
+      'Upgrade (R$ 1.300 total): checkout com PIX e cartão direto no site',
       '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
-      'Sem mensalidade obrigatória e 30 dias de suporte pós-entrega',
+      'Sem mensalidade obrigatória e 30 dias de suporte',
     ],
     ctaLabel: 'Escolher Loja Online',
     selectValue: 'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
   },
   {
     id: 'institucional-sistema',
-    tag: 'Site Completo ou Sistema · Next.js',
+    tag: 'Site ou sistema · Next.js',
     name: 'Institucional ou Sistema Web',
     price: 'R$ 1.190',
     billing: 'Pagamento único (50/50 ou integral). Sem comissão.',
     description:
-      'Site institucional com até 5 páginas ou página com cardápio digital ou agendamento online em Next.js.',
+      'Site institucional de até 5 páginas ou landing page com cardápio digital ou agendamento online em Next.js.',
     featured: false,
     items: [
-      'Site institucional (até 5 páginas) ou LP com sistema web',
-      'Opções de sistema: cardápio digital ou agendamento online 24h',
+      'Site institucional (até 5 páginas) ou página com sistema web',
+      'Opções de sistema: cardápio digital ou agendamento 24h',
       'Pixel Meta, Google Tag Manager e SEO local configurados',
       '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
-      'Entrega em até 10 dias úteis (contrato e Nota Fiscal opcionais)',
-      '30 dias de suporte e ajustes após a publicação',
+      'Entrega em até 10 dias úteis, com contrato e Nota Fiscal opcionais',
+      '30 dias de suporte e ajustes depois de publicar',
     ],
     ctaLabel: 'Escolher Institucional ou Sistema',
     selectValue: 'Institucional ou Sistema Web - R$ 1.190',
@@ -108,23 +186,23 @@ export const steps = [
   {
     number: '01',
     timing: 'Dia 1 · 10 min no WhatsApp',
-    title: 'Você conta o que vende em um áudio de 10 minutos',
+    title: 'Você explica o que vende em um áudio de 10 minutos',
     description:
-      'Sem formulários longos. Você explica seu negócio no WhatsApp, escolhe o pacote e eu cuido da estrutura, da copy e do visual.',
+      'Sem formulários longos. Você conta como seu negócio funciona no WhatsApp, escolhe o pacote e eu cuido dos textos e do visual.',
   },
   {
     number: '02',
-    timing: 'Dia 2 a 4 · Revisão visual',
-    title: 'Você aprova a prévia e escolhe como pagar',
+    timing: 'Dias 2 a 4 · Prévia visual',
+    title: 'Você revisa a prévia e escolhe como pagar',
     description:
-      'Eu monto a prévia do projeto para você revisar. Você escolhe pagar 50% após aprovar o visual e 50% na entrega, ou fazer o pagamento integral.',
+      'Eu envio a prévia do projeto para você testar. Se aprovar, escolhe entre pagar 50% agora e 50% na entrega ou quitar o valor integral.',
   },
   {
     number: '03',
-    timing: 'Dia 5 a 7 · Publicação no ar',
-    title: 'Site publicado no Netlify ou Cloudflare em 5 a 7 dias úteis',
+    timing: 'Dias 5 a 7 · Publicação',
+    title: 'Projeto publicado no Netlify ou Cloudflare',
     description:
-      'Eu configuro o domínio .com.br, a hospedagem na sua conta e os testes no celular. Seu site entra no ar pronto para receber contatos.',
+      'Eu configuro o domínio .com.br, subo o projeto na sua conta de hospedagem e testo no celular antes de colocar no ar.',
   },
 ];
 
@@ -132,36 +210,36 @@ export const guarantees = [
   {
     icon: 'wallet',
     tag: 'Pagamento flexível',
-    title: '50/50 após prévia ou integral',
+    title: '50/50 após a prévia ou integral',
     description:
-      'Você decide: paga metade só depois de aprovar o visual e o restante na entrega, ou quita de uma vez.',
+      'Você escolhe: paga metade depois de aprovar o visual e o restante na entrega, ou paga tudo de uma vez.',
   },
   {
     icon: 'document',
     tag: 'Formalização opcional',
-    title: 'Contrato e Nota Fiscal se precisar',
+    title: 'Contrato e Nota Fiscal opcionais',
     description:
-      'Faço contrato de prestação de serviços e emito Nota Fiscal sempre que você ou sua empresa precisarem.',
+      'Envio contrato de prestação de serviços e emito Nota Fiscal quando você ou sua empresa precisarem.',
   },
   {
     icon: 'shield',
     tag: 'Domínio e hospedagem seus',
-    title: 'Netlify ou Cloudflare no seu nome',
+    title: 'Domínio e hospedagem no seu nome',
     description:
-      'O domínio .com.br fica no seu CPF/CNPJ e a hospedagem na sua conta. A estrutura do código é propriedade intelectual da PageMaster, licenciada para uso do seu negócio em contrato.',
+      'O domínio .com.br fica no seu CPF ou CNPJ e a hospedagem na sua conta do Netlify ou Cloudflare. O código-fonte é propriedade da PageMaster, licenciado em contrato para uso do seu negócio.',
   },
   {
     icon: 'clock',
     tag: 'Sem mensalidade obrigatória',
-    title: 'Regras claras após 30 dias',
+    title: 'Suporte claro após 30 dias',
     description:
-      'Você tem 30 dias de suporte inclusos (e painel admin nas lojas). Depois disso, ajustes avulsos custam R$ 149 ou R$ 199/mês no plano opcional.',
+      'O projeto inclui 30 dias de suporte (e as lojas vêm com painel admin). Depois desse prazo, ajustes avulsos custam R$ 149 ou R$ 199/mês no plano opcional.',
   },
 ];
 
 /**
  * Verified live client portfolio projects.
- * Image provenance: pre-existing project showcase media stored under /public/assets/images/.
+ * Image provenance: local project showcase media stored under /public/assets/.
  */
 export const projects = [
   {
@@ -169,11 +247,11 @@ export const projects = [
     title: 'Instituto Ferreira Filippo',
     category: 'landing',
     categoryLabel: 'Landing page',
-    segment: 'Saúde & Terapia',
+    segment: 'Saúde e terapia',
     description:
-      'Landing page de alto padrão com páginas complementares para psicoterapia, constelação e mentorias.',
+      'Landing page e páginas complementares para psicoterapia, constelação e mentorias.',
     image: '/assets/images/instituto-ferreira-filippo.webp',
-    alt: 'Ambiente acolhedor de consultório do Instituto Ferreira Filippo',
+    alt: 'Consultório do Instituto Ferreira Filippo',
     href: 'https://institutoferreirafilippo.com.br/',
     domain: 'institutoferreirafilippo.com.br',
     featured: true,
@@ -184,11 +262,11 @@ export const projects = [
     title: 'Ecossistema IsaBlack',
     category: 'b2b',
     categoryLabel: 'Site institucional',
-    segment: 'Arquitetura, Mídia & Ensino',
+    segment: 'Arquitetura, mídia e ensino',
     description:
-      'Arquitetura, mídia, conteúdo e ensino reunidos em um único endereço digital.',
-    image: '/assets/images/isablack.jpg',
-    alt: 'Espaço arquitetônico contemporâneo do Ecossistema IsaBlack',
+      'Site reunindo os projetos de arquitetura, mídia, conteúdo e ensino em um só endereço.',
+    image: '/assets/projects/isablack.webp',
+    alt: 'Projeto de arquitetura exibido no site Ecossistema IsaBlack',
     href: 'https://www.isablack.com.br/',
     domain: 'isablack.com.br',
     featured: true,
@@ -201,9 +279,9 @@ export const projects = [
     categoryLabel: 'Landing page médica',
     segment: 'Medicina',
     description:
-      'Apresentação médica, serviços e agendamento direto pelo celular.',
-    image: '/assets/images/dr-marcio-irber.jpg',
-    alt: 'Recepção de clínica médica para o projeto Dr. Marcio Irber',
+      'Apresentação médica, lista de procedimentos e agendamento pelo celular.',
+    image: '/assets/projects/dr-marcio-irber.webp',
+    alt: 'Recepção da clínica no site do Dr. Marcio Irber',
     href: 'https://drmarcioirber.com.br/',
     domain: 'drmarcioirber.com.br',
     featured: false,
@@ -214,11 +292,11 @@ export const projects = [
     title: 'Carlos Alberto Arquitetura',
     category: 'b2b',
     categoryLabel: 'Site institucional',
-    segment: 'Arquitetura Residencial',
+    segment: 'Arquitetura residencial',
     description:
-      'Portfólio de arquitetura com foco nas fotos dos projetos e contato rápido.',
+      'Portfólio de projetos residenciais com destaque para as fotos e contato rápido.',
     image: '/assets/images/carlos-alberto.jpg',
-    alt: 'Fachada de residência projetada por Carlos Alberto Arquitetura',
+    alt: 'Fachada residencial no portfólio Carlos Alberto Arquitetura',
     href: 'https://carlosalbertoarquitetura.com.br',
     domain: 'carlosalbertoarquitetura.com.br',
     featured: false,
@@ -229,11 +307,11 @@ export const projects = [
     title: 'CR Buffet',
     category: 'gastronomia',
     categoryLabel: 'Institucional + cardápio',
-    segment: 'Gastronomia & Eventos',
+    segment: 'Gastronomia e eventos',
     description:
-      'Apresentação do buffet integrada a um cardápio online fácil de consultar.',
+      'Site do buffet integrado a um cardápio online para consulta no celular.',
     image: '/assets/images/cr-buffet.jpg',
-    alt: 'Mesa gastronômica apresentada no site do CR Buffet',
+    alt: 'Mesa de buffet no site do CR Buffet',
     href: 'https://crbuffet.com.br',
     domain: 'crbuffet.com.br',
     featured: false,
@@ -244,11 +322,11 @@ export const projects = [
     title: 'Ecap Jr',
     category: 'b2b',
     categoryLabel: 'Landing page institucional',
-    segment: 'Empresa Júnior',
+    segment: 'Empresa júnior',
     description:
-      'Página institucional para apresentar serviços e equipe da empresa júnior.',
+      'Site institucional com serviços, projetos e apresentação da equipe.',
     image: '/assets/images/ecap-jr.jpg',
-    alt: 'Equipe trabalhando em notebooks no projeto institucional Ecap Jr',
+    alt: 'Equipe da Ecap Jr em notebooks na página institucional',
     href: 'https://ecapjr.com.br',
     domain: 'ecapjr.com.br',
     featured: false,
@@ -259,11 +337,11 @@ export const projects = [
     title: 'Casa Pronta Udi',
     category: 'varejo',
     categoryLabel: 'Catálogo interativo',
-    segment: 'Móveis Planejados',
+    segment: 'Móveis planejados',
     description:
-      'Catálogo digital de móveis planejados feito para gerar pedidos de orçamento.',
+      'Catálogo online de móveis planejados voltado para pedidos de orçamento.',
     image: '/assets/images/casa-pronta-udi.jpg',
-    alt: 'Sala planejada em destaque no catálogo Casa Pronta Udi',
+    alt: 'Sala planejada no catálogo Casa Pronta Udi',
     href: 'https://casaprontaudia.com.br/',
     domain: 'casaprontaudia.com.br',
     featured: false,
@@ -272,50 +350,50 @@ export const projects = [
 ];
 
 export const portfolioCategories = [
-  { key: 'all', label: 'Todos os projetos' },
+  { key: 'all', label: 'Todos' },
   { key: 'landing', label: 'Landing pages' },
-  { key: 'b2b', label: 'B2B & Arquitetura' },
+  { key: 'b2b', label: 'B2B e arquitetura' },
   { key: 'saude', label: 'Saúde' },
   { key: 'gastronomia', label: 'Gastronomia' },
-  { key: 'varejo', label: 'Varejo & Catálogos' },
+  { key: 'varejo', label: 'Varejo e catálogos' },
 ];
 
 export const faqs = [
   {
-    question: 'Qual a diferença entre HTML puro (R$ 490) e Next.js (R$ 790+)?',
+    question: 'Qual a diferença entre HTML puro (R$ 490) e Next.js (a partir de R$ 790)?',
     answer:
-      'O HTML puro custa menos e resolve bem uma landing page simples de uma única oferta. O Next.js é uma base moderna que facilita SEO técnico, otimização de carregamento e crescimento futuro para várias páginas, loja ou sistemas sem precisar refazer o projeto.',
+      'O HTML puro custa menos e atende bem quem precisa de uma página direta para uma oferta. Com Next.js, o site ganha base para SEO técnico, carregamento otimizado e espaço para crescer depois com novas páginas, loja ou sistema sem refazer o projeto.',
   },
   {
     question:
-      'Como funciona a Loja Catálogo (R$ 950) e a Loja com Pagamento no Site (R$ 1.300)?',
+      'Qual a diferença entre a Loja Catálogo (R$ 950) e a Loja com Pagamento no Site (R$ 1.300)?',
     answer:
-      'Nos dois modelos você recebe a loja com todos os seus produtos e um painel administrativo para cadastrar e editar itens sozinho. No modelo base (R$ 950), o carrinho envia o pedido pronto no seu WhatsApp. Se você quiser receber PIX e cartão direto no site, eu configuro o checkout online e tudo sai por R$ 1.300.',
+      'Nas duas opções você recebe a loja com seus produtos e um painel para cadastrar, editar e pausar itens sozinho. Na versão de R$ 950, o cliente monta o carrinho e o pedido chega pronto no seu WhatsApp. Na versão de R$ 1.300, eu configuro o checkout para receber PIX e cartão direto no site.',
   },
   {
-    question: 'E depois dos 30 dias de suporte? Como faço alterações?',
+    question: 'Como faço alterações depois dos 30 dias de suporte?',
     answer:
-      'Nas lojas e sistemas com painel administrativo, você atualiza produtos e preços sozinho. Quando precisar de mudanças técnicas na página após os 30 dias, você pode contratar uma rodada avulsa por R$ 149 ou optar pelo plano de manutenção mensal de R$ 199 (sem fidelidade).',
+      'Em lojas e sistemas com painel, você atualiza produtos e preços sozinho. Para mudanças técnicas ou de layout após os 30 dias, você pode pedir um ajuste avulso por R$ 149 ou contratar o plano mensal de R$ 199, sem fidelidade.',
   },
   {
     question: 'O domínio, a hospedagem e o código ficam no meu nome?',
     answer:
-      'O domínio .com.br (Registro.br) e a hospedagem (Netlify ou Cloudflare) ficam no seu nome e CPF/CNPJ. O código-fonte e a estrutura técnica pertencem legalmente à PageMaster e são licenciados para uso exclusivo da sua empresa conforme contrato. Alterações no código devem ser feitas pela PageMaster ou com autorização prévia.',
+      'O domínio .com.br (Registro.br) e a hospedagem (Netlify ou Cloudflare) ficam no seu nome e CPF ou CNPJ. O código-fonte é propriedade da PageMaster, licenciado em contrato para uso da sua empresa. Mudanças no código passam pela PageMaster ou exigem autorização prévia.',
   },
   {
     question: 'Você emite Nota Fiscal e faz contrato? Como funciona o pagamento?',
     answer:
-      'Sim. Contrato de prestação de serviços e Nota Fiscal são opcionais e emitidos sempre que você precisar. No pagamento, você escolhe entre 50% após aprovar a prévia visual e 50% na entrega, ou pagamento integral.',
+      'Sim. Faço contrato de prestação de serviços e emito Nota Fiscal quando você precisar. No pagamento, você escolhe entre 50% depois de aprovar a prévia visual e 50% na entrega, ou pagamento integral.',
   },
   {
     question: 'Quem escreve os textos da página?',
     answer:
-      'Na LP Express (R$ 790) e no pacote Institucional ou Sistema (R$ 1.190), eu escrevo os textos a partir de um áudio de 10 minutos que você envia no WhatsApp. Na LP Essencial em HTML (R$ 490), você envia os textos base e fotos e eu monto a página.',
+      'Na LP Express (R$ 790) e no pacote Institucional ou Sistema (R$ 1.190), eu escrevo os textos a partir de um áudio de 10 minutos que você manda no WhatsApp. Na LP Essencial em HTML (R$ 490), você envia os textos e fotos e eu monto a página.',
   },
   {
     question: 'Por que fazer uma landing page se eu já uso Linktree ou Wix?',
     answer:
-      'Quem anuncia no Google ou Meta Ads perde cliques quando a página demora para abrir no 4G. Uma página em HTML limpo ou Next.js hospedada no Netlify ou Cloudflare abre rápido, passa mais confiança e já sai com Pixel Meta e Google Tag Manager configurados para medir seus contatos.',
+      'Quem paga por clique no Google ou Meta Ads perde contatos quando a página demora para abrir no 4G. Uma página em HTML ou Next.js no Netlify ou Cloudflare abre rápido, passa seriedade e sai com Pixel Meta e Google Tag Manager medindo os cliques no WhatsApp.',
   },
 ];
 

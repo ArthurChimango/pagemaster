@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import SiteHeader from './components/SiteHeader';
 import HeroSection from './components/HeroSection';
+import SystemsSection from './components/SystemsSection';
 import ProcessSection from './components/ProcessSection';
 import PricingSection from './components/PricingSection';
 import PortfolioSection from './components/PortfolioSection';
+import GuaranteesSection from './components/GuaranteesSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import SiteFooter from './components/SiteFooter';
@@ -28,9 +30,11 @@ export default function Home() {
       <SiteHeader mode="home" />
       <main id="conteudo-principal">
         <HeroSection />
+        <SystemsSection onSelectPackage={handleSelectPackage} />
         <ProcessSection />
         <PricingSection onSelectPackage={handleSelectPackage} />
         <PortfolioSection />
+        <GuaranteesSection />
         <FaqSection />
         <ContactSection
           selectedPackage={selectedPackage}

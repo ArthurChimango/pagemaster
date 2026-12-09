@@ -58,9 +58,9 @@ export default function PortfolioPage() {
                 />
               </div>
               <p className="pm-section-summary">
-                Navegue por segmento ou pesquise pelo tipo de projeto. Todos os
-                cards abrem diretamente o site em produção para você testar a
-                velocidade no celular ou computador.
+                Filtre por segmento ou busque pelo tipo de projeto. Clique em
+                qualquer item para abrir o site real do cliente e testar a
+                velocidade no celular ou no computador.
               </p>
             </div>
           </div>
@@ -127,10 +127,9 @@ export default function PortfolioPage() {
 
             {filteredItems.length === 0 ? (
               <div className="pm-empty-state">
-                <h3>Nenhum projeto encontrado com esse filtro</h3>
+                <h3>Nenhum projeto encontrado</h3>
                 <p>
-                  Tente limpar a busca ou voltar para a visualização completa de
-                  todos os 7 clientes publicados.
+                  Limpe a busca ou volte para ver os 7 projetos publicados.
                 </p>
                 <button
                   type="button"
@@ -186,7 +185,7 @@ export default function PortfolioPage() {
                           {project.domain}
                         </span>
                         <span className="pm-project-arrow">
-                          <span>Abrir projeto</span>
+                          <span>Abrir site</span>
                           <SolarIcon name="arrow-right-up-linear" size={16} />
                         </span>
                       </div>

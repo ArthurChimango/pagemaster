@@ -6,11 +6,18 @@ import SmoothScrollProvider from './components/SmoothScrollProvider';
 import './globals.css';
 
 export const metadata = {
-  title: 'PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade',
+  title:
+    'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
   description:
-    'Landing pages a partir de R$ 490, loja catálogo com painel admin por R$ 950 (ou R$ 1.300 com pagamento no site) e sites em Next.js no Netlify ou Cloudflare.',
+    'Sistemas web sob medida, landing pages a partir de R$ 490 e lojas com painel próprio por R$ 950 (ou R$ 1.300 com PIX e cartão). Em HTML ou Next.js, sem mensalidade.',
   icons: {
-    icon: '/favicon.png',
+    icon: [
+      {
+        url: '/assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg',
+        type: 'image/svg+xml',
+      },
+      { url: '/favicon.png', type: 'image/png' },
+    ],
     shortcut: '/favicon.png',
     apple: '/favicon.png',
   },
@@ -23,24 +30,34 @@ export const metadata = {
   },
   openGraph: {
     type: 'website',
-    title: 'PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade',
+    title:
+      'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
     description:
-      'Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento online ou fale no WhatsApp.',
+      'Sistemas web, lojas online e landing pages em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento ou chame no WhatsApp (34) 99977-8403.',
     images: [
       {
         url: 'https://pagemaster26.com.br/assets/hero-stage.jpg',
+        width: 1344,
+        height: 756,
+        alt: 'Painéis de vidro escuro com luz azul da identidade visual da PageMaster',
       },
     ],
     url: 'https://pagemaster26.com.br/',
     siteName: 'PageMaster',
+    locale: 'pt_BR',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PageMaster | Sites, Landing Pages e Lojas Online sem Mensalidade',
+    title:
+      'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
     description:
-      'Sites, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento online ou fale no WhatsApp.',
+      'Sistemas web, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento ou fale no WhatsApp.',
     images: ['https://pagemaster26.com.br/assets/hero-stage.jpg'],
   },
+};
+
+export const viewport = {
+  themeColor: '#070B12',
 };
 
 export default function RootLayout({ children }) {
@@ -73,10 +90,10 @@ export default function RootLayout({ children }) {
                   '@id': 'https://pagemaster26.com.br/#organization',
                   name: 'PageMaster',
                   url: 'https://pagemaster26.com.br/',
-                  logo: 'https://pagemaster26.com.br/assets/logo.png',
+                  logo: 'https://pagemaster26.com.br/assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg',
                   image: 'https://pagemaster26.com.br/assets/hero-stage.jpg',
                   description:
-                    'Desenvolvimento de sites profissionais, landing pages de alta conversão e sistemas web sob medida em Uberlândia.',
+                    'Desenvolvimento de sistemas web, landing pages e lojas online em HTML ou Next.js, atendendo Uberlândia e todo o Brasil.',
                   address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Uberlândia',
@@ -85,7 +102,7 @@ export default function RootLayout({ children }) {
                   },
                   contactPoint: {
                     '@type': 'ContactPoint',
-                    telephone: '+55-34-99778-403',
+                    telephone: '+55-34-99977-8403',
                     contactType: 'sales',
                     areaServed: 'BR',
                     availableLanguage: 'Portuguese',
@@ -97,50 +114,67 @@ export default function RootLayout({ children }) {
                   url: 'https://pagemaster26.com.br/',
                   name: 'PageMaster',
                   description:
-                    'Engenharia Digital — Criação de Sites, Landing Pages e Lojas Online',
+                    'Desenvolvimento de sistemas web, landing pages e lojas online pela PageMaster.',
                   publisher: {
                     '@id': 'https://pagemaster26.com.br/#organization',
                   },
                 },
                 {
                   '@type': 'Service',
-                  name: 'Criação de Sites e Desenvolvimento de Sistemas Web',
+                  name: 'Desenvolvimento de Sistemas Web, Landing Pages e Lojas Online',
                   provider: {
                     '@id': 'https://pagemaster26.com.br/#organization',
                   },
                   areaServed: {
-                    '@type': 'AdministrativeArea',
-                    name: 'Uberlândia',
+                    '@type': 'Country',
+                    name: 'Brasil',
                   },
                   hasOfferCatalog: {
                     '@type': 'OfferCatalog',
-                    name: 'Serviços de Desenvolvimento Web',
+                    name: 'Pacotes de sites e sistemas PageMaster',
                     itemListElement: [
                       {
                         '@type': 'Offer',
+                        priceCurrency: 'BRL',
+                        price: '490',
                         itemOffered: {
                           '@type': 'Service',
-                          name: 'Criação de Sites Institucionais',
+                          name: 'LP Essencial (HTML)',
                           description:
-                            'Desenvolvimento de sites modernos e responsivos para empresas e profissionais liberais.',
+                            'Landing page em HTML puro com até 4 seções e hospedagem gratuita no Netlify ou Cloudflare.',
                         },
                       },
                       {
                         '@type': 'Offer',
+                        priceCurrency: 'BRL',
+                        price: '790',
                         itemOffered: {
                           '@type': 'Service',
-                          name: 'Desenvolvimento de Landing Pages de Alta Conversão',
+                          name: 'LP Express 7 Dias (Next.js)',
                           description:
-                            'Criação de landing pages otimizadas para anúncios no Google Ads e Meta Ads.',
+                            'Landing page em Next.js com briefing por áudio, Pixel Meta, GTM e 1º ano de domínio .com.br.',
                         },
                       },
                       {
                         '@type': 'Offer',
+                        priceCurrency: 'BRL',
+                        price: '950',
                         itemOffered: {
                           '@type': 'Service',
-                          name: 'Desenvolvimento de Sistemas Web Personalizados',
+                          name: 'Loja Catálogo / Online',
                           description:
-                            'Criação de sistemas web sob medida, incluindo lojas online, agendamento e cardápios digitais.',
+                            'Loja com painel para gerenciar produtos e pedidos no WhatsApp (R$ 950) ou checkout com PIX e cartão (R$ 1.300).',
+                        },
+                      },
+                      {
+                        '@type': 'Offer',
+                        priceCurrency: 'BRL',
+                        price: '1190',
+                        itemOffered: {
+                          '@type': 'Service',
+                          name: 'Institucional ou Sistema Web (Next.js)',
+                          description:
+                            'Site institucional até 5 páginas ou sistema web com cardápio digital ou agendamento online 24h.',
                         },
                       },
                     ],

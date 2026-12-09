@@ -2,15 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import SolarIcon from './SolarIcon';
 import { useSmoothScroll } from './SmoothScrollProvider';
-import { SIMULATOR_URL, WHATSAPP_URL } from '../lib/siteData';
+import {
+  BRAND_LOGOS,
+  SIMULATOR_URL,
+  WHATSAPP_URL,
+} from '../lib/siteData';
 
 const HOME_NAV = [
+  { href: '#sistemas', label: 'Sistemas' },
   { href: '#como-funciona', label: 'Processo' },
   { href: '#pacotes', label: 'Pacotes' },
   { href: '#portfolio', label: 'Portfólio' },
-  { href: '#faq', label: 'Dúvidas' },
   { href: '#contato', label: 'Contato' },
 ];
 
@@ -29,7 +34,8 @@ export default function SiteHeader({ mode = 'home' }) {
       if (progressRef.current && !prefersReducedMotion) {
         const docHeight =
           document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+        const ratio =
+          docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
         progressRef.current.style.transform = `scaleX(${ratio})`;
       }
     };
@@ -90,10 +96,14 @@ export default function SiteHeader({ mode = 'home' }) {
               onClick={(e) => handleAnchorClick(e, '#top')}
               aria-label="PageMaster, voltar ao início"
             >
-              <span className="pm-brand-mark" aria-hidden="true">
-                PM.
-              </span>
-              <span className="pm-brand-name">PageMaster</span>
+              <Image
+                src={BRAND_LOGOS.horizontalDark}
+                alt="PageMaster"
+                width={166}
+                height={38}
+                priority
+                className="pm-brand-logo-img"
+              />
             </a>
           ) : (
             <Link
@@ -101,10 +111,14 @@ export default function SiteHeader({ mode = 'home' }) {
               href="/"
               aria-label="PageMaster, voltar à página inicial"
             >
-              <span className="pm-brand-mark" aria-hidden="true">
-                PM.
-              </span>
-              <span className="pm-brand-name">PageMaster</span>
+              <Image
+                src={BRAND_LOGOS.horizontalDark}
+                alt="PageMaster"
+                width={166}
+                height={38}
+                priority
+                className="pm-brand-logo-img"
+              />
             </Link>
           )}
 
@@ -144,7 +158,7 @@ export default function SiteHeader({ mode = 'home' }) {
           </nav>
 
           <div className="pm-header-actions">
-            <a className="pm-btn-nav-ghost" href={SIMULATOR_URL}>
+            <a className="pm-btn-nav-cobalt" href={SIMULATOR_URL}>
               <SolarIcon name="calculator-minimalistic-linear" size={16} />
               <span>Simular orçamento</span>
             </a>
@@ -159,20 +173,36 @@ export default function SiteHeader({ mode = 'home' }) {
             </a>
           </div>
 
-          <button
-            ref={menuToggleRef}
-            type="button"
-            className="pm-menu-toggle"
-            aria-label={menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <SolarIcon
-              name={menuOpen ? 'close-circle-linear' : 'hamburger-menu-linear'}
-              size={22}
-            />
-          </button>
+          <div className="pm-mobile-controls">
+            <a
+              className="pm-mobile-wa-pill"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Falar com a PageMaster no WhatsApp"
+            >
+              <SolarIcon name="chat-round-dots-linear" size={16} />
+              <span>WhatsApp</span>
+            </a>
+            <button
+              ref={menuToggleRef}
+              type="button"
+              className="pm-menu-toggle"
+              aria-label={
+                menuOpen
+                  ? 'Fechar menu de navegação'
+                  : 'Abrir menu de navegação'
+              }
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-drawer"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <SolarIcon
+                name={menuOpen ? 'close-circle-linear' : 'hamburger-menu-linear'}
+                size={22}
+              />
+            </button>
+          </div>
         </div>
 
         <div
@@ -203,8 +233,22 @@ export default function SiteHeader({ mode = 'home' }) {
                     <SolarIcon name="arrow-right-up-linear" size={20} />
                   </a>
                 ))}
+                <a
+                  href="#garantias"
+                  onClick={(e) => handleAnchorClick(e, '#garantias')}
+                >
+                  <span>Garantias</span>
+                  <SolarIcon name="arrow-right-up-linear" size={20} />
+                </a>
+                <a
+                  href="#faq"
+                  onClick={(e) => handleAnchorClick(e, '#faq')}
+                >
+                  <span>Dúvidas</span>
+                  <SolarIcon name="arrow-right-up-linear" size={20} />
+                </a>
                 <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
-                  <span>Arquivo de projetos</span>
+                  <span>Todos os projetos</span>
                   <SolarIcon name="arrow-right-up-linear" size={20} />
                 </Link>
               </>

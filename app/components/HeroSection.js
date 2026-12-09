@@ -17,13 +17,13 @@ import {
 const STAGE_ITEMS = [
   {
     id: 'studio-architecture',
-    tabLabel: 'Arquitetura',
-    title: 'Engenharia limpa para abrir rápido no 4G',
-    subtitle: 'HTML ou Next.js · Netlify / Cloudflare',
+    tabLabel: 'PageMaster',
+    title: 'Sistemas web e páginas leves no 4G',
+    subtitle: 'HTML ou Next.js · Netlify e Cloudflare',
     image: '/assets/hero-stage.jpg',
-    alt: 'Composição arquitetônica de painéis de vidro escuro com luz azul representando a engenharia web da PageMaster',
-    href: '#pacotes',
-    cta: 'Ver pacotes',
+    alt: 'Painéis de vidro escuro com luz azul da identidade visual da PageMaster',
+    href: '#sistemas',
+    cta: 'Ver formatos',
     external: false,
   },
   {
@@ -34,7 +34,7 @@ const STAGE_ITEMS = [
     image: projects[0].image,
     alt: projects[0].alt,
     href: projects[0].href,
-    cta: 'Abrir ao vivo',
+    cta: 'Abrir site',
     external: true,
   },
   {
@@ -45,7 +45,7 @@ const STAGE_ITEMS = [
     image: projects[1].image,
     alt: projects[1].alt,
     href: projects[1].href,
-    cta: 'Abrir ao vivo',
+    cta: 'Abrir site',
     external: true,
   },
   {
@@ -56,7 +56,7 @@ const STAGE_ITEMS = [
     image: projects[3].image,
     alt: projects[3].alt,
     href: projects[3].href,
-    cta: 'Abrir ao vivo',
+    cta: 'Abrir site',
     external: true,
   },
 ];
@@ -159,8 +159,8 @@ export default function HeroSection() {
       if (!rect.width || !rect.height) return;
       const px = (event.clientX - rect.left) / rect.width - 0.5;
       const py = (event.clientY - rect.top) / rect.height - 0.5;
-      targetX = px * 4.5;
-      targetY = -py * 4.5;
+      targetX = px * 4.2;
+      targetY = -py * 4.2;
       if (!rafId) rafId = window.requestAnimationFrame(applyTransform);
     };
 
@@ -202,23 +202,23 @@ export default function HeroSection() {
             mode="hero"
             className="pm-hero-title"
             segments={[
-              { text: 'Páginas rápidas que ' },
+              { text: 'Sistemas web e páginas rápidas que ' },
               { text: 'geram contatos ', className: 'pm-hero-title-accent' },
               { text: 'no WhatsApp.' },
             ]}
           />
 
           <p className="pm-hero-lead" data-hero-reveal="">
-            Crio landing pages, sites institucionais e lojas online em HTML ou
-            Next.js, hospedados no Netlify ou Cloudflare no seu nome. Pagamento
-            50/50 após aprovar a prévia ou integral, com contrato e Nota Fiscal
-            opcionais.
+            Crio sistemas web sob medida, lojas com painel próprio e landing
+            pages em HTML ou Next.js a partir de R$ 490. A hospedagem fica na
+            sua conta do Netlify ou Cloudflare, sem mensalidade, e você pode
+            pagar 50% só depois de aprovar a prévia.
           </p>
 
           <div className="pm-hero-actions" data-hero-reveal="">
             <a href={SIMULATOR_URL} className="pm-btn pm-btn-cobalt">
               <SolarIcon name="calculator-minimalistic-linear" size={18} />
-              <span>Simular orçamento na hora</span>
+              <span>Simular orçamento</span>
               <SolarIcon name="arrow-right-linear" size={18} />
             </a>
 
@@ -248,8 +248,8 @@ export default function HeroSection() {
           <p className="pm-hero-footnote" data-hero-reveal="">
             <SolarIcon name="shield-check-linear" size={17} />
             <span>
-              Domínio .com.br e hospedagem no seu CPF/CNPJ · Atendimento direto em
-              Uberlândia (MG) e todo o Brasil
+              Domínio .com.br e hospedagem no seu CPF ou CNPJ · Você fala direto
+              com quem programa, em Uberlândia (MG) e todo o Brasil
             </span>
           </p>
         </div>

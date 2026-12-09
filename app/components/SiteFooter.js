@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import SolarIcon from './SolarIcon';
 import { useSmoothScroll } from './SmoothScrollProvider';
 import {
+  BRAND_LOGOS,
   INSTAGRAM_URL,
   SIMULATOR_URL,
   WHATSAPP_DISPLAY,
@@ -28,23 +30,29 @@ export default function SiteFooter({ mode = 'home' }) {
                 }}
                 aria-label="PageMaster, voltar ao topo"
               >
-                <span className="pm-brand-mark" aria-hidden="true">
-                  PM.
-                </span>
-                <span className="pm-brand-name">PageMaster</span>
+                <Image
+                  src={BRAND_LOGOS.horizontalDark}
+                  alt="PageMaster"
+                  width={175}
+                  height={40}
+                  className="pm-brand-logo-img"
+                />
               </a>
             ) : (
               <Link href="/" className="pm-brand">
-                <span className="pm-brand-mark" aria-hidden="true">
-                  PM.
-                </span>
-                <span className="pm-brand-name">PageMaster</span>
+                <Image
+                  src={BRAND_LOGOS.horizontalDark}
+                  alt="PageMaster"
+                  width={175}
+                  height={40}
+                  className="pm-brand-logo-img"
+                />
               </Link>
             )}
             <p className="pm-footer-desc">
-              Sites institucionais, landing pages de alta performance e lojas
-              online em HTML ou Next.js, com hospedagem no Netlify ou Cloudflare
-              no seu nome. Atendimento em Uberlândia (MG) e todo o Brasil.
+              Sistemas web, landing pages e lojas online em HTML ou Next.js, com
+              hospedagem no Netlify ou Cloudflare no seu nome. Atendimento em
+              Uberlândia (MG) e todo o Brasil.
             </p>
           </div>
 
@@ -53,6 +61,17 @@ export default function SiteFooter({ mode = 'home' }) {
             <ul>
               {mode === 'home' ? (
                 <>
+                  <li>
+                    <a
+                      href="#sistemas"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo('#sistemas');
+                      }}
+                    >
+                      Sistemas web
+                    </a>
+                  </li>
                   <li>
                     <a
                       href="#como-funciona"
@@ -76,7 +95,18 @@ export default function SiteFooter({ mode = 'home' }) {
                     </a>
                   </li>
                   <li>
-                    <Link href="/portfolio">Arquivo de portfólio</Link>
+                    <Link href="/portfolio">Todos os projetos</Link>
+                  </li>
+                  <li>
+                    <a
+                      href="#garantias"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo('#garantias');
+                      }}
+                    >
+                      Garantias e regras
+                    </a>
                   </li>
                   <li>
                     <a
@@ -94,6 +124,9 @@ export default function SiteFooter({ mode = 'home' }) {
                 <>
                   <li>
                     <Link href="/">Página inicial</Link>
+                  </li>
+                  <li>
+                    <Link href="/#sistemas">Sistemas web</Link>
                   </li>
                   <li>
                     <Link href="/#pacotes">Pacotes e valores</Link>
@@ -115,7 +148,7 @@ export default function SiteFooter({ mode = 'home' }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>WhatsApp {WHATSAPP_DISPLAY}</span>
+                  <span className="tabular">WhatsApp {WHATSAPP_DISPLAY}</span>
                   <SolarIcon name="arrow-right-up-linear" size={14} />
                 </a>
               </li>
@@ -140,7 +173,10 @@ export default function SiteFooter({ mode = 'home' }) {
         </div>
 
         <div className="pm-footer-bottom">
-          <p>© 2026 PageMaster · Uberlândia (MG), Brasil.</p>
+          <p>
+            © 2026 PageMaster · Uberlândia (MG), Brasil. Domínio e hospedagem no
+            CPF/CNPJ do cliente; código-fonte licenciado em contrato.
+          </p>
           <button
             type="button"
             className="pm-back-top"

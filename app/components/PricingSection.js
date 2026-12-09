@@ -22,10 +22,10 @@ export default function PricingSection({ onSelectPackage }) {
       if (!cards.length) return;
 
       gsap.from(cards, {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
+        duration: 0.68,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -56,9 +56,8 @@ export default function PricingSection({ onSelectPackage }) {
             />
           </div>
           <p className="pm-section-summary">
-            Escolha o formato que combina com o momento do seu negócio. Todos os
-            projetos saem prontos para celular, com domínio e hospedagem no seu
-            nome.
+            Compare os quatro pacotes abaixo. Você recebe o projeto ajustado
+            para celular, com domínio e hospedagem na sua conta.
           </p>
         </div>
 
@@ -68,7 +67,7 @@ export default function PricingSection({ onSelectPackage }) {
               key={pkg.id}
               data-pricing-tier=""
               className={`pm-tier${
-                pkg.featured ? ' pm-tier-featured surface-obsidian' : ''
+                pkg.featured ? ' pm-tier-featured surface-cobalt' : ''
               }`}
             >
               <div className="pm-tier-top">
@@ -103,7 +102,7 @@ export default function PricingSection({ onSelectPackage }) {
               <button
                 type="button"
                 className={`pm-btn ${
-                  pkg.featured ? 'pm-btn-cobalt' : 'pm-btn-ink'
+                  pkg.featured ? 'pm-btn-light' : 'pm-btn-cobalt'
                 }`}
                 style={{ width: '100%' }}
                 onClick={() => onSelectPackage(pkg.selectValue)}
@@ -117,12 +116,12 @@ export default function PricingSection({ onSelectPackage }) {
 
         <div className="pm-pricing-rules">
           <p>
-            <strong>Após os 30 dias de suporte:</strong> sem mensalidade
-            obrigatória. Se precisar de ajustes técnicos depois desse prazo, você
-            contrata uma rodada avulsa por <strong>R$ 149</strong> ou o plano
-            opcional de <strong>R$ 199/mês</strong> (sem fidelidade). O código
-            permanece sob propriedade intelectual da PageMaster, licenciado para
-            uso do seu negócio em contrato.
+            <strong>Depois dos 30 dias de suporte:</strong> nenhuma mensalidade
+            obrigatória. Se precisar de ajustes técnicos, você pede uma rodada
+            avulsa por <strong>R$ 149</strong> ou entra no plano opcional de{' '}
+            <strong>R$ 199/mês</strong>, sem fidelidade. O código-fonte continua
+            sob propriedade da PageMaster, licenciado em contrato para uso do
+            seu negócio.
           </p>
           <div className="pm-cta-band-actions">
             <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-light">

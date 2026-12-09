@@ -1,6 +1,8 @@
+export const dynamic = 'force-static';
+
 export default function sitemap() {
   const baseUrl = 'https://pagemaster26.com.br';
-  const lastModified = new Date();
+  const lastModified = new Date('2026-12-09T00:00:00.000Z');
 
   return [
     {
@@ -10,7 +12,7 @@ export default function sitemap() {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/portfolio`,
+      url: `${baseUrl}/portfolio/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,

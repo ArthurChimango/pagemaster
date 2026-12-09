@@ -15,7 +15,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="pm-section pm-section-paper"
+      className="pm-section pm-section-white"
       aria-labelledby="heading-faq"
     >
       <div className="pm-container pm-faq-layout">
@@ -24,12 +24,12 @@ export default function FaqSection() {
             <SplitHeading
               as="h2"
               className="pm-section-title"
-              text="Respostas diretas antes de fecharmos."
+              text="Respostas diretas antes de fechar."
             />
           </div>
           <p>
-            Tudo o que costuma surgir antes de aprovar o projeto — tecnologia,
-            domínio, pagamento, propriedade intelectual e suporte pós-entrega.
+            As perguntas que mais aparecem antes de aprovar um projeto:
+            tecnologia, domínio, pagamento, uso do código e suporte.
           </p>
           <div className="pm-faq-aside-actions">
             <a
