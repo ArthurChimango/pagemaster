@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import SplitHeading from './SplitHeading';
@@ -9,11 +9,14 @@ import { useSmoothScroll } from './SmoothScrollProvider';
 import {
   SIMULATOR_URL,
   WHATSAPP_URL,
+  buildWhatsAppUrl,
+  getProductFocusById,
   heroSpecs,
+  productFocusOptions,
   projects,
 } from '../lib/siteData';
 
-const PHONE_SITES = [
+const ALL_PHONE_SITES = [
   projects[0], // Instituto Ferreira Filippo
   projects[2], // NINNO Mercado do Bebê
   projects[3], // Cris Teixeira Camuflagem
@@ -23,25 +26,38 @@ const PHONE_SITES = [
   projects[8], // Casa Pronta Udi
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
   const heroRef = useRef(null);
   const phoneRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const { prefersReducedMotion, scrollTo } = useSmoothScroll();
 
-  const activeSite = PHONE_SITES[activeIndex];
+  const currentFocus = getProductFocusById(activeFocus);
+
+  const phoneSites = useMemo(() => {
+    if (!currentFocus) return ALL_PHONE_SITES;
+    const matched = projects.filter((p) =>
+      currentFocus.projectIds.includes(p.id)
+    );
+    return matched.length ? matched : ALL_PHONE_SITES;
+  }, [currentFocus]);
+
+  const safeIndex = activeIndex % phoneSites.length;
+  const activeSite = phoneSites[safeIndex];
 
   // Auto-rotate sites inside the phone screen
   useEffect(() => {
-    if (prefersReducedMotion || isPaused) return undefined;
+    if (prefersReducedMotion || isPaused || phoneSites.length <= 1) {
+      return undefined;
+    }
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % PHONE_SITES.length);
+      setActiveIndex((prev) => (prev + 1) % phoneSites.length);
     }, 3800);
 
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isPaused]);
+  }, [prefersReducedMotion, isPaused, phoneSites.length]);
 
   // Entrance choreography
   useEffect(() => {
@@ -114,12 +130,23 @@ export default function HeroSection() {
 
   const handlePrev = () => {
     setActiveIndex(
-      (prev) => (prev - 1 + PHONE_SITES.length) % PHONE_SITES.length
+      (prev) => (prev - 1 + phoneSites.length) % phoneSites.length
     );
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % PHONE_SITES.length);
+    setActiveIndex((prev) => (prev + 1) % phoneSites.length);
+  };
+
+  const primaryWhatsAppUrl = currentFocus
+    ? buildWhatsAppUrl(currentFocus.whatsappMessage)
+    : WHATSAPP_URL;
+
+  const handleFocusClick = (focusId) => {
+    setActiveIndex(0);
+    if (onSelectFocus) {
+      onSelectFocus(focusId, { allowToggle: true });
+    }
   };
 
   return (
@@ -135,15 +162,21 @@ export default function HeroSection() {
       <div className="pm-container pm-hero-grid">
         <div className="pm-hero-copy">
           <div className="pm-hero-pill" data-hero-reveal="">
-            <span>A partir de R$ 490</span>
-            <span className="pm-hero-pill-dot" aria-hidden="true">
-              ·
-            </span>
-            <span>Pronto em 5 a 10 dias</span>
-            <span className="pm-hero-pill-dot" aria-hidden="true">
-              ·
-            </span>
-            <span>Sem mensalidade</span>
+            {currentFocus ? (
+              <span>{currentFocus.pill}</span>
+            ) : (
+              <>
+                <span>A partir de R$ 490</span>
+                <span className="pm-hero-pill-dot" aria-hidden="true">
+                  ·
+                </span>
+                <span>Pronto em 5 a 10 dias</span>
+                <span className="pm-hero-pill-dot" aria-hidden="true">
+                  ·
+                </span>
+                <span>Sem mensalidade</span>
+              </>
+            )}
           </div>
 
           <SplitHeading
@@ -158,40 +191,118 @@ export default function HeroSection() {
           />
 
           <p className="pm-hero-lead" data-hero-reveal="">
-            Crio sistemas web sob medida, lojas com painel próprio e landing
-            pages em HTML ou Next.js. A hospedagem fica na sua conta do Netlify
-            ou Cloudflare, sem mensalidade, e você pode pagar 50% só depois de
-            aprovar a prévia.
+            {currentFocus
+              ? currentFocus.lead
+              : 'Crio sistemas web sob medida, lojas com painel próprio e landing pages em HTML ou Next.js. A hospedagem fica na sua conta do Netlify ou Cloudflare, sem mensalidade, e você pode pagar 50% só depois de aprovar a prévia.'}
           </p>
 
+          <div
+            className="pm-hero-filter"
+            data-hero-reveal=""
+            role="group"
+            aria-label="Filtrar o site pelo tipo de projeto"
+          >
+            <div className="pm-hero-filter-head">
+              <span className="pm-hero-filter-label">
+                O que você quer criar hoje? Clique para filtrar o site:
+              </span>
+              {currentFocus && (
+                <button
+                  type="button"
+                  className="pm-hero-filter-clear"
+                  onClick={() => handleFocusClick('all')}
+                >
+                  Ver tudo
+                </button>
+              )}
+            </div>
+
+            <div className="pm-hero-filter-grid">
+              {productFocusOptions.map((item) => {
+                const isSelected = activeFocus === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    className={`pm-hero-filter-btn${isSelected ? ' is-active' : ''}`}
+                    onClick={() => handleFocusClick(item.id)}
+                  >
+                    <span className="pm-hero-filter-btn-top">
+                      <SolarIcon name={item.icon} size={16} />
+                      <strong>{item.shortLabel}</strong>
+                    </span>
+                    <span className="pm-hero-filter-btn-price tabular">
+                      {item.priceHint}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="pm-hero-actions" data-hero-reveal="">
-            <a href={SIMULATOR_URL} className="pm-btn pm-btn-light">
-              <SolarIcon name="calculator-minimalistic-linear" size={18} />
-              <span>Simular orçamento</span>
-              <SolarIcon name="arrow-right-linear" size={18} />
-            </a>
+            {currentFocus ? (
+              <>
+                <a
+                  href="#pacotes"
+                  className="pm-btn pm-btn-light"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('#pacotes');
+                  }}
+                >
+                  <span>Ver preço de {currentFocus.shortLabel}</span>
+                  <SolarIcon name="arrow-right-linear" size={18} />
+                </a>
 
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-wa-dark"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>Chamar no WhatsApp</span>
-              <SolarIcon name="arrow-right-up-linear" size={17} />
-            </a>
+                <a
+                  href={primaryWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-btn pm-btn-wa-dark"
+                >
+                  <SolarIcon name="chat-round-dots-linear" size={18} />
+                  <span>Fechar no WhatsApp</span>
+                  <SolarIcon name="arrow-right-up-linear" size={17} />
+                </a>
 
-            <a
-              href="#pacotes"
-              className="pm-btn pm-btn-outline-dark"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('#pacotes');
-              }}
-            >
-              <span>Ver pacotes</span>
-            </a>
+                <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-dark">
+                  <SolarIcon name="calculator-minimalistic-linear" size={18} />
+                  <span>Simular orçamento</span>
+                </a>
+              </>
+            ) : (
+              <>
+                <a href={SIMULATOR_URL} className="pm-btn pm-btn-light">
+                  <SolarIcon name="calculator-minimalistic-linear" size={18} />
+                  <span>Simular orçamento</span>
+                  <SolarIcon name="arrow-right-linear" size={18} />
+                </a>
+
+                <a
+                  href={primaryWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-btn pm-btn-wa-dark"
+                >
+                  <SolarIcon name="chat-round-dots-linear" size={18} />
+                  <span>Chamar no WhatsApp</span>
+                  <SolarIcon name="arrow-right-up-linear" size={17} />
+                </a>
+
+                <a
+                  href="#pacotes"
+                  className="pm-btn pm-btn-outline-dark"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('#pacotes');
+                  }}
+                >
+                  <span>Ver pacotes</span>
+                </a>
+              </>
+            )}
           </div>
 
           <p className="pm-hero-footnote" data-hero-reveal="">
@@ -248,22 +359,22 @@ export default function HeroSection() {
                 </span>
                 <span className="pm-phone-url">{activeSite.domain}</span>
                 <span className="pm-phone-counter tabular">
-                  {activeIndex + 1}/{PHONE_SITES.length}
+                  {safeIndex + 1}/{phoneSites.length}
                 </span>
               </div>
 
               {/* Viewport cycling through real mobile site screenshots */}
               <div className="pm-phone-viewport">
-                {PHONE_SITES.map((site, idx) => (
+                {phoneSites.map((site, idx) => (
                   <a
                     key={site.id}
                     href={site.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    tabIndex={idx === activeIndex ? 0 : -1}
-                    aria-hidden={idx !== activeIndex}
+                    tabIndex={idx === safeIndex ? 0 : -1}
+                    aria-hidden={idx !== safeIndex}
                     aria-label={`Abrir site real: ${site.title}`}
-                    className={`pm-phone-slide${idx === activeIndex ? ' is-active' : ''}`}
+                    className={`pm-phone-slide${idx === safeIndex ? ' is-active' : ''}`}
                   >
                     <Image
                       src={site.mobilePreview || site.image}
@@ -319,14 +430,14 @@ export default function HeroSection() {
             </button>
 
             <div className="pm-phone-dots" role="tablist" aria-label="Projetos em exibição">
-              {PHONE_SITES.map((site, idx) => (
+              {phoneSites.map((site, idx) => (
                 <button
                   key={site.id}
                   type="button"
                   role="tab"
-                  aria-selected={idx === activeIndex}
+                  aria-selected={idx === safeIndex}
                   aria-label={`Ver ${site.title}`}
-                  className={`pm-phone-dot${idx === activeIndex ? ' is-active' : ''}`}
+                  className={`pm-phone-dot${idx === safeIndex ? ' is-active' : ''}`}
                   onClick={() => setActiveIndex(idx)}
                 />
               ))}

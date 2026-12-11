@@ -1,15 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import SplitHeading from './SplitHeading';
 import SolarIcon from './SolarIcon';
-import { SIMULATOR_URL, WHATSAPP_URL, faqs } from '../lib/siteData';
+import {
+  SIMULATOR_URL,
+  WHATSAPP_URL,
+  buildWhatsAppUrl,
+  faqs,
+  getProductFocusById,
+} from '../lib/siteData';
 
-export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+export default function FaqSection({ activeFocus = 'all', onSelectFocus }) {
+  const [openQuestion, setOpenQuestion] = useState(faqs[0].question);
 
-  const handleToggle = (idx) => {
-    setOpenIndex((prev) => (prev === idx ? -1 : idx));
+  const currentFocus = getProductFocusById(activeFocus);
+  const whatsAppHref = currentFocus
+    ? buildWhatsAppUrl(currentFocus.whatsappMessage)
+    : WHATSAPP_URL;
+
+  const visibleFaqs = useMemo(() => {
+    if (!currentFocus) return faqs;
+    return currentFocus.faqIndices
+      .map((i) => faqs[i])
+      .filter(Boolean);
+  }, [currentFocus]);
+
+  const effectiveOpenQuestion = visibleFaqs.some(
+    (item) => item.question === openQuestion
+  )
+    ? openQuestion
+    : openQuestion === ''
+      ? ''
+      : visibleFaqs[0]?.question || '';
+
+  const handleToggle = (question) => {
+    setOpenQuestion((prev) => (prev === question ? '' : question));
   };
 
   return (
@@ -28,12 +54,13 @@ export default function FaqSection() {
             />
           </div>
           <p>
-            As perguntas que mais aparecem antes de aprovar um projeto:
-            tecnologia, domínio, pagamento, uso do código e suporte.
+            {currentFocus
+              ? `Mostrando as principais dúvidas sobre ${currentFocus.shortLabel}: entrega, domínio, pagamento, uso do código e suporte.`
+              : 'As perguntas que mais aparecem antes de aprovar um projeto: tecnologia, domínio, pagamento, uso do código e suporte.'}
           </p>
           <div className="pm-faq-aside-actions">
             <a
-              href={WHATSAPP_URL}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               className="pm-btn pm-btn-wa-light"
@@ -41,15 +68,25 @@ export default function FaqSection() {
               <SolarIcon name="chat-round-dots-linear" size={18} />
               <span>Tirar dúvida no WhatsApp</span>
             </a>
-            <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-light">
-              <span>Simular orçamento</span>
-            </a>
+            {currentFocus && onSelectFocus ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-outline-light"
+                onClick={() => onSelectFocus('all')}
+              >
+                <span>Ver todas as dúvidas</span>
+              </button>
+            ) : (
+              <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-light">
+                <span>Simular orçamento</span>
+              </a>
+            )}
           </div>
         </div>
 
         <div className="pm-faq-list">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
+          {visibleFaqs.map((item, idx) => {
+            const isOpen = effectiveOpenQuestion === item.question;
             const panelId = `faq-panel-${idx}`;
             const buttonId = `faq-trigger-${idx}`;
 
@@ -65,7 +102,7 @@ export default function FaqSection() {
                     className="pm-faq-trigger"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => handleToggle(idx)}
+                    onClick={() => handleToggle(item.question)}
                   >
                     <span>{item.question}</span>
                     <span className="pm-faq-icon" aria-hidden="true">

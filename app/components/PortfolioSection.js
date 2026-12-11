@@ -11,25 +11,42 @@ import { useSmoothScroll } from './SmoothScrollProvider';
 import {
   SIMULATOR_URL,
   WHATSAPP_URL,
+  buildWhatsAppUrl,
+  getProductFocusById,
   portfolioCategories,
   projects,
 } from '../lib/siteData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function PortfolioSection() {
+export default function PortfolioSection({
+  activeFocus = 'all',
+  onSelectFocus,
+}) {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const { prefersReducedMotion, scrollTo } = useSmoothScroll();
 
+  const currentFocus = getProductFocusById(activeFocus);
+  const whatsAppHref = currentFocus
+    ? buildWhatsAppUrl(currentFocus.whatsappMessage)
+    : WHATSAPP_URL;
+
   const filteredProjects = useMemo(() => {
+    if (currentFocus) {
+      return projects.filter((item) =>
+        currentFocus.projectIds.includes(item.id)
+      );
+    }
     if (selectedCategory === 'all') return projects;
     return projects.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+  }, [currentFocus, selectedCategory]);
 
   useEffect(() => {
-    if (prefersReducedMotion || !gridRef.current) return undefined;
+    if (prefersReducedMotion || !gridRef.current || currentFocus) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       const cards = gridRef.current.querySelectorAll('[data-project-card]');
@@ -51,7 +68,7 @@ export default function PortfolioSection() {
     }, gridRef);
 
     return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, currentFocus]);
 
   return (
     <section
@@ -70,30 +87,47 @@ export default function PortfolioSection() {
             />
           </div>
           <p className="pm-section-summary">
-            {projects.length} projetos publicados para clínicas, estética, lojas
-            online, terapeutas, arquitetos, buffet e empresas. Clique em
-            qualquer item para abrir o site real do cliente.
+            {currentFocus
+              ? currentFocus.portfolioSummary
+              : `${projects.length} projetos publicados para clínicas, estética, lojas online, terapeutas, arquitetos, buffet e empresas. Clique em qualquer item para abrir o site real do cliente.`}
           </p>
         </div>
 
         <div className="pm-portfolio-toolbar">
-          <div
-            className="pm-filter-group"
-            role="group"
-            aria-label="Filtrar projetos por segmento"
-          >
-            {portfolioCategories.map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                aria-pressed={selectedCategory === cat.key}
-                className="pm-filter-btn"
-                onClick={() => setSelectedCategory(cat.key)}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          {currentFocus ? (
+            <div className="pm-filter-group">
+              <span className="pm-filter-btn" aria-pressed="true">
+                Exemplos de {currentFocus.shortLabel} ({filteredProjects.length})
+              </span>
+              {onSelectFocus && (
+                <button
+                  type="button"
+                  className="pm-filter-btn"
+                  onClick={() => onSelectFocus('all')}
+                >
+                  Ver todos os {projects.length} projetos
+                </button>
+              )}
+            </div>
+          ) : (
+            <div
+              className="pm-filter-group"
+              role="group"
+              aria-label="Filtrar projetos por segmento"
+            >
+              {portfolioCategories.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  aria-pressed={selectedCategory === cat.key}
+                  className="pm-filter-btn"
+                  onClick={() => setSelectedCategory(cat.key)}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <Link href="/portfolio" className="pm-btn pm-btn-outline-dark">
             <SolarIcon name="monitor-smartphone-linear" size={18} />
@@ -110,7 +144,9 @@ export default function PortfolioSection() {
 
         <div ref={gridRef} className="pm-portfolio-grid">
           {filteredProjects.map((project, idx) => {
-            const isFeatured = selectedCategory === 'all' && idx < 2;
+            const isFeatured =
+              (!currentFocus && selectedCategory === 'all' && idx < 2) ||
+              (currentFocus && filteredProjects.length === 2);
             return (
               <a
                 key={project.id}
@@ -192,7 +228,7 @@ export default function PortfolioSection() {
               <span>Comparar pacotes</span>
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               className="pm-btn pm-btn-wa-dark"

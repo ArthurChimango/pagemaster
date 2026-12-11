@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SplitHeading from './SplitHeading';
 import SolarIcon from './SolarIcon';
 import {
@@ -9,11 +9,16 @@ import {
   WHATSAPP_URL,
   acquisitionOptions,
   buildWhatsAppUrl,
+  getProductFocusById,
   packageSelectOptions,
   timelineOptions,
 } from '../lib/siteData';
 
-export default function ContactSection({ selectedPackage, selectionStamp }) {
+export default function ContactSection({
+  activeFocus = 'all',
+  selectedPackage,
+  selectionStamp,
+}) {
   const [step, setStep] = useState(1);
   const [customServico, setCustomServico] = useState({
     value: 'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
@@ -25,6 +30,14 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
   const [empresa, setEmpresa] = useState('');
   const [erroNome, setErroNome] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState('');
+
+  const currentFocus = getProductFocusById(activeFocus);
+
+  useEffect(() => {
+    if (selectedPackage && selectionStamp > 0) {
+      setStep(2);
+    }
+  }, [selectedPackage, selectionStamp]);
 
   const servico =
     selectedPackage && selectionStamp > customServico.stamp
@@ -91,7 +104,11 @@ export default function ContactSection({ selectedPackage, selectionStamp }) {
 
           <div className="pm-contact-links">
             <a
-              href={WHATSAPP_URL}
+              href={
+                currentFocus
+                  ? buildWhatsAppUrl(currentFocus.whatsappMessage)
+                  : WHATSAPP_URL
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="pm-btn pm-btn-light"

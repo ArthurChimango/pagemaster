@@ -484,3 +484,95 @@ export const acquisitionOptions = [
   'Capto pelo Instagram / WhatsApp orgânico',
   'Indicação / Google local',
 ];
+
+export const productFocusOptions = [
+  {
+    id: 'lp',
+    shortLabel: 'Landing Page',
+    priceHint: 'R$ 490 ou R$ 790',
+    icon: 'bolt-circle-linear',
+    pill: 'Landing Page · R$ 490 (HTML) ou R$ 790 (Next.js) · 5 a 7 dias',
+    lead: 'Página rápida feita para anúncios no Google e Meta Ads, com botão de WhatsApp medido no Pixel e GTM. Escolha HTML puro (R$ 490) ou Next.js com textos escritos a partir de um áudio de 10 minutos (R$ 790).',
+    pricingTitle: 'Escolha sua Landing Page e veja o valor exato.',
+    pricingSummary:
+      'Mostrando apenas os pacotes de Landing Page. Pagamento único (50/50 após a prévia ou integral), sem mensalidade.',
+    portfolioSummary:
+      'Landing pages reais no ar para clínicas, estética, saúde e empresas. Clique em qualquer projeto para abrir no celular.',
+    packageIds: ['lp-essencial', 'lp-express'],
+    projectIds: [
+      'instituto-ferreira-filippo',
+      'cris-teixeira-camuflagem',
+      'dr-marcio-irber',
+      'ecap-jr',
+    ],
+    faqIndices: [1, 6, 7, 4, 5],
+    defaultPackage: 'LP Express 7 Dias (Next.js) - R$ 790',
+    whatsappMessage:
+      'Olá, PageMaster! Escolhi Landing Page no site (R$ 490 ou R$ 790) e quero verificar vaga para o meu projeto.',
+  },
+  {
+    id: 'filtro',
+    shortLabel: 'Filtro WhatsApp',
+    priceHint: 'R$ 890 ou R$ 1.190',
+    icon: 'chat-round-dots-linear',
+    pill: 'Filtro WhatsApp · R$ 890 Base ou R$ 1.190 Pro · Triagem 3 cliques',
+    lead: 'Página em Next.js com triagem em 3 cliques antes de abrir o WhatsApp. Filtra curiosos, entrega a ficha pronta do cliente e, na versão Pro, inclui Mini Painel pelo celular e placar de conversão.',
+    pricingTitle: 'Filtro WhatsApp: pare de atender curioso sem contexto.',
+    pricingSummary:
+      'Mostrando o PageMaster Filtro WhatsApp (Base R$ 890 e Pro R$ 1.190) e a LP Express para comparação direta.',
+    portfolioSummary:
+      'Projetos de captação pelo WhatsApp que já rodam no celular. Teste a velocidade abrindo qualquer um abaixo.',
+    packageIds: ['filtro-whatsapp', 'lp-express'],
+    projectIds: [
+      'instituto-ferreira-filippo',
+      'cris-teixeira-camuflagem',
+      'dr-marcio-irber',
+    ],
+    faqIndices: [0, 7, 3, 4, 5],
+    defaultPackage: 'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
+    whatsappMessage:
+      'Olá, PageMaster! Escolhi o Filtro WhatsApp no site (R$ 890 Base / R$ 1.190 Pro) e quero montar a triagem para o meu negócio.',
+  },
+  {
+    id: 'loja',
+    shortLabel: 'Loja Online',
+    priceHint: 'R$ 950 ou R$ 1.300',
+    icon: 'shop-2-linear',
+    pill: 'Loja Online · R$ 950 no WhatsApp ou R$ 1.300 com PIX e cartão',
+    lead: 'Catálogo com painel admin para você cadastrar, alterar preços e pausar produtos sozinho. Receba pedidos prontos no WhatsApp (R$ 950) ou venda com PIX e cartão direto no site (R$ 1.300), sem comissão.',
+    pricingTitle: 'Loja online com painel próprio e zero comissão por venda.',
+    pricingSummary:
+      'Mostrando apenas o pacote de Loja Catálogo / Online (R$ 950 no WhatsApp ou R$ 1.300 com pagamento direto no site).',
+    portfolioSummary:
+      'Lojas online e catálogos reais feitos para vender pelo celular. Clique para navegar nos projetos publicados.',
+    packageIds: ['loja-online'],
+    projectIds: ['ninno-mercado', 'casa-pronta-udi'],
+    faqIndices: [2, 3, 4, 5],
+    defaultPackage: 'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
+    whatsappMessage:
+      'Olá, PageMaster! Escolhi Loja Online / Catálogo no site (R$ 950 ou R$ 1.300) e quero ver disponibilidade para começar.',
+  },
+  {
+    id: 'institucional',
+    shortLabel: 'Site ou Sistema',
+    priceHint: 'R$ 1.190',
+    icon: 'server-square-linear',
+    pill: 'Site Institucional ou Sistema Web · R$ 1.190 · até 10 dias úteis',
+    lead: 'Site institucional em Next.js com até 5 páginas ou sistema web sob medida (agendamento 24h ou cardápio digital), com SEO local e hospedagem gratuita no Netlify ou Cloudflare na sua conta.',
+    pricingTitle: 'Site institucional ou sistema web sob medida por valor fixo.',
+    pricingSummary:
+      'Mostrando apenas o pacote Institucional ou Sistema Web (R$ 1.190, pagamento único, sem mensalidade obrigatória).',
+    portfolioSummary:
+      'Sites institucionais e cardápios online publicados para empresas, arquitetura e gastronomia.',
+    packageIds: ['institucional-sistema'],
+    projectIds: ['ecossistema-isablack', 'carlos-alberto-arquitetura', 'cr-buffet'],
+    faqIndices: [1, 3, 4, 5, 6],
+    defaultPackage: 'Institucional ou Sistema Web - R$ 1.190',
+    whatsappMessage:
+      'Olá, PageMaster! Escolhi Site Institucional ou Sistema Web (R$ 1.190) no site e quero conversar sobre o meu projeto.',
+  },
+];
+
+export function getProductFocusById(id) {
+  return productFocusOptions.find((item) => item.id === id) || null;
+}
