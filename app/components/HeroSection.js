@@ -26,7 +26,11 @@ const ALL_PHONE_SITES = [
   projects[8], // Casa Pronta Udi
 ];
 
-export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
+export default function HeroSection({
+  activeFocus = 'all',
+  onSelectFocus,
+  onBackToGate,
+}) {
   const heroRef = useRef(null);
   const phoneRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -145,7 +149,7 @@ export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
   const handleFocusClick = (focusId) => {
     setActiveIndex(0);
     if (onSelectFocus) {
-      onSelectFocus(focusId, { allowToggle: true });
+      onSelectFocus(focusId);
     }
   };
 
@@ -161,6 +165,17 @@ export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
 
       <div className="pm-container pm-hero-grid">
         <div className="pm-hero-copy">
+          {currentFocus && onBackToGate && (
+            <button
+              type="button"
+              className="pm-hero-back-btn"
+              onClick={onBackToGate}
+            >
+              <SolarIcon name="arrow-left-linear" size={15} />
+              <span>Trocar tipo de projeto</span>
+            </button>
+          )}
+
           <div className="pm-hero-pill" data-hero-reveal="">
             {currentFocus ? (
               <span>{currentFocus.pill}</span>
@@ -179,16 +194,26 @@ export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
             )}
           </div>
 
-          <SplitHeading
-            as="h1"
-            mode="hero"
-            className="pm-hero-title"
-            segments={[
-              { text: 'Sistemas web e páginas rápidas que ' },
-              { text: 'geram contatos ', className: 'pm-hero-title-accent' },
-              { text: 'no WhatsApp.' },
-            ]}
-          />
+          {currentFocus ? (
+            <h1 className="pm-hero-title">
+              {currentFocus.shortLabel}{' '}
+              <span className="pm-hero-title-accent">
+                ({currentFocus.priceHint})
+              </span>{' '}
+              pronto para gerar contatos.
+            </h1>
+          ) : (
+            <SplitHeading
+              as="h1"
+              mode="hero"
+              className="pm-hero-title"
+              segments={[
+                { text: 'Sistemas web e páginas rápidas que ' },
+                { text: 'geram contatos ', className: 'pm-hero-title-accent' },
+                { text: 'no WhatsApp.' },
+              ]}
+            />
+          )}
 
           <p className="pm-hero-lead" data-hero-reveal="">
             {currentFocus
@@ -196,36 +221,26 @@ export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
               : 'Crio sistemas web sob medida, lojas com painel próprio e landing pages em HTML ou Next.js. A hospedagem fica na sua conta do Netlify ou Cloudflare, sem mensalidade, e você pode pagar 50% só depois de aprovar a prévia.'}
           </p>
 
-          <div
-            className="pm-hero-filter"
-            data-hero-reveal=""
-            role="group"
-            aria-label="Filtrar o site pelo tipo de projeto"
-          >
-            <div className="pm-hero-filter-head">
-              <span className="pm-hero-filter-label">
-                O que você quer criar hoje? Clique para filtrar o site:
-              </span>
-              {currentFocus && (
-                <button
-                  type="button"
-                  className="pm-hero-filter-clear"
-                  onClick={() => handleFocusClick('all')}
-                >
-                  Ver tudo
-                </button>
-              )}
-            </div>
+          {!currentFocus && (
+            <div
+              className="pm-hero-filter"
+              data-hero-reveal=""
+              role="group"
+              aria-label="Filtrar o site pelo tipo de projeto"
+            >
+              <div className="pm-hero-filter-head">
+                <span className="pm-hero-filter-label">
+                  O que você quer criar hoje? Clique para filtrar o site:
+                </span>
+              </div>
 
-            <div className="pm-hero-filter-grid">
-              {productFocusOptions.map((item) => {
-                const isSelected = activeFocus === item.id;
-                return (
+              <div className="pm-hero-filter-grid">
+                {productFocusOptions.map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    aria-pressed={isSelected}
-                    className={`pm-hero-filter-btn${isSelected ? ' is-active' : ''}`}
+                    aria-pressed={false}
+                    className="pm-hero-filter-btn"
                     onClick={() => handleFocusClick(item.id)}
                   >
                     <span className="pm-hero-filter-btn-top">
@@ -236,40 +251,46 @@ export default function HeroSection({ activeFocus = 'all', onSelectFocus }) {
                       {item.priceHint}
                     </span>
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="pm-hero-actions" data-hero-reveal="">
             {currentFocus ? (
               <>
                 <a
-                  href="#pacotes"
+                  href={primaryWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="pm-btn pm-btn-light"
+                >
+                  <SolarIcon name="chat-round-dots-linear" size={18} />
+                  <span>Fechar {currentFocus.shortLabel} no WhatsApp</span>
+                  <SolarIcon name="arrow-right-up-linear" size={17} />
+                </a>
+
+                <a
+                  href="#pacotes"
+                  className="pm-btn pm-btn-wa-dark"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollTo('#pacotes');
                   }}
                 >
-                  <span>Ver preço de {currentFocus.shortLabel}</span>
+                  <span>Ver detalhes e preço</span>
                   <SolarIcon name="arrow-right-linear" size={18} />
                 </a>
 
                 <a
-                  href={primaryWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pm-btn pm-btn-wa-dark"
+                  href="#contato"
+                  className="pm-btn pm-btn-outline-dark"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('#contato');
+                  }}
                 >
-                  <SolarIcon name="chat-round-dots-linear" size={18} />
-                  <span>Fechar no WhatsApp</span>
-                  <SolarIcon name="arrow-right-up-linear" size={17} />
-                </a>
-
-                <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-dark">
-                  <SolarIcon name="calculator-minimalistic-linear" size={18} />
-                  <span>Simular orçamento</span>
+                  <span>Montar ficha rápida</span>
                 </a>
               </>
             ) : (

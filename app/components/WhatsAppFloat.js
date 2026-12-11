@@ -3,10 +3,10 @@
 import SolarIcon from './SolarIcon';
 import { WHATSAPP_URL } from '../lib/siteData';
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({ href = WHATSAPP_URL }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="pm-wa-float"
