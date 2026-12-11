@@ -3519,6 +3519,53 @@ p {
   color: #ffffff;
 }
 
+.pm-product-hero-media {
+  position: absolute;
+  inset: -6% 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pm-product-hero-img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.pm-product-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(9, 14, 28, 0.92) 0%,
+      rgba(15, 29, 72, 0.82) 52%,
+      rgba(29, 78, 216, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 14, 28, 0.35) 0%,
+      rgba(9, 14, 28, 0.65) 100%
+    );
+}
+
+.pm-theme-cobalt .pm-product-hero-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(14, 34, 96, 0.92) 0%,
+      rgba(29, 78, 216, 0.78) 54%,
+      rgba(9, 14, 28, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 14, 28, 0.25) 0%,
+      rgba(9, 14, 28, 0.62) 100%
+    );
+}
+
 .pm-product-hero-expanded {
   position: relative;
   z-index: 2;

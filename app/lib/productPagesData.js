@@ -5,6 +5,8 @@ export const PRODUCT_PAGES = {
     focusId: 'lp',
     slug: '/landing-page',
     theme: 'cobalt',
+    heroImage: '/assets/images/hero-landing-page.jpg',
+    heroImageAlt: 'Ambiente minimalista de criação de landing pages em azul e preto',
     metaTitle: 'Landing Page para Anúncios (R$ 490 ou R$ 790) | PageMaster',
     metaDescription:
       'Landing pages rápidas em HTML puro (R$ 490) ou Next.js (R$ 790) para Google e Meta Ads, sem mensalidade e com pagamento 50/50 após a prévia.',
@@ -76,6 +78,8 @@ export const PRODUCT_PAGES = {
     focusId: 'filtro',
     slug: '/filtro-whatsapp',
     theme: 'cobalt',
+    heroImage: '/assets/images/hero-filtro-whatsapp.jpg',
+    heroImageAlt: 'Smartphone com fluxo de qualificação de contatos em iluminação azul e preta',
     metaTitle: 'PageMaster Filtro WhatsApp (R$ 890 ou R$ 1.190) | PageMaster',
     metaDescription:
       'Substitua o Linktree por uma landing page em Next.js com triagem em 3 cliques antes do WhatsApp. Versão Base (R$ 890) e Pro com Mini Painel + Placar (R$ 1.190).',
@@ -146,6 +150,8 @@ export const PRODUCT_PAGES = {
     focusId: 'loja',
     slug: '/loja-online',
     theme: 'obsidian',
+    heroImage: '/assets/images/hero-loja-online.jpg',
+    heroImageAlt: 'Cenário minimalista de loja online e embalagens em preto, branco e azul',
     metaTitle: 'Loja Online e Catálogo com Painel (R$ 950 ou R$ 1.300) | PageMaster',
     metaDescription:
       'Loja catálogo com painel admin próprio (R$ 950 com pedidos no WhatsApp ou R$ 1.300 com pagamento por PIX e cartão direto no site). Sem comissão e sem mensalidade.',
@@ -212,6 +218,8 @@ export const PRODUCT_PAGES = {
     focusId: 'institucional',
     slug: '/site-sistema',
     theme: 'obsidian',
+    heroImage: '/assets/images/hero-site-sistema.jpg',
+    heroImageAlt: 'Estúdio arquitetônico moderno com notebook para sites e sistemas web',
     metaTitle: 'Site Institucional ou Sistema Web (R$ 1.190) | PageMaster',
     metaDescription:
       'Site institucional de até 5 páginas em Next.js ou sistema web sob medida (agendamento 24h ou cardápio digital) por R$ 1.190 sem mensalidade.',
