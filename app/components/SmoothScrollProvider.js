@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -18,6 +19,7 @@ export function useSmoothScroll() {
 
 export default function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
+  const pathname = usePathname();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -95,6 +97,31 @@ export default function SmoothScrollProvider({ children }) {
       document.documentElement.classList.remove('lenis', 'lenis-smooth');
     };
   }, [prefersReducedMotion]);
+
+  // Recalculate Lenis & ScrollTrigger on client-side route transitions
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.resize();
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh(true);
+    });
+    const timerId = window.setTimeout(() => {
+      if (lenisRef.current) lenisRef.current.resize();
+      ScrollTrigger.refresh(true);
+    }, 220);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [pathname]);
 
   const scrollTo = useCallback(
     (target, options = {}) => {

@@ -150,16 +150,15 @@ export default function ProductLandingPage({ config }) {
       const tiers = pageRef.current.querySelectorAll('[data-anim-tier]');
       if (tiers.length) {
         gsap.from(tiers, {
-          y: 28,
+          y: 22,
           opacity: 0,
           duration: 0.68,
-          stagger: 0.1,
+          stagger: 0.08,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: tiers[0],
-            start: 'top 90%',
+            start: 'top 84%',
             once: true,
           },
         });
@@ -186,15 +185,14 @@ export default function ProductLandingPage({ config }) {
       const stepRows = pageRef.current.querySelectorAll('[data-anim-step]');
       stepRows.forEach((row) => {
         gsap.from(row, {
-          x: -18,
+          x: -16,
           opacity: 0,
-          duration: 0.6,
+          duration: 0.65,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: row,
-            start: 'top 90%',
+            start: 'top 86%',
             once: true,
           },
         });
@@ -206,16 +204,15 @@ export default function ProductLandingPage({ config }) {
       );
       if (projectCards.length) {
         gsap.from(projectCards, {
-          y: 28,
+          y: 22,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.62,
+          stagger: 0.06,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: projectCards[0],
-            start: 'top 90%',
+            start: 'top 86%',
             once: true,
           },
         });
@@ -227,35 +224,33 @@ export default function ProductLandingPage({ config }) {
       );
       if (guaranteeCells.length) {
         gsap.from(guaranteeCells, {
-          y: 22,
+          y: 18,
           opacity: 0,
           duration: 0.6,
           stagger: 0.07,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: guaranteeCells[0],
-            start: 'top 90%',
+            start: 'top 86%',
             once: true,
           },
         });
       }
 
-      // 6. FAQ + Final CTA reveal
+      // 6. FAQ reveal
       const faqItems = pageRef.current.querySelectorAll('[data-anim-faq]');
       if (faqItems.length) {
         gsap.from(faqItems, {
           y: 16,
           opacity: 0,
-          duration: 0.5,
+          duration: 0.55,
           stagger: 0.05,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: faqItems[0],
-            start: 'top 92%',
+            start: 'top 86%',
             once: true,
           },
         });

@@ -39,15 +39,14 @@ export default function ProcessSection() {
       const rows = sectionRef.current.querySelectorAll('[data-step-row]');
       rows.forEach((row) => {
         gsap.from(row, {
-          x: -14,
+          x: -16,
           opacity: 0,
-          duration: 0.55,
+          duration: 0.65,
           ease: 'power3.out',
-          immediateRender: false,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: row,
-            start: 'top 92%',
+            start: 'top 86%',
             once: true,
           },
         });
