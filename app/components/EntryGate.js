@@ -21,7 +21,7 @@ export default function EntryGate() {
 
       <div className="pm-container pm-entry-shell">
         <header className="pm-entry-topbar">
-          <Link href="/" aria-label="PageMaster, ir para o site completo">
+          <Link href="/site" aria-label="PageMaster, ir para o site completo">
             <Image
               src={BRAND_LOGOS.horizontalDark}
               alt="PageMaster"
@@ -78,7 +78,7 @@ export default function EntryGate() {
               {productFocusOptions.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/?foco=${item.id}`}
+                  href={`/site?foco=${item.id}`}
                   className="pm-entry-opt"
                 >
                   <span className="pm-entry-opt-icon" aria-hidden="true">
@@ -103,7 +103,7 @@ export default function EntryGate() {
             </div>
 
             <div className="pm-entry-card-footer">
-              <Link href="/" className="pm-entry-secondary-btn">
+              <Link href="/site" className="pm-entry-secondary-btn">
                 <span>Ver todos os serviços do site</span>
               </Link>
 

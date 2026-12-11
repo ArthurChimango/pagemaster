@@ -167,7 +167,7 @@ export default function HeroSection({
       <div className="pm-container pm-hero-grid">
         <div className="pm-hero-copy">
           {currentFocus && (
-            <Link href="/comecar" className="pm-hero-back-btn">
+            <Link href="/" className="pm-hero-back-btn">
               <SolarIcon name="arrow-left-linear" size={15} />
               <span>Trocar tipo de projeto</span>
             </Link>
