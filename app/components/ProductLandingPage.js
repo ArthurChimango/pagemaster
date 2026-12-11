@@ -28,22 +28,10 @@ const GUARANTEE_ICONS = {
 
 export default function ProductLandingPage({ config }) {
   const [waModalOpen, setWaModalOpen] = useState(false);
-  const [phoneIndex, setPhoneIndex] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
 
   const pageProjects = getProductPageProjects(config.projectIds);
   const pageFaqs = getProductPageFaqs(config.faqIndices);
-  const activeSite = pageProjects[phoneIndex % pageProjects.length];
-
-  const handlePrevPhone = () => {
-    setPhoneIndex(
-      (prev) => (prev - 1 + pageProjects.length) % pageProjects.length
-    );
-  };
-
-  const handleNextPhone = () => {
-    setPhoneIndex((prev) => (prev + 1) % pageProjects.length);
-  };
 
   return (
     <div className={`pm-product-page pm-theme-${config.theme}`}>
@@ -115,166 +103,61 @@ export default function ProductLandingPage({ config }) {
       </header>
 
       <main id="conteudo-principal">
-        {/* HERO PERSONALIZADO DO PRODUTO */}
+        {/* HERO EXPANDIDO (LARGURA TOTAL · BRANCO, AZUL E PRETO) */}
         <section className="pm-product-hero" aria-labelledby="product-hero-title">
           <div className="pm-hero-grid-bg" aria-hidden="true" />
           <div className="pm-hero-glow" aria-hidden="true" />
 
-          <div className="pm-container pm-product-hero-grid">
-            <div className="pm-product-hero-copy">
-              <Link href="/" className="pm-hero-back-btn">
-                <SolarIcon name="arrow-left-linear" size={15} />
-                <span>Voltar e escolher outro projeto</span>
-              </Link>
+          <div className="pm-container pm-product-hero-expanded">
+            <Link href="/" className="pm-hero-back-btn">
+              <SolarIcon name="arrow-left-linear" size={15} />
+              <span>Voltar e escolher outro projeto</span>
+            </Link>
 
-              <div className="pm-hero-pill">
-                <span>{config.badge}</span>
-              </div>
-
-              <h1 id="product-hero-title" className="pm-hero-title">
-                {config.title}
-              </h1>
-
-              <p className="pm-hero-lead">{config.lead}</p>
-
-              <div className="pm-product-highlights">
-                {config.highlights.map((item) => (
-                  <span key={item} className="pm-product-highlight-chip">
-                    <SolarIcon name="check-circle-linear" size={15} />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-
-              <div className="pm-hero-actions">
-                <button
-                  type="button"
-                  className="pm-btn pm-btn-light"
-                  onClick={() => setWaModalOpen(true)}
-                >
-                  <SolarIcon name="chat-round-dots-linear" size={18} />
-                  <span>Escolher opção no WhatsApp</span>
-                  <SolarIcon name="arrow-right-up-linear" size={17} />
-                </button>
-
-                <a href="#opcoes" className="pm-btn pm-btn-outline-dark">
-                  <span>Ver valores e entregáveis</span>
-                  <SolarIcon name="arrow-right-linear" size={18} />
-                </a>
-              </div>
+            <div className="pm-hero-pill">
+              <span>{config.badge}</span>
             </div>
 
-            {activeSite && (
-              <div className="pm-phone-showcase">
-                <div
-                  className="pm-phone-device"
-                  aria-label="Exemplo real no celular"
-                >
-                  <div className="pm-phone-screen">
-                    <div className="pm-phone-statusbar" aria-hidden="true">
-                      <span className="pm-phone-time">9:41</span>
-                      <span className="pm-phone-island" />
-                      <span className="pm-phone-signals">
-                        <span className="pm-phone-signal-bar" />
-                        <span className="pm-phone-signal-bar" />
-                        <span className="pm-phone-signal-bar" />
-                        <span className="pm-phone-battery" />
-                      </span>
-                    </div>
+            <h1 id="product-hero-title" className="pm-product-hero-title">
+              {config.title}
+            </h1>
 
-                    <div className="pm-phone-browser-bar">
-                      <span className="pm-phone-url">{activeSite.domain}</span>
-                      <span className="pm-phone-counter tabular">
-                        {(phoneIndex % pageProjects.length) + 1}/
-                        {pageProjects.length}
-                      </span>
-                    </div>
+            <p className="pm-product-hero-lead">{config.lead}</p>
 
-                    <div className="pm-phone-viewport">
-                      <a
-                        href={activeSite.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pm-phone-slide is-active"
-                        aria-label={`Abrir site real: ${activeSite.title}`}
-                      >
-                        <Image
-                          src={activeSite.mobilePreview || activeSite.image}
-                          alt={`Prévia no celular do site ${activeSite.title}`}
-                          fill
-                          priority
-                          sizes="310px"
-                          className="pm-phone-slide-img"
-                          style={{ objectPosition: 'center top' }}
-                        />
-                      </a>
-                    </div>
+            <div className="pm-hero-actions pm-product-hero-actions">
+              <button
+                type="button"
+                className="pm-btn pm-btn-light"
+                onClick={() => setWaModalOpen(true)}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Escolher opção no WhatsApp</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </button>
 
-                    <div className="pm-phone-footer-bar">
-                      <div className="pm-phone-footer-meta">
-                        <strong className="pm-phone-footer-title">
-                          {activeSite.title}
-                        </strong>
-                        <span className="pm-phone-footer-cat">
-                          {activeSite.categoryLabel}
-                        </span>
-                      </div>
-                      <a
-                        href={activeSite.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pm-phone-footer-cta"
-                      >
-                        <span>Abrir</span>
-                        <SolarIcon name="arrow-right-up-linear" size={13} />
-                      </a>
-                    </div>
+              <a href="#opcoes" className="pm-btn pm-btn-outline-dark">
+                <span>Ver valores e entregáveis</span>
+                <SolarIcon name="arrow-right-linear" size={18} />
+              </a>
 
-                    <div className="pm-phone-home-bar" aria-hidden="true" />
-                  </div>
+              <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-dark">
+                <SolarIcon name="calculator-minimalistic-linear" size={18} />
+                <span>Simular orçamento</span>
+              </a>
+            </div>
+
+            <div className="pm-product-hero-specs" aria-label="Destaques do projeto">
+              {config.highlights.map((item) => (
+                <div key={item} className="pm-product-hero-spec">
+                  <SolarIcon name="check-circle-linear" size={18} />
+                  <span>{item}</span>
                 </div>
-
-                {pageProjects.length > 1 && (
-                  <div
-                    className="pm-phone-controls"
-                    role="group"
-                    aria-label="Navegar pelos exemplos no celular"
-                  >
-                    <button
-                      type="button"
-                      className="pm-phone-nav-btn"
-                      onClick={handlePrevPhone}
-                      aria-label="Exemplo anterior"
-                    >
-                      <SolarIcon name="arrow-left-linear" size={16} />
-                    </button>
-                    <div className="pm-phone-dots">
-                      {pageProjects.map((site, idx) => (
-                        <button
-                          key={site.id}
-                          type="button"
-                          aria-label={`Ver ${site.title}`}
-                          className={`pm-phone-dot${
-                            idx === phoneIndex % pageProjects.length
-                              ? ' is-active'
-                              : ''
-                          }`}
-                          onClick={() => setPhoneIndex(idx)}
-                        />
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      className="pm-phone-nav-btn"
-                      onClick={handleNextPhone}
-                      aria-label="Próximo exemplo"
-                    >
-                      <SolarIcon name="arrow-right-linear" size={16} />
-                    </button>
-                  </div>
-                )}
+              ))}
+              <div className="pm-product-hero-spec">
+                <SolarIcon name="shield-check-linear" size={18} />
+                <span>Domínio .com.br e hospedagem no seu nome</span>
               </div>
-            )}
+            </div>
           </div>
         </section>
 
@@ -297,7 +180,7 @@ export default function ProductLandingPage({ config }) {
                 <article
                   key={card.id}
                   className={`pm-tier${
-                    card.featured ? ' pm-tier-featured pm-product-tier-accent' : ''
+                    card.featured ? ' pm-tier-featured surface-cobalt' : ''
                   }`}
                 >
                   <div className="pm-tier-top">
@@ -369,7 +252,7 @@ export default function ProductLandingPage({ config }) {
           </div>
         </section>
 
-        {/* COMO FUNCIONA (100% VISÍVEL SEM SCROLLTRIGGER) */}
+        {/* COMO FUNCIONA */}
         <section
           id="como-funciona"
           className="pm-section pm-section-ice"

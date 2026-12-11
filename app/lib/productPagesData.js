@@ -75,7 +75,7 @@ export const PRODUCT_PAGES = {
   'filtro-whatsapp': {
     focusId: 'filtro',
     slug: '/filtro-whatsapp',
-    theme: 'emerald',
+    theme: 'cobalt',
     metaTitle: 'PageMaster Filtro WhatsApp (R$ 890 ou R$ 1.190) | PageMaster',
     metaDescription:
       'Substitua o Linktree por uma landing page em Next.js com triagem em 3 cliques antes do WhatsApp. Versão Base (R$ 890) e Pro com Mini Painel + Placar (R$ 1.190).',
@@ -145,7 +145,7 @@ export const PRODUCT_PAGES = {
   'loja-online': {
     focusId: 'loja',
     slug: '/loja-online',
-    theme: 'indigo',
+    theme: 'obsidian',
     metaTitle: 'Loja Online e Catálogo com Painel (R$ 950 ou R$ 1.300) | PageMaster',
     metaDescription:
       'Loja catálogo com painel admin próprio (R$ 950 com pedidos no WhatsApp ou R$ 1.300 com pagamento por PIX e cartão direto no site). Sem comissão e sem mensalidade.',
