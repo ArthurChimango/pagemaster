@@ -247,6 +247,23 @@ const PACKAGES = {
       '30 dias de suporte e ajustes inclusos'
     ]
   },
+  filtroWhatsapp: {
+    name: 'Filtro WhatsApp (LP + Triagem)',
+    badge: { cls: 'badge-popular', txt: 'Novo · Qualifica leads em 3 cliques' },
+    price: 890,
+    billing: 'Base (R$ 890) · +R$ 300 (R$ 1.190) p/ Pro com Mini Painel e Placar',
+    desc: 'Substitui o Linktree e faz 3 perguntas antes de abrir o WhatsApp para filtrar curiosos. Na versão Pro, você edita ofertas pelo celular e acompanha as conversões.',
+    delivery: 'Até 7 dias úteis',
+    support: '30 dias de suporte e ajustes inclusos',
+    included: [
+      'Landing page rápida em Next.js com qualificador de 3 cliques integrado',
+      'Lead chega no seu WhatsApp com ficha pronta (serviço, perfil e prazo)',
+      'Pixel Meta + Google Tag Manager + cliques no WhatsApp medidos',
+      '1º ano de domínio .com.br no seu CPF/CNPJ',
+      'Hospedagem gratuita no Netlify ou Cloudflare no seu nome',
+      '30 dias de suporte e ajustes inclusos'
+    ]
+  },
   lojaCatalogo: {
     name: 'Loja Catálogo / Online',
     badge: { cls: 'badge-rec', txt: 'Painel Admin · WhatsApp ou Checkout' },
@@ -308,6 +325,15 @@ const SYSTEMS = [
 ];
 
 const ADDONS = [
+  {
+    key: 'filtroPro',
+    name: 'Upgrade Pro: Mini Painel de Ofertas + Placar de Conversão',
+    desc: 'Edite promoções, textos e fotos pelo celular sem mexer no código + veja visitas virando cliques no WhatsApp em tempo real. Fecha em R$ 1.190.',
+    price: 300,
+    isMonthly: false,
+    onlyFor: 'filtroWhatsapp',
+    badge: 'Filtro Pro · R$ 1.190'
+  },
   {
     key: 'pagamentoSite',
     name: 'Pagamento Direto no Site (Checkout Online PIX/Cartão)',

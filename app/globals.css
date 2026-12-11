@@ -2599,6 +2599,199 @@ p {
 }
 
 /* =========================================================
+   FILTRO WHATSAPP (3-CLICK QUALIFIER IN CONTACT)
+   ========================================================= */
+.pm-qual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pm-qual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-cobalt-tint);
+  color: var(--ink-brand);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pm-qual-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pm-qual-step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-light-strong);
+  background: var(--surface-white);
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.pm-qual-step-btn.is-active {
+  background: var(--surface-cobalt-strong);
+  border-color: var(--surface-cobalt-strong);
+  color: var(--ink-on-cobalt);
+}
+
+.pm-qual-step-btn.is-done {
+  background: var(--surface-cobalt-tint);
+  border-color: var(--surface-cobalt-strong);
+  color: var(--ink-brand);
+}
+
+.pm-qual-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pm-qual-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.pm-qual-sub {
+  margin-top: -0.55rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.pm-qual-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pm-qual-opt {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-light-strong);
+  background: var(--surface-ice);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.pm-qual-opt:hover {
+  border-color: var(--surface-cobalt-strong);
+  background: var(--surface-cobalt-tint);
+  transform: translateX(2px);
+}
+
+.pm-qual-opt.is-selected {
+  border-color: var(--surface-cobalt-strong);
+  background: var(--surface-cobalt-strong);
+  color: var(--ink-on-cobalt);
+}
+
+.pm-qual-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pm-qual-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-tertiary);
+}
+
+.pm-qual-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pm-qual-pill {
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-light-strong);
+  background: var(--surface-ice);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.pm-qual-pill:hover {
+  border-color: var(--surface-cobalt-strong);
+  color: var(--ink-brand);
+}
+
+.pm-qual-pill.is-selected {
+  background: var(--surface-cobalt-strong);
+  border-color: var(--surface-cobalt-strong);
+  color: var(--ink-on-cobalt);
+}
+
+.pm-qual-preview {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-ice);
+  border: 1px dashed var(--border-light-strong);
+}
+
+.pm-qual-preview-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-brand);
+}
+
+.pm-qual-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.pm-qual-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* =========================================================
    REDUCED MOTION SAFEGUARD
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {

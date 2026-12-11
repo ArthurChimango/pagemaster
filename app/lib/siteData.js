@@ -141,6 +141,26 @@ export const packages = [
     selectValue: 'LP Express 7 Dias (Next.js) - R$ 790',
   },
   {
+    id: 'filtro-whatsapp',
+    tag: 'Novo · LP + Triagem · Next.js',
+    name: 'Filtro WhatsApp (LP + Triagem)',
+    price: 'R$ 890',
+    billing: 'Base (R$ 890). Pro com Mini Painel e Placar: R$ 1.190.',
+    description:
+      'Substitui o Linktree e filtra curiosos com 3 perguntas antes de abrir o WhatsApp. Na versão Pro, você edita ofertas pelo celular e acompanha as conversões.',
+    featured: false,
+    items: [
+      'Landing page rápida em Next.js com qualificador de 3 cliques integrado',
+      'Lead chega no seu WhatsApp com ficha pronta (serviço, perfil e prazo)',
+      'Versão Pro (R$ 1.190): Mini Painel para trocar ofertas sem mexer no código',
+      'Versão Pro: Placar de conversão em tempo real (visitas para cliques no WhatsApp)',
+      'Pixel Meta, Google Tag Manager e 1º ano de domínio .com.br no seu nome',
+      'Hospedagem gratuita no Netlify ou Cloudflare e 30 dias de suporte',
+    ],
+    ctaLabel: 'Escolher Filtro WhatsApp',
+    selectValue: 'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
+  },
+  {
     id: 'loja-online',
     tag: 'Loja online · painel admin',
     name: 'Loja Catálogo / Online',
@@ -399,6 +419,11 @@ export const portfolioCategories = [
 
 export const faqs = [
   {
+    question: 'Como funciona o PageMaster Filtro WhatsApp (R$ 890 / R$ 1.190)?',
+    answer:
+      'Em vez de mandar curiosos direto para o seu WhatsApp perguntando apenas o preço, a página faz 3 perguntas rápidas em botões clicáveis e abre o WhatsApp já com a ficha pronta do cliente. Na versão Base (R$ 890) você recebe a página completa com triagem, Pixel e GTM. Na versão Pro (R$ 1.190), entra o Mini Painel para trocar ofertas pelo celular sem mexer no código e o placar de visitas para cliques no WhatsApp.',
+  },
+  {
     question: 'Qual a diferença entre HTML puro (R$ 490) e Next.js (a partir de R$ 790)?',
     answer:
       'O HTML puro custa menos e atende bem quem precisa de uma página direta para uma oferta. Com Next.js, o site ganha base para SEO técnico, carregamento otimizado e espaço para crescer depois com novas páginas, loja ou sistema sem refazer o projeto.',
@@ -439,10 +464,18 @@ export const faqs = [
 export const packageSelectOptions = [
   'LP Essencial (HTML) - R$ 490',
   'LP Express 7 Dias (Next.js) - R$ 790',
+  'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
+  'Filtro WhatsApp Pro (Com Painel + Placar) - R$ 1.190',
   'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
   'Loja Online (Pagamento Direto no Site) - R$ 1.300',
   'Institucional ou Sistema Web - R$ 1.190',
   'Projeto Personalizado - Sob análise',
+];
+
+export const timelineOptions = [
+  'Para esta semana (urgente)',
+  'Nos próximos 15 dias',
+  'Ainda estou pesquisando valores',
 ];
 
 export const acquisitionOptions = [

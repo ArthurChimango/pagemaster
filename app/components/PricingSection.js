@@ -56,7 +56,7 @@ export default function PricingSection({ onSelectPackage }) {
             />
           </div>
           <p className="pm-section-summary">
-            Compare os quatro pacotes abaixo. Você recebe o projeto ajustado
+            Compare os pacotes abaixo. Você recebe o projeto ajustado
             para celular, com domínio e hospedagem na sua conta.
           </p>
         </div>
