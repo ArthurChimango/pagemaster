@@ -29,15 +29,16 @@ export default function GuaranteesSection() {
       if (!cells.length) return;
 
       gsap.from(cells, {
-        y: 18,
+        y: 16,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.07,
+        duration: 0.55,
+        stagger: 0.06,
         ease: 'power3.out',
+        immediateRender: false,
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: cells[0],
-          start: 'top 86%',
+          start: 'top 92%',
           once: true,
         },
       });

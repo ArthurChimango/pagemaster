@@ -488,6 +488,7 @@ export const acquisitionOptions = [
 export const productFocusOptions = [
   {
     id: 'lp',
+    href: '/landing-page',
     shortLabel: 'Landing Page',
     priceHint: 'R$ 490 ou R$ 790',
     shortDesc:
@@ -534,6 +535,7 @@ export const productFocusOptions = [
   },
   {
     id: 'filtro',
+    href: '/filtro-whatsapp',
     shortLabel: 'Filtro WhatsApp',
     priceHint: 'R$ 890 ou R$ 1.190',
     shortDesc:
@@ -579,6 +581,7 @@ export const productFocusOptions = [
   },
   {
     id: 'loja',
+    href: '/loja-online',
     shortLabel: 'Loja Online / Catálogo',
     priceHint: 'R$ 950 ou R$ 1.300',
     shortDesc:
@@ -620,6 +623,7 @@ export const productFocusOptions = [
   },
   {
     id: 'institucional',
+    href: '/site-sistema',
     shortLabel: 'Site ou Sistema Web',
     priceHint: 'R$ 1.190',
     shortDesc:

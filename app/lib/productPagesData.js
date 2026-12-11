@@ -1,0 +1,288 @@
+import { faqs, projects } from './siteData';
+
+export const PRODUCT_PAGES = {
+  'landing-page': {
+    focusId: 'lp',
+    slug: '/landing-page',
+    theme: 'cobalt',
+    metaTitle: 'Landing Page para Anúncios (R$ 490 ou R$ 790) | PageMaster',
+    metaDescription:
+      'Landing pages rápidas em HTML puro (R$ 490) ou Next.js (R$ 790) para Google e Meta Ads, sem mensalidade e com pagamento 50/50 após a prévia.',
+    badge: 'Landing Page · R$ 490 (HTML) ou R$ 790 (Next.js) · 5 a 7 dias úteis',
+    title: 'Landing Page rápida para transformar cliques em contatos no WhatsApp.',
+    lead: 'Feita sob medida para quem anuncia no Google ou Meta Ads e precisa de uma página leve no 4G. Sem mensalidade, hospedada na sua conta do Netlify ou Cloudflare, com opção em HTML puro ou Next.js.',
+    highlights: [
+      'Abertura rápida no 4G',
+      'Sem mensalidade',
+      'Pagamento 50/50 ou integral',
+    ],
+    optionsTitle: 'Duas opções de Landing Page com preço fechado.',
+    optionsSubtitle:
+      'Escolha entre a opção mais econômica em HTML puro ou a LP Express em Next.js com textos escritos a partir de um áudio seu de 10 minutos.',
+    cards: [
+      {
+        id: 'lp-essencial',
+        tag: 'HTML puro · até 5 dias úteis',
+        name: 'LP Essencial (HTML)',
+        price: 'R$ 490',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'A forma mais econômica de colocar sua oferta no ar com carregamento leve no celular.',
+        featured: false,
+        items: [
+          'Landing page em HTML puro com até 4 seções',
+          'Visual montado com as cores e a identidade da sua marca',
+          'Botão de WhatsApp com mensagem pronta para o cliente enviar',
+          'Você envia os textos e fotos; eu organizo e publico',
+          'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+          'Entrega em até 5 dias úteis e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar LP Essencial no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Landing Page e escolhi a *LP Essencial (HTML puro) - R$ 490* (até 5 dias úteis, pagamento único sem mensalidade). Quero verificar vaga para começar.',
+      },
+      {
+        id: 'lp-express',
+        tag: 'Next.js · Mais escolhido · até 7 dias úteis',
+        name: 'LP Express 7 Dias (Next.js)',
+        price: 'R$ 790',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Em Next.js, ideal para anúncios no Google e Meta Ads. Você manda um áudio de 10 minutos e eu escrevo os textos.',
+        featured: true,
+        items: [
+          'Briefing por áudio de 10 min no WhatsApp (eu escrevo os textos)',
+          'Código em Next.js pronto para SEO e futuras páginas',
+          'Pixel Meta, Google Tag Manager e cliques no WhatsApp medidos',
+          '1º ano de domínio .com.br no seu CPF ou CNPJ',
+          'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+          'Entrega em até 7 dias úteis e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar LP Express no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Landing Page e escolhi a *LP Express 7 Dias (Next.js) - R$ 790* (textos por áudio de 10 min, Pixel + GTM e 1º ano de domínio .com.br). Quero verificar vaga para fechar.',
+      },
+    ],
+    projectIds: [
+      'instituto-ferreira-filippo',
+      'cris-teixeira-camuflagem',
+      'dr-marcio-irber',
+      'ecap-jr',
+    ],
+    faqIndices: [1, 6, 7, 4, 5],
+  },
+
+  'filtro-whatsapp': {
+    focusId: 'filtro',
+    slug: '/filtro-whatsapp',
+    theme: 'emerald',
+    metaTitle: 'PageMaster Filtro WhatsApp (R$ 890 ou R$ 1.190) | PageMaster',
+    metaDescription:
+      'Substitua o Linktree por uma landing page em Next.js com triagem em 3 cliques antes do WhatsApp. Versão Base (R$ 890) e Pro com Mini Painel + Placar (R$ 1.190).',
+    badge: 'Filtro WhatsApp · R$ 890 Base ou R$ 1.190 Pro · Triagem em 3 cliques',
+    title: 'Pare de atender curioso no WhatsApp. Receba o cliente já qualificado.',
+    lead: 'Em vez de mandar todo mundo direto pro zap perguntando só o preço, sua página faz 3 perguntas rápidas em botões clicáveis e abre seu WhatsApp com a ficha pronta do cliente.',
+    highlights: [
+      'Substitui o Linktree',
+      'Ficha pronta no WhatsApp',
+      'Mini Painel pelo celular (Pro)',
+    ],
+    optionsTitle: 'Escolha a versão do PageMaster Filtro WhatsApp.',
+    optionsSubtitle:
+      'As duas versões já vão em Next.js com triagem em 3 cliques, Pixel Meta, GTM e 1º ano de domínio .com.br sem mensalidade.',
+    cards: [
+      {
+        id: 'filtro-base',
+        tag: 'LP + Triagem · até 7 dias úteis',
+        name: 'Filtro WhatsApp Base',
+        price: 'R$ 890',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Landing page rápida em Next.js com qualificador de 3 cliques para filtrar curiosos antes do atendimento.',
+        featured: false,
+        items: [
+          'Landing page em Next.js com triagem em 3 cliques sob medida',
+          'Lead chega no seu WhatsApp com ficha pronta (serviço, perfil e prazo)',
+          'Textos montados a partir de um áudio seu de 10 minutos',
+          'Pixel Meta, Google Tag Manager e eventos de clique medidos',
+          '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare',
+          '30 dias de suporte após publicação, sem mensalidade',
+        ],
+        ctaLabel: 'Fechar Filtro Base no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Base (LP + Triagem) - R$ 890* (pagamento único sem mensalidade). Quero verificar vaga para montar o meu.',
+      },
+      {
+        id: 'filtro-pro',
+        tag: 'Mais completo · Mini Painel + Placar',
+        name: 'Filtro WhatsApp Pro',
+        price: 'R$ 1.190',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Tudo da versão Base mais autonomia para trocar ofertas pelo celular e acompanhar suas conversões em tempo real.',
+        featured: true,
+        items: [
+          'Tudo que está incluso no Filtro WhatsApp Base',
+          'Mini Painel pelo celular para trocar oferta, foto e avisos sem mexer no código',
+          'Placar de conversão (visitas da página para cliques qualificados no WhatsApp)',
+          'Pixel Meta, Google Tag Manager e 1º ano de domínio .com.br',
+          'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+          '30 dias de suporte após publicação, sem mensalidade obrigatória',
+        ],
+        ctaLabel: 'Fechar Filtro Pro no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Pro (Com Mini Painel + Placar) - R$ 1.190*. Quero verificar vaga para fechar.',
+      },
+    ],
+    projectIds: [
+      'instituto-ferreira-filippo',
+      'cris-teixeira-camuflagem',
+      'dr-marcio-irber',
+    ],
+    faqIndices: [0, 7, 3, 4, 5],
+  },
+
+  'loja-online': {
+    focusId: 'loja',
+    slug: '/loja-online',
+    theme: 'indigo',
+    metaTitle: 'Loja Online e Catálogo com Painel (R$ 950 ou R$ 1.300) | PageMaster',
+    metaDescription:
+      'Loja catálogo com painel admin próprio (R$ 950 com pedidos no WhatsApp ou R$ 1.300 com pagamento por PIX e cartão direto no site). Sem comissão e sem mensalidade.',
+    badge: 'Loja Online · Painel Admin Próprio · Zero comissão por venda',
+    title: 'Sua loja online com painel próprio, sem mensalidade e sem comissão.',
+    lead: 'Você cadastra, altera preços e pausa produtos sozinho no painel administrativo. Escolha receber os pedidos organizados no WhatsApp (R$ 950) ou vender com PIX e cartão direto no site (R$ 1.300).',
+    highlights: [
+      'Painel admin incluso',
+      '0% de comissão por venda',
+      'WhatsApp ou PIX e cartão',
+    ],
+    optionsTitle: 'Escolha como seus clientes vão finalizar a compra.',
+    optionsSubtitle:
+      'Nas duas opções você recebe o catálogo completo com seus produtos e painel administrativo para gerenciar tudo sozinho.',
+    cards: [
+      {
+        id: 'loja-catalogo',
+        tag: 'Modelo Base · Pedidos no WhatsApp',
+        name: 'Loja Catálogo (WhatsApp)',
+        price: 'R$ 950',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'O cliente escolhe os itens, monta o carrinho e envia o pedido pronto direto no seu WhatsApp.',
+        featured: false,
+        items: [
+          'Catálogo organizado com fotos, preços, variações e categorias',
+          'Painel admin para você cadastrar, editar preços e pausar itens',
+          'Carrinho envia o resumo completo do pedido no seu WhatsApp',
+          '1º ano de domínio .com.br no seu CPF ou CNPJ',
+          'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+          'Sem mensalidade obrigatória e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar Loja Catálogo no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Loja Online e escolhi a *Loja Catálogo (Painel Admin + Pedidos no WhatsApp) - R$ 950* (pagamento único, sem comissão). Quero verificar vaga para começar.',
+      },
+      {
+        id: 'loja-checkout',
+        tag: 'Completo · PIX e Cartão no site',
+        name: 'Loja Online (Pagamento no Site)',
+        price: 'R$ 1.300',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Tudo da Loja Catálogo + checkout integrado para o cliente pagar por PIX ou cartão direto no site.',
+        featured: true,
+        items: [
+          'Catálogo completo com fotos, preços e categorias',
+          'Painel admin para gerenciar produtos e estoque sozinho',
+          'Checkout configurado para pagamento por PIX e cartão direto no site',
+          '1º ano de domínio .com.br no seu CPF ou CNPJ',
+          'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
+          'Sem mensalidade obrigatória e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar Loja Online no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Loja Online e escolhi a *Loja Online com Pagamento Direto no Site (PIX e Cartão + Painel Admin) - R$ 1.300*. Quero verificar vaga para fechar.',
+      },
+    ],
+    projectIds: ['ninno-mercado', 'casa-pronta-udi'],
+    faqIndices: [2, 3, 4, 5],
+  },
+
+  'site-sistema': {
+    focusId: 'institucional',
+    slug: '/site-sistema',
+    theme: 'obsidian',
+    metaTitle: 'Site Institucional ou Sistema Web (R$ 1.190) | PageMaster',
+    metaDescription:
+      'Site institucional de até 5 páginas em Next.js ou sistema web sob medida (agendamento 24h ou cardápio digital) por R$ 1.190 sem mensalidade.',
+    badge: 'Site Institucional ou Sistema Web · R$ 1.190 · até 10 dias úteis',
+    title: 'Site institucional em Next.js ou sistema web sob medida para sua empresa.',
+    lead: 'Para clínicas, escritórios, consultorias, restaurantes e empresas que precisam de autoridade no Google ou um sistema próprio de agendamento 24h ou cardápio digital sem pagar comissão.',
+    highlights: [
+      'Next.js com SEO local',
+      'Entrega em até 10 dias úteis',
+      'Contrato e NF opcionais',
+    ],
+    optionsTitle: 'Dois formatos pelo mesmo valor fixo de R$ 1.190.',
+    optionsSubtitle:
+      'Escolha entre um site institucional completo de até 5 páginas ou uma página integrada com sistema de agendamento 24h ou cardápio digital.',
+    cards: [
+      {
+        id: 'site-institucional',
+        tag: 'Empresas e clínicas · até 5 páginas',
+        name: 'Site Institucional (Next.js)',
+        price: 'R$ 1.190',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Apresente sua empresa, serviços, equipe e diferenciais com visual sob medida e base pronta para o Google.',
+        featured: false,
+        items: [
+          'Até 5 páginas em Next.js sob medida (Início, Serviços, Sobre, etc.)',
+          'Textos estruturados a partir de um áudio seu de 10 minutos',
+          'SEO técnico, dados estruturados e leitura limpa no celular',
+          '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare',
+          'Contrato de prestação de serviços e Nota Fiscal opcionais',
+          'Entrega em até 10 dias úteis e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar Site Institucional no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Site e Sistema e escolhi o *Site Institucional (até 5 páginas em Next.js) - R$ 1.190*. Quero verificar vaga para começar.',
+      },
+      {
+        id: 'sistema-web',
+        tag: 'Agendamento 24h ou Cardápio',
+        name: 'Sistema Web Sob Medida',
+        price: 'R$ 1.190',
+        billing: 'Pagamento único (50/50 após a prévia ou integral).',
+        description:
+          'Agendamento online por horário ou cardápio digital com pedido pronto no WhatsApp, sem comissão por pedido.',
+        featured: true,
+        items: [
+          'Sistema de agendamento 24h ou cardápio digital interativo',
+          'Resumo do agendamento ou pedido enviado direto no seu WhatsApp',
+          'Zero comissão por venda e zero mensalidade obrigatória',
+          '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare',
+          'Contrato de prestação de serviços e Nota Fiscal opcionais',
+          'Entrega em até 10 dias úteis e 30 dias de suporte',
+        ],
+        ctaLabel: 'Fechar Sistema Web no WhatsApp',
+        whatsappMessage:
+          'Olá, PageMaster! Vi a página de Site e Sistema e escolhi o *Sistema Web (Agendamento 24h ou Cardápio Digital) - R$ 1.190*. Quero verificar vaga para montar o meu.',
+      },
+    ],
+    projectIds: [
+      'ecossistema-isablack',
+      'carlos-alberto-arquitetura',
+      'cr-buffet',
+    ],
+    faqIndices: [1, 3, 4, 5, 6],
+  },
+};
+
+export function getProductPageProjects(projectIds) {
+  return projects.filter((item) => projectIds.includes(item.id));
+}
+
+export function getProductPageFaqs(faqIndices) {
+  return faqIndices.map((idx) => faqs[idx]).filter(Boolean);
+}

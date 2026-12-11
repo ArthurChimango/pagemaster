@@ -39,15 +39,16 @@ export default function SplitHeading({
       if (!words.length) return;
 
       gsap.from(words, {
-        yPercent: 108,
+        yPercent: 40,
         opacity: 0,
-        duration: 0.78,
-        ease: 'power4.out',
-        stagger: 0.038,
+        duration: 0.65,
+        ease: 'power3.out',
+        stagger: 0.03,
+        immediateRender: false,
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: headingRef.current,
-          start: 'top 86%',
+          start: 'top 92%',
           once: true,
         },
       });

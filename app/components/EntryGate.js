@@ -78,7 +78,7 @@ export default function EntryGate() {
               {productFocusOptions.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/site?foco=${item.id}`}
+                  href={item.href}
                   className="pm-entry-opt"
                 >
                   <span className="pm-entry-opt-icon" aria-hidden="true">
