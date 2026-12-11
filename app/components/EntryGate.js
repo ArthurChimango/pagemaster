@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import SolarIcon from './SolarIcon';
 import {
   BRAND_LOGOS,
@@ -9,7 +10,7 @@ import {
   productFocusOptions,
 } from '../lib/siteData';
 
-export default function EntryGate({ onSelectFocus }) {
+export default function EntryGate() {
   return (
     <section
       className="pm-entry surface-cobalt"
@@ -20,14 +21,16 @@ export default function EntryGate({ onSelectFocus }) {
 
       <div className="pm-container pm-entry-shell">
         <header className="pm-entry-topbar">
-          <Image
-            src={BRAND_LOGOS.horizontalDark}
-            alt="PageMaster"
-            width={168}
-            height={38}
-            priority
-            className="pm-entry-logo"
-          />
+          <Link href="/" aria-label="PageMaster, ir para o site completo">
+            <Image
+              src={BRAND_LOGOS.horizontalDark}
+              alt="PageMaster"
+              width={168}
+              height={38}
+              priority
+              className="pm-entry-logo"
+            />
+          </Link>
 
           <a
             href={WHATSAPP_URL}
@@ -67,17 +70,16 @@ export default function EntryGate({ onSelectFocus }) {
             <div className="pm-entry-card-head">
               <span className="pm-entry-card-badge">
                 <SolarIcon name="bolt-circle-linear" size={15} />
-                <span>Passo 1 de 1 · Selecione para abrir</span>
+                <span>Escolha o formato para abrir</span>
               </span>
             </div>
 
             <div className="pm-entry-options">
               {productFocusOptions.map((item) => (
-                <button
+                <Link
                   key={item.id}
-                  type="button"
+                  href={`/?foco=${item.id}`}
                   className="pm-entry-opt"
-                  onClick={() => onSelectFocus(item.id)}
                 >
                   <span className="pm-entry-opt-icon" aria-hidden="true">
                     <SolarIcon name={item.icon} size={22} />
@@ -96,18 +98,14 @@ export default function EntryGate({ onSelectFocus }) {
                   <span className="pm-entry-opt-arrow" aria-hidden="true">
                     <SolarIcon name="arrow-right-linear" size={19} />
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
 
             <div className="pm-entry-card-footer">
-              <button
-                type="button"
-                className="pm-entry-secondary-btn"
-                onClick={() => onSelectFocus('all')}
-              >
+              <Link href="/" className="pm-entry-secondary-btn">
                 <span>Ver todos os serviços do site</span>
-              </button>
+              </Link>
 
               <a href={SIMULATOR_URL} className="pm-entry-secondary-link">
                 <SolarIcon name="calculator-minimalistic-linear" size={16} />

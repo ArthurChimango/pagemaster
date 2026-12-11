@@ -11,7 +11,11 @@ import {
   getProductFocusById,
 } from '../lib/siteData';
 
-export default function FaqSection({ activeFocus = 'all', onSelectFocus }) {
+export default function FaqSection({
+  activeFocus = 'all',
+  onSelectFocus,
+  onOpenWhatsApp,
+}) {
   const [openQuestion, setOpenQuestion] = useState(faqs[0].question);
 
   const currentFocus = getProductFocusById(activeFocus);
@@ -59,15 +63,26 @@ export default function FaqSection({ activeFocus = 'all', onSelectFocus }) {
               : 'As perguntas que mais aparecem antes de aprovar um projeto: tecnologia, domínio, pagamento, uso do código e suporte.'}
           </p>
           <div className="pm-faq-aside-actions">
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-wa-light"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>Tirar dúvida no WhatsApp</span>
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-wa-light"
+                onClick={onOpenWhatsApp}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Tirar dúvida no WhatsApp</span>
+              </button>
+            ) : (
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn pm-btn-wa-light"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Tirar dúvida no WhatsApp</span>
+              </a>
+            )}
             {currentFocus && onSelectFocus ? (
               <button
                 type="button"

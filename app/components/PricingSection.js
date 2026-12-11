@@ -20,6 +20,7 @@ export default function PricingSection({
   activeFocus = 'all',
   onSelectFocus,
   onSelectPackage,
+  onOpenWhatsApp,
 }) {
   const sectionRef = useRef(null);
   const { prefersReducedMotion } = useSmoothScroll();
@@ -183,16 +184,28 @@ export default function PricingSection({
               <SolarIcon name="calculator-minimalistic-linear" size={18} />
               <span>Abrir simulador</span>
             </a>
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-wa-light"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>Falar no WhatsApp</span>
-              <SolarIcon name="arrow-right-up-linear" size={17} />
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-wa-light"
+                onClick={onOpenWhatsApp}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Falar no WhatsApp</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </button>
+            ) : (
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn pm-btn-wa-light"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Falar no WhatsApp</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </a>
+            )}
           </div>
         </div>
       </div>

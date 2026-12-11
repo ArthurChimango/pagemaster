@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import gsap from 'gsap';
 import SplitHeading from './SplitHeading';
@@ -29,7 +30,7 @@ const ALL_PHONE_SITES = [
 export default function HeroSection({
   activeFocus = 'all',
   onSelectFocus,
-  onBackToGate,
+  onOpenWhatsApp,
 }) {
   const heroRef = useRef(null);
   const phoneRef = useRef(null);
@@ -165,15 +166,11 @@ export default function HeroSection({
 
       <div className="pm-container pm-hero-grid">
         <div className="pm-hero-copy">
-          {currentFocus && onBackToGate && (
-            <button
-              type="button"
-              className="pm-hero-back-btn"
-              onClick={onBackToGate}
-            >
+          {currentFocus && (
+            <Link href="/comecar" className="pm-hero-back-btn">
               <SolarIcon name="arrow-left-linear" size={15} />
               <span>Trocar tipo de projeto</span>
-            </button>
+            </Link>
           )}
 
           <div className="pm-hero-pill" data-hero-reveal="">
@@ -259,16 +256,28 @@ export default function HeroSection({
           <div className="pm-hero-actions" data-hero-reveal="">
             {currentFocus ? (
               <>
-                <a
-                  href={primaryWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pm-btn pm-btn-light"
-                >
-                  <SolarIcon name="chat-round-dots-linear" size={18} />
-                  <span>Fechar {currentFocus.shortLabel} no WhatsApp</span>
-                  <SolarIcon name="arrow-right-up-linear" size={17} />
-                </a>
+                {onOpenWhatsApp ? (
+                  <button
+                    type="button"
+                    className="pm-btn pm-btn-light"
+                    onClick={onOpenWhatsApp}
+                  >
+                    <SolarIcon name="chat-round-dots-linear" size={18} />
+                    <span>Fechar {currentFocus.shortLabel} no WhatsApp</span>
+                    <SolarIcon name="arrow-right-up-linear" size={17} />
+                  </button>
+                ) : (
+                  <a
+                    href={primaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pm-btn pm-btn-light"
+                  >
+                    <SolarIcon name="chat-round-dots-linear" size={18} />
+                    <span>Fechar {currentFocus.shortLabel} no WhatsApp</span>
+                    <SolarIcon name="arrow-right-up-linear" size={17} />
+                  </a>
+                )}
 
                 <a
                   href="#pacotes"
@@ -301,16 +310,28 @@ export default function HeroSection({
                   <SolarIcon name="arrow-right-linear" size={18} />
                 </a>
 
-                <a
-                  href={primaryWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pm-btn pm-btn-wa-dark"
-                >
-                  <SolarIcon name="chat-round-dots-linear" size={18} />
-                  <span>Chamar no WhatsApp</span>
-                  <SolarIcon name="arrow-right-up-linear" size={17} />
-                </a>
+                {onOpenWhatsApp ? (
+                  <button
+                    type="button"
+                    className="pm-btn pm-btn-wa-dark"
+                    onClick={onOpenWhatsApp}
+                  >
+                    <SolarIcon name="chat-round-dots-linear" size={18} />
+                    <span>Chamar no WhatsApp</span>
+                    <SolarIcon name="arrow-right-up-linear" size={17} />
+                  </button>
+                ) : (
+                  <a
+                    href={primaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pm-btn pm-btn-wa-dark"
+                  >
+                    <SolarIcon name="chat-round-dots-linear" size={18} />
+                    <span>Chamar no WhatsApp</span>
+                    <SolarIcon name="arrow-right-up-linear" size={17} />
+                  </a>
+                )}
 
                 <a
                   href="#pacotes"

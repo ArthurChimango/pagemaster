@@ -18,6 +18,7 @@ export default function ContactSection({
   activeFocus = 'all',
   selectedPackage,
   selectionStamp,
+  onOpenWhatsApp,
 }) {
   const [step, setStep] = useState(1);
   const [customServico, setCustomServico] = useState({
@@ -103,20 +104,32 @@ export default function ContactSection({
           </p>
 
           <div className="pm-contact-links">
-            <a
-              href={
-                currentFocus
-                  ? buildWhatsAppUrl(currentFocus.whatsappMessage)
-                  : WHATSAPP_URL
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-light"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>WhatsApp direto: {WHATSAPP_DISPLAY}</span>
-              <SolarIcon name="arrow-right-up-linear" size={17} />
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-light"
+                onClick={onOpenWhatsApp}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>WhatsApp direto: {WHATSAPP_DISPLAY}</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </button>
+            ) : (
+              <a
+                href={
+                  currentFocus
+                    ? buildWhatsAppUrl(currentFocus.whatsappMessage)
+                    : WHATSAPP_URL
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn pm-btn-light"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>WhatsApp direto: {WHATSAPP_DISPLAY}</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </a>
+            )}
 
             <a href={SIMULATOR_URL} className="pm-btn pm-btn-outline-dark">
               <SolarIcon name="calculator-minimalistic-linear" size={18} />

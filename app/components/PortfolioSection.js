@@ -22,6 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function PortfolioSection({
   activeFocus = 'all',
   onSelectFocus,
+  onOpenWhatsApp,
 }) {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
@@ -227,16 +228,28 @@ export default function PortfolioSection({
             >
               <span>Comparar pacotes</span>
             </a>
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-wa-dark"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>WhatsApp</span>
-              <SolarIcon name="arrow-right-up-linear" size={17} />
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-wa-dark"
+                onClick={onOpenWhatsApp}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>WhatsApp</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </button>
+            ) : (
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn pm-btn-wa-dark"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>WhatsApp</span>
+                <SolarIcon name="arrow-right-up-linear" size={17} />
+              </a>
+            )}
           </div>
         </div>
       </div>

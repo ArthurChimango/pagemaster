@@ -3279,16 +3279,220 @@ p {
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.9rem;
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--surface-cobalt-strong);
   color: var(--ink-on-cobalt);
   font-size: 0.82rem;
   font-weight: 700;
+  cursor: pointer;
   transition: opacity 160ms ease;
 }
 
 .pm-focus-bar-wa:hover {
   opacity: 0.92;
+}
+
+.pm-btn-nav-wa,
+.pm-mobile-wa-pill,
+.pm-wa-float {
+  cursor: pointer;
+}
+
+/* =========================================================
+   WHATSAPP PRODUCT PICKER MODAL
+   ========================================================= */
+.pm-wa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(9, 14, 28, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.pm-wa-modal {
+  width: min(100%, 560px);
+  max-height: min(88svh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-white);
+  color: var(--ink-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 70px rgba(8, 16, 40, 0.42);
+  overflow: hidden;
+}
+
+.pm-wa-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem 1.05rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pm-wa-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-cobalt-tint);
+  color: var(--ink-brand);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.pm-wa-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.pm-wa-modal-sub {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.pm-wa-modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--ink-tertiary);
+  padding: 0.2rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 160ms ease;
+}
+
+.pm-wa-modal-close:hover {
+  color: var(--ink-primary);
+}
+
+.pm-wa-modal-body {
+  padding: 1.15rem 1.4rem;
+  overflow-y: auto;
+}
+
+.pm-wa-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.pm-wa-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pm-wa-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-tertiary);
+}
+
+.pm-wa-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pm-wa-choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light-strong);
+  background: var(--surface-ice);
+  color: var(--ink-primary);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.pm-wa-choice-card--compact {
+  padding: 0.85rem 1rem;
+}
+
+.pm-wa-choice-card:hover {
+  border-color: var(--surface-cobalt-strong);
+  background: var(--surface-cobalt-tint);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.12);
+}
+
+.pm-wa-choice-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pm-wa-choice-top strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.pm-wa-choice-price {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-brand);
+}
+
+.pm-wa-choice-summary {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.pm-wa-choice-cta {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-brand);
+}
+
+.pm-wa-modal-footer {
+  padding: 0.9rem 1.4rem 1.1rem;
+  border-top: 1px solid var(--border-light);
+  background: var(--surface-ice);
+}
+
+.pm-wa-modal-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pm-wa-modal-fallback:hover {
+  color: var(--ink-brand);
 }
 
 .pm-section-summary-wrap {

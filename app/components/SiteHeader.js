@@ -19,7 +19,7 @@ const HOME_NAV = [
   { href: '#contato', label: 'Contato' },
 ];
 
-export default function SiteHeader({ mode = 'home' }) {
+export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const progressRef = useRef(null);
@@ -162,28 +162,51 @@ export default function SiteHeader({ mode = 'home' }) {
               <SolarIcon name="calculator-minimalistic-linear" size={16} />
               <span>Simular orçamento</span>
             </a>
-            <a
-              className="pm-btn-nav-wa"
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={16} />
-              <span>WhatsApp</span>
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn-nav-wa"
+                onClick={onOpenWhatsApp}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={16} />
+                <span>WhatsApp</span>
+              </button>
+            ) : (
+              <a
+                className="pm-btn-nav-wa"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={16} />
+                <span>WhatsApp</span>
+              </a>
+            )}
           </div>
 
           <div className="pm-mobile-controls">
-            <a
-              className="pm-mobile-wa-pill"
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Falar com a PageMaster no WhatsApp"
-            >
-              <SolarIcon name="chat-round-dots-linear" size={16} />
-              <span>WhatsApp</span>
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-mobile-wa-pill"
+                onClick={onOpenWhatsApp}
+                aria-label="Falar com a PageMaster no WhatsApp"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={16} />
+                <span>WhatsApp</span>
+              </button>
+            ) : (
+              <a
+                className="pm-mobile-wa-pill"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar com a PageMaster no WhatsApp"
+              >
+                <SolarIcon name="chat-round-dots-linear" size={16} />
+                <span>WhatsApp</span>
+              </a>
+            )}
             <button
               ref={menuToggleRef}
               type="button"
@@ -285,16 +308,30 @@ export default function SiteHeader({ mode = 'home' }) {
               <SolarIcon name="calculator-minimalistic-linear" size={18} />
               <span>Simular orçamento online</span>
             </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-btn pm-btn-wa-dark"
-              onClick={() => setMenuOpen(false)}
-            >
-              <SolarIcon name="chat-round-dots-linear" size={18} />
-              <span>Chamar no WhatsApp</span>
-            </a>
+            {onOpenWhatsApp ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-wa-dark"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenWhatsApp();
+                }}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Chamar no WhatsApp</span>
+              </button>
+            ) : (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn pm-btn-wa-dark"
+                onClick={() => setMenuOpen(false)}
+              >
+                <SolarIcon name="chat-round-dots-linear" size={18} />
+                <span>Chamar no WhatsApp</span>
+              </a>
+            )}
           </div>
         </div>
       )}

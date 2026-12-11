@@ -511,6 +511,26 @@ export const productFocusOptions = [
     defaultPackage: 'LP Express 7 Dias (Next.js) - R$ 790',
     whatsappMessage:
       'Olá, PageMaster! Vi a página de Landing Page no site (R$ 490 em HTML ou R$ 790 em Next.js), já entendi o prazo e o pagamento sem mensalidade, e quero verificar vaga para fechar meu projeto.',
+    whatsappChoices: [
+      {
+        id: 'lp-essencial',
+        title: 'LP Essencial (HTML puro)',
+        price: 'R$ 490',
+        summary:
+          'Até 4 seções, entrega em até 5 dias úteis. Você envia os textos e fotos e eu monto e publico.',
+        message:
+          'Olá, PageMaster! Escolhi a *LP Essencial (HTML puro) - R$ 490* (até 5 dias úteis, pagamento único sem mensalidade). Quero verificar disponibilidade de vaga para começar.',
+      },
+      {
+        id: 'lp-express',
+        title: 'LP Express 7 Dias (Next.js)',
+        price: 'R$ 790',
+        summary:
+          'Briefing por áudio de 10 min, textos inclusos, Pixel Meta + GTM e 1º ano de domínio .com.br.',
+        message:
+          'Olá, PageMaster! Escolhi a *LP Express 7 Dias (Next.js) - R$ 790* (textos por áudio de 10 min, Pixel + GTM e 1º ano de domínio .com.br). Quero verificar vaga para fechar.',
+      },
+    ],
   },
   {
     id: 'filtro',
@@ -536,6 +556,26 @@ export const productFocusOptions = [
     defaultPackage: 'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
     whatsappMessage:
       'Olá, PageMaster! Vi o PageMaster Filtro WhatsApp no site (R$ 890 Base / R$ 1.190 Pro com Mini Painel e Placar), já entendi como funciona a triagem em 3 cliques e quero montar o meu.',
+    whatsappChoices: [
+      {
+        id: 'filtro-base',
+        title: 'Filtro WhatsApp Base (LP + Triagem)',
+        price: 'R$ 890',
+        summary:
+          'Landing page em Next.js com triagem em 3 cliques, Pixel Meta + GTM e 1º ano de domínio .com.br.',
+        message:
+          'Olá, PageMaster! Escolhi o *Filtro WhatsApp Base (LP + Triagem) - R$ 890* (pagamento único sem mensalidade). Quero verificar disponibilidade para montar minha triagem.',
+      },
+      {
+        id: 'filtro-pro',
+        title: 'Filtro WhatsApp Pro (Mini Painel + Placar)',
+        price: 'R$ 1.190',
+        summary:
+          'Tudo da versão Base + Mini Painel para trocar ofertas pelo celular e placar de conversão ao vivo.',
+        message:
+          'Olá, PageMaster! Escolhi o *Filtro WhatsApp Pro (Com Mini Painel + Placar de Conversão) - R$ 1.190*. Quero verificar vaga para fechar o projeto.',
+      },
+    ],
   },
   {
     id: 'loja',
@@ -557,6 +597,26 @@ export const productFocusOptions = [
     defaultPackage: 'Loja Catálogo (Painel Admin + WhatsApp) - R$ 950',
     whatsappMessage:
       'Olá, PageMaster! Vi a Loja Online / Catálogo com painel admin no site (R$ 950 no WhatsApp ou R$ 1.300 com PIX e cartão), já entendi que não tem mensalidade nem comissão e quero ver vaga para começar.',
+    whatsappChoices: [
+      {
+        id: 'loja-catalogo',
+        title: 'Loja Catálogo (Pedidos no WhatsApp)',
+        price: 'R$ 950',
+        summary:
+          'Painel admin para cadastrar, editar e pausar produtos. O cliente monta o carrinho e envia no WhatsApp.',
+        message:
+          'Olá, PageMaster! Escolhi a *Loja Catálogo (Painel Admin + Pedidos no WhatsApp) - R$ 950* (pagamento único, sem comissão). Quero verificar vaga para começar.',
+      },
+      {
+        id: 'loja-checkout',
+        title: 'Loja Online (PIX e Cartão direto no site)',
+        price: 'R$ 1.300',
+        summary:
+          'Painel admin completo + checkout configurado para receber PIX e cartão direto no site.',
+        message:
+          'Olá, PageMaster! Escolhi a *Loja Online com Pagamento Direto no Site (PIX e Cartão + Painel Admin) - R$ 1.300*. Quero verificar vaga para fechar.',
+      },
+    ],
   },
   {
     id: 'institucional',
@@ -578,6 +638,26 @@ export const productFocusOptions = [
     defaultPackage: 'Institucional ou Sistema Web - R$ 1.190',
     whatsappMessage:
       'Olá, PageMaster! Vi o pacote Site Institucional ou Sistema Web (R$ 1.190) no site, já entendi o prazo e o pagamento único, e quero conversar para fechar o meu projeto.',
+    whatsappChoices: [
+      {
+        id: 'site-institucional',
+        title: 'Site Institucional (até 5 páginas)',
+        price: 'R$ 1.190',
+        summary:
+          'Next.js sob medida com SEO local, textos por áudio de 10 min e entrega em até 10 dias úteis.',
+        message:
+          'Olá, PageMaster! Escolhi o *Site Institucional (até 5 páginas em Next.js) - R$ 1.190*. Quero verificar disponibilidade de vaga para começar.',
+      },
+      {
+        id: 'sistema-web',
+        title: 'Sistema Web (Agendamento 24h ou Cardápio)',
+        price: 'R$ 1.190',
+        summary:
+          'Agendamento por horário ou cardápio digital com pedido no WhatsApp, sem comissão nem mensalidade.',
+        message:
+          'Olá, PageMaster! Escolhi o *Sistema Web (Agendamento 24h ou Cardápio Digital) - R$ 1.190*. Quero verificar vaga para montar o meu.',
+      },
+    ],
   },
 ];
 

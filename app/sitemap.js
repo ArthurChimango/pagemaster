@@ -12,6 +12,12 @@ export default function sitemap() {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/comecar/`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/portfolio/`,
       lastModified,
       changeFrequency: 'monthly',
