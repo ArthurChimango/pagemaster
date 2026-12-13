@@ -387,6 +387,24 @@ export default function EntryGate() {
       {/* Lower Motion Showcase (Animated Commercial Reel) */}
       <HomeMotionShowcase />
 
+      {/* Local & National SEO Editorial Strip */}
+      <section className="pm-vitrine-seo" aria-label="Sobre a PageMaster">
+        <div className="pm-container pm-vitrine-seo-inner">
+          <h2>
+            Criação e desenvolvimento de sites em Uberlândia (MG) e todo o Brasil
+          </h2>
+          <p>
+            A <strong>PageMaster</strong> desenvolve sites profissionais,
+            landing pages para Google Ads e Meta Ads, lojas online com painel
+            administrativo e sistemas web sob medida em HTML e Next.js. Atendemos
+            empresas, clínicas, arquitetos, restaurantes e negócios locais em{' '}
+            <strong>Uberlândia, Triângulo Mineiro e em todo o Brasil</strong> —
+            com entrega em 5 a 10 dias úteis, pagamento 50/50 após a prévia e
+            sem mensalidade obrigatória.
+          </p>
+        </div>
+      </section>
+
       {/* Clean Bottom Storefront Bar */}
       <footer className="pm-vitrine-footer">
         <div className="pm-container pm-vitrine-footer-inner">

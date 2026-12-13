@@ -6,24 +6,47 @@ import SmoothScrollProvider from './components/SmoothScrollProvider';
 import './globals.css';
 
 export const metadata = {
-  title:
-    'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
+  metadataBase: new URL('https://pagemaster26.com.br'),
+  title: {
+    default:
+      'PageMaster | Criação e Desenvolvimento de Sites em Uberlândia e Brasil',
+    template: '%s | PageMaster Sites',
+  },
   description:
-    'Sistemas web sob medida, landing pages a partir de R$ 490 e lojas com painel próprio por R$ 950 (ou R$ 1.300 com PIX e cartão). Em HTML ou Next.js, sem mensalidade.',
+    'Criação e desenvolvimento de sites profissionais em Uberlândia (MG) e para todo o Brasil. Landing pages a partir de R$ 490, lojas online com painel próprio (R$ 950) e sistemas web em Next.js sem mensalidade.',
+  keywords: [
+    'PageMaster',
+    'PageMaster sites',
+    'criação de sites Uberlândia',
+    'desenvolvimento de sites Uberlândia',
+    'criação de sites Brasil',
+    'desenvolvimento de sites profissionais',
+    'fazer site profissional',
+    'landing page para anúncios',
+    'loja online sem mensalidade',
+    'cardápio digital sem comissão',
+    'desenvolvedor web Uberlândia',
+  ],
   icons: {
     icon: [
-      {
-        url: '/favicon.svg',
-        type: 'image/svg+xml',
-      },
-      { url: '/favicon.png', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
-    shortcut: '/favicon.svg',
-    apple: '/favicon.png',
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   alternates: {
     canonical: 'https://pagemaster26.com.br/',
@@ -31,27 +54,27 @@ export const metadata = {
   openGraph: {
     type: 'website',
     title:
-      'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
+      'PageMaster | Criação e Desenvolvimento de Sites em Uberlândia e Brasil',
     description:
-      'Sistemas web, lojas online e landing pages em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento ou chame no WhatsApp (34) 99977-8403.',
+      'Criação de sites profissionais, landing pages, lojas online e sistemas web em HTML ou Next.js, sem mensalidade obrigatória. Atendimento em Uberlândia (MG) e todo o Brasil.',
     images: [
       {
         url: 'https://pagemaster26.com.br/assets/hero-stage.jpg',
         width: 1344,
         height: 756,
-        alt: 'Painéis de vidro escuro com luz azul da identidade visual da PageMaster',
+        alt: 'PageMaster — Criação e Desenvolvimento de Sites em Uberlândia e Brasil',
       },
     ],
     url: 'https://pagemaster26.com.br/',
-    siteName: 'PageMaster',
+    siteName: 'PageMaster Sites',
     locale: 'pt_BR',
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'PageMaster | Sistemas Web, Landing Pages e Lojas Online',
+      'PageMaster | Criação e Desenvolvimento de Sites em Uberlândia e Brasil',
     description:
-      'Sistemas web, landing pages e lojas online em HTML ou Next.js, sem mensalidade obrigatória. Simule o orçamento ou fale no WhatsApp.',
+      'Landing pages a partir de R$ 490, lojas online sem mensalidade e sistemas web sob medida. Uberlândia (MG) e todo o Brasil.',
     images: ['https://pagemaster26.com.br/assets/hero-stage.jpg'],
   },
 };
@@ -86,20 +109,42 @@ export default function RootLayout({ children }) {
               '@context': 'https://schema.org',
               '@graph': [
                 {
-                  '@type': 'LocalBusiness',
+                  '@type': ['LocalBusiness', 'ProfessionalService'],
                   '@id': 'https://pagemaster26.com.br/#organization',
                   name: 'PageMaster',
+                  alternateName: ['PageMaster Sites', 'PageMaster Web'],
                   url: 'https://pagemaster26.com.br/',
-                  logo: 'https://pagemaster26.com.br/assets/logos/logo_pagemaster-brand_mark-cobalt_20261209.svg',
+                  logo: 'https://pagemaster26.com.br/favicon.png',
                   image: 'https://pagemaster26.com.br/assets/hero-stage.jpg',
+                  priceRange: 'R$ 490 - R$ 1.300',
+                  sameAs: ['https://www.instagram.com/pagemaster26/'],
                   description:
-                    'Desenvolvimento de sistemas web, landing pages e lojas online em HTML ou Next.js, atendendo Uberlândia e todo o Brasil.',
+                    'Estúdio de criação e desenvolvimento de sites profissionais, landing pages, lojas online e sistemas web em Uberlândia (MG), atendendo empresas em todo o Brasil.',
                   address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Uberlândia',
                     addressRegion: 'MG',
                     addressCountry: 'BR',
                   },
+                  geo: {
+                    '@type': 'GeoCoordinates',
+                    latitude: -18.9186,
+                    longitude: -48.2772,
+                  },
+                  areaServed: [
+                    {
+                      '@type': 'City',
+                      name: 'Uberlândia',
+                    },
+                    {
+                      '@type': 'AdministrativeArea',
+                      name: 'Minas Gerais',
+                    },
+                    {
+                      '@type': 'Country',
+                      name: 'Brasil',
+                    },
+                  ],
                   contactPoint: {
                     '@type': 'ContactPoint',
                     telephone: '+55-34-99977-8403',
