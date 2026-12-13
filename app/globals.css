@@ -4505,14 +4505,14 @@ p {
   background: #2457ff;
 }
 
-.pm-scene-toast strong {
+.pm-scene-toast > div > strong {
   display: block;
   font-size: 0.78rem;
   font-weight: 700;
   color: #ffffff;
 }
 
-.pm-scene-toast span {
+.pm-scene-toast > div > span {
   display: block;
   font-size: 0.7rem;
   color: #cbd5e1;
