@@ -80,6 +80,13 @@ export const PRODUCT_PAGES = {
     theme: 'cobalt',
     heroImage: '/assets/images/hero-filtro-whatsapp.jpg',
     heroImageAlt: 'Smartphone com fluxo de qualificação de contatos em iluminação azul e preta',
+    demoVideo: {
+      src: '/assets/videos/filtro-whatsapp-motion.mp4',
+      poster: '/assets/videos/filtro-whatsapp-poster.png',
+      title: 'Veja o Filtro WhatsApp funcionando em 18 segundos.',
+      subtitle:
+        'O visitante escolhe o serviço e o prazo em 3 cliques e chega no seu WhatsApp com a ficha montada.',
+    },
     metaTitle: 'PageMaster Filtro WhatsApp (R$ 890 ou R$ 1.190) | PageMaster',
     metaDescription:
       'Substitua o Linktree por uma landing page em Next.js com triagem em 3 cliques antes do WhatsApp. Versão Base (R$ 890) e Pro com Mini Painel + Placar (R$ 1.190).',

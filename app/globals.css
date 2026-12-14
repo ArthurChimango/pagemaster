@@ -3656,6 +3656,25 @@ p {
   font-weight: 600;
 }
 
+.pm-product-video-shell {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #090e1c;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+}
+
+.pm-product-video-el {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 @media (max-width: 900px) {
   .pm-product-hero-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));

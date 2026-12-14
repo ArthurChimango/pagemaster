@@ -457,6 +457,44 @@ export default function ProductLandingPage({ config }) {
           </div>
         </section>
 
+        {/* VÍDEO MOTION DO PRODUTO (QUANDO DISPONÍVEL) */}
+        {config.demoVideo && (
+          <section
+            id="demonstracao"
+            className="pm-section pm-section-obsidian surface-obsidian"
+            aria-labelledby="heading-product-video"
+          >
+            <div className="pm-container">
+              <div className="pm-section-header">
+                <div id="heading-product-video">
+                  <SplitHeading
+                    as="h2"
+                    className="pm-section-title"
+                    text={config.demoVideo.title}
+                  />
+                </div>
+                <p className="pm-section-summary">
+                  {config.demoVideo.subtitle}
+                </p>
+              </div>
+
+              <div className="pm-product-video-shell">
+                <video
+                  className="pm-product-video-el"
+                  src={config.demoVideo.src}
+                  poster={config.demoVideo.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* OPÇÕES E PREÇOS DO PRODUTO */}
         <section
           id="opcoes"
