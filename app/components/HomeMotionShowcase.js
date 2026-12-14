@@ -33,13 +33,13 @@ const REEL_SCENES = [
   {
     id: 'filtro-wa',
     label: 'Filtro WhatsApp',
-    tag: 'Triagem em 3 cliques',
-    title: 'Filtre curiosos e receba a ficha pronta no WhatsApp',
+    tag: 'LP Completa + Triagem',
+    title: 'Landing page completa com filtro inteligente no botão de contato',
     description:
-      'O cliente escolhe o serviço em 3 botões rápidos antes de abrir a conversa — você atende quem já quer fechar.',
+      'O cliente conhece todo o seu serviço na página e, ao clicar em contato, responde serviço, valor e prazo antes de abrir o WhatsApp.',
     href: '/filtro-whatsapp',
     cta: 'Ver Filtro WhatsApp',
-    price: 'R$ 890 ou R$ 1.190',
+    price: 'R$ 690 ou R$ 990',
   },
 ];
 

@@ -22,7 +22,7 @@ export default function ContactSection({
 }) {
   const [step, setStep] = useState(1);
   const [customServico, setCustomServico] = useState({
-    value: 'Filtro WhatsApp Base (LP + Triagem) - R$ 890',
+    value: 'Filtro WhatsApp Base (LP + Triagem) - R$ 690',
     stamp: -1,
   });
   const [anuncia, setAnuncia] = useState(acquisitionOptions[0]);

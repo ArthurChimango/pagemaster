@@ -83,51 +83,51 @@ export const PRODUCT_PAGES = {
     demoVideo: {
       src: '/assets/videos/filtro-whatsapp-motion.mp4',
       poster: '/assets/videos/filtro-whatsapp-poster.png',
-      title: 'Veja o Filtro WhatsApp funcionando em 18 segundos.',
+      title: 'Veja na prática: Landing Page completa + Filtro no contato.',
       subtitle:
-        'O visitante escolhe o serviço e o prazo em 3 cliques e chega no seu WhatsApp com a ficha montada.',
+        'O cliente conhece todo o seu serviço na página, clica em entrar em contato, responde o que precisa com valor e prazo e chega pronto no seu WhatsApp.',
     },
-    metaTitle: 'PageMaster Filtro WhatsApp (R$ 890 ou R$ 1.190) | PageMaster',
+    metaTitle: 'PageMaster Filtro WhatsApp (R$ 690 ou R$ 990) | PageMaster',
     metaDescription:
-      'Substitua o Linktree por uma landing page em Next.js com triagem em 3 cliques antes do WhatsApp. Versão Base (R$ 890) e Pro com Mini Painel + Placar (R$ 1.190).',
-    badge: 'Filtro WhatsApp · R$ 890 Base ou R$ 1.190 Pro · Triagem em 3 cliques',
-    title: 'Pare de atender curioso no WhatsApp. Receba o cliente já qualificado.',
-    lead: 'Em vez de mandar todo mundo direto pro zap perguntando só o preço, sua página faz 3 perguntas rápidas em botões clicáveis e abre seu WhatsApp com a ficha pronta do cliente.',
+      'Landing page completa em Next.js com filtro inteligente ao clicar em contato (serviço, valor e prazo). Versão Base (R$ 690) e Pro com Mini Painel + Placar (R$ 990).',
+    badge: 'Filtro WhatsApp · R$ 690 Base ou R$ 990 Pro · LP Completa + Triagem',
+    title: 'Landing Page completa que filtra o cliente antes de abrir seu WhatsApp.',
+    lead: 'Seu cliente navega por toda a página, conhece seus serviços e provas, e quando clica em entrar em contato abre um filtro perguntando o que ele quer, mostrando valor e prazo. Ele chega no seu WhatsApp pronto para fechar.',
     highlights: [
-      'Substitui o Linktree',
-      'Ficha pronta no WhatsApp',
+      'Landing Page completa',
+      'Filtro de serviço, valor e prazo',
       'Mini Painel pelo celular (Pro)',
     ],
     optionsTitle: 'Escolha a versão do PageMaster Filtro WhatsApp.',
     optionsSubtitle:
-      'As duas versões já vão em Next.js com triagem em 3 cliques, Pixel Meta, GTM e 1º ano de domínio .com.br sem mensalidade.',
+      'As duas versões incluem a landing page completa em Next.js, filtro inteligente no botão de contato, Pixel Meta, GTM e 1º ano de domínio .com.br sem mensalidade.',
     cards: [
       {
         id: 'filtro-base',
-        tag: 'LP + Triagem · até 7 dias úteis',
+        tag: 'LP Completa + Filtro · até 7 dias úteis',
         name: 'Filtro WhatsApp Base',
-        price: 'R$ 890',
+        price: 'R$ 690',
         billing: 'Pagamento único (50/50 após a prévia ou integral).',
         description:
-          'Landing page rápida em Next.js com qualificador de 3 cliques para filtrar curiosos antes do atendimento.',
+          'Landing page completa em Next.js com todas as informações do seu serviço + filtro inteligente no botão de contato.',
         featured: false,
         items: [
-          'Landing page em Next.js com triagem em 3 cliques sob medida',
-          'Lead chega no seu WhatsApp com ficha pronta (serviço, perfil e prazo)',
+          'Landing page completa em Next.js (serviços, provas, portfólio e FAQ)',
+          'Ao clicar em contato, abre o filtro perguntando serviço, valor e prazo',
+          'Lead chega no seu WhatsApp com a ficha pronta para fechar',
           'Textos montados a partir de um áudio seu de 10 minutos',
-          'Pixel Meta, Google Tag Manager e eventos de clique medidos',
-          '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare',
-          '30 dias de suporte após publicação, sem mensalidade',
+          'Pixel Meta, Google Tag Manager e 1º ano de domínio .com.br',
+          'Hospedagem gratuita no Netlify ou Cloudflare e 30 dias de suporte',
         ],
         ctaLabel: 'Fechar Filtro Base no WhatsApp',
         whatsappMessage:
-          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Base (LP + Triagem) - R$ 890* (pagamento único sem mensalidade). Quero verificar vaga para montar o meu.',
+          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Base (Landing Page Completa + Triagem) - R$ 690* (pagamento único sem mensalidade). Quero verificar vaga para montar o meu.',
       },
       {
         id: 'filtro-pro',
         tag: 'Mais completo · Mini Painel + Placar',
         name: 'Filtro WhatsApp Pro',
-        price: 'R$ 1.190',
+        price: 'R$ 990',
         billing: 'Pagamento único (50/50 após a prévia ou integral).',
         description:
           'Tudo da versão Base mais autonomia para trocar ofertas pelo celular e acompanhar suas conversões em tempo real.',
@@ -142,7 +142,7 @@ export const PRODUCT_PAGES = {
         ],
         ctaLabel: 'Fechar Filtro Pro no WhatsApp',
         whatsappMessage:
-          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Pro (Com Mini Painel + Placar) - R$ 1.190*. Quero verificar vaga para fechar.',
+          'Olá, PageMaster! Vi a página do Filtro WhatsApp e escolhi o *Filtro WhatsApp Pro (Com Mini Painel + Placar) - R$ 990*. Quero verificar vaga para fechar.',
       },
     ],
     projectIds: [
