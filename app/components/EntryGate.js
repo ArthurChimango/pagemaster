@@ -74,6 +74,49 @@ const OUTDOOR_BANNERS = [
   },
 ];
 
+const STORE_VITRINE_META = {
+  lp: {
+    image: '/assets/images/banner-2-previa.jpg',
+    imageAlt: 'Landing Page profissional exibida no notebook',
+    badge: 'Mais procurado',
+    timing: '5 a 7 dias úteis',
+    category: 'TRÁFEGO PAGO · ANÚNCIOS',
+    priceMain: 'R$ 490',
+    priceSub: 'HTML R$ 490 · Next.js R$ 790',
+    specs: ['Rápida no 4G · Pixel + GTM', 'Pagamento único sem mensalidade'],
+  },
+  filtro: {
+    image: '/assets/images/banner-4-filtro.jpg',
+    imageAlt: 'Empresário usando o PageMaster Filtro WhatsApp no celular',
+    badge: 'Novo · Destaque',
+    timing: 'Até 7 dias úteis',
+    category: 'LP COMPLETA + TRIAGEM',
+    priceMain: 'R$ 690',
+    priceSub: 'Base R$ 690 · Pro R$ 990',
+    specs: ['Filtro de serviço, valor e prazo', 'Painel Admin no celular (Pro)'],
+  },
+  loja: {
+    image: '/assets/images/banner-3-loja.jpg',
+    imageAlt: 'Lojista gerenciando Loja Online no tablet',
+    badge: '0% de comissão',
+    timing: 'Painel Admin',
+    category: 'LOJA ONLINE · CATÁLOGO',
+    priceMain: 'R$ 950',
+    priceSub: 'WhatsApp R$ 950 · PIX/Cartão R$ 1.300',
+    specs: ['Cadastre e edite itens sozinho', 'Sem taxa por venda nem mensalidade'],
+  },
+  institucional: {
+    image: '/assets/images/hero-site-sistema.jpg',
+    imageAlt: 'Site institucional e sistema web em ambiente corporativo',
+    badge: 'Sob medida',
+    timing: 'Até 10 dias úteis',
+    category: 'EMPRESAS · SISTEMAS WEB',
+    priceMain: 'R$ 1.190',
+    priceSub: 'Até 5 páginas ou Sistema 24h',
+    specs: ['SEO local em Next.js', 'Agendamento 24h ou cardápio digital'],
+  },
+};
+
 const TRUST_HIGHLIGHTS = [
   {
     icon: 'clock-circle-linear',
@@ -379,41 +422,70 @@ export default function EntryGate() {
             </p>
           </div>
 
-          {/* Elevated White Selector Card */}
+          {/* Storefront Product Vitrine Grid (4 Visual Product Cards) */}
           <div
-            className="pm-solutions-card"
+            className="pm-store-grid"
             data-home-reveal=""
             role="list"
-            aria-label="Lista de soluções PageMaster"
+            aria-label="Vitrine de soluções PageMaster"
           >
-            {productFocusOptions.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                role="listitem"
-                data-home-row=""
-                className="pm-solution-row"
-              >
-                <span className="pm-solution-icon" aria-hidden="true">
-                  <SolarIcon name={item.icon} size={24} />
-                </span>
+            {productFocusOptions.map((item) => {
+              const meta = STORE_VITRINE_META[item.id] || STORE_VITRINE_META.lp;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  role="listitem"
+                  data-home-row=""
+                  className={`pm-product-card${item.id === 'filtro' ? ' is-featured' : ''}`}
+                >
+                  <div className="pm-product-card-media">
+                    <Image
+                      src={meta.image}
+                      alt={meta.imageAlt}
+                      fill
+                      sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 260px"
+                      className="pm-product-card-img"
+                    />
+                    <div className="pm-product-card-media-scrim" aria-hidden="true" />
+                    <span className="pm-product-card-badge">{meta.badge}</span>
+                    <span className="pm-product-card-timing">{meta.timing}</span>
+                  </div>
 
-                <span className="pm-solution-copy">
-                  <strong>{item.shortLabel}</strong>
-                  <span>{item.shortDesc}</span>
-                </span>
+                  <div className="pm-product-card-body">
+                    <span className="pm-product-card-cat">{meta.category}</span>
+                    <h2 className="pm-product-card-title">{item.shortLabel}</h2>
+                    <p className="pm-product-card-desc">{item.shortDesc}</p>
 
-                <span className="pm-solution-price">
-                  <small>A partir de</small>
-                  <strong className="tabular">{item.priceHint}</strong>
-                </span>
+                    <ul className="pm-product-card-specs">
+                      {meta.specs.map((spec) => (
+                        <li key={spec}>
+                          <SolarIcon name="check-circle-linear" size={15} />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                <span className="pm-solution-cta">
-                  <span>Ver opção</span>
-                  <SolarIcon name="arrow-right-linear" size={16} />
-                </span>
-              </Link>
-            ))}
+                  <div className="pm-product-card-footer">
+                    <div className="pm-product-card-price-block">
+                      <span className="pm-product-card-price-label">A partir de</span>
+                      <strong className="pm-product-card-price tabular">
+                        {meta.priceMain}
+                      </strong>
+                      <span className="pm-product-card-price-sub">
+                        {meta.priceSub}
+                      </span>
+                    </div>
+
+                    <span className="pm-product-card-btn">
+                      <span>Ver produto</span>
+                      <SolarIcon name="arrow-right-linear" size={16} />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           {/* 3-Column Trust Highlights Row */}
