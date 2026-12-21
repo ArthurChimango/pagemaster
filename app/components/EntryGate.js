@@ -18,37 +18,57 @@ import {
 const OUTDOOR_BANNERS = [
   {
     id: 'solucoes-whatsapp',
+    kicker: 'PAGEMASTER · SOLUÇÕES DIGITAIS',
     title: 'Soluções digitais para vender mais no WhatsApp',
     subtitle: 'Landing Pages · Catálogos · Sites · Sistemas Web',
     badgeIcon: 'calendar-linear',
     badgeText: 'Pronto em 5 a 10 dias',
+    floatTag: 'Clientes prontos no celular',
+    image: '/assets/images/banner-1-solucoes.jpg',
+    imageAlt: 'Empresária segurando celular com atendimento PageMaster',
+    imagePosition: 'center 22%',
     href: '#solucoes',
     isAnchor: true,
   },
   {
     id: 'pagamento-sem-risco',
+    kicker: 'PAGAMENTO SEM RISCO',
     title: 'Pague 50% só depois de aprovar a prévia visual',
     subtitle: 'Sem mensalidade obrigatória · Domínio .com.br no seu nome',
     badgeIcon: 'wallet-money-linear',
     badgeText: 'A partir de R$ 490',
+    floatTag: 'Prévia visual aprovada',
+    image: '/assets/images/banner-2-previa.jpg',
+    imageAlt: 'Empresário aprovando prévia do site no notebook',
+    imagePosition: 'center 22%',
     href: '/landing-page',
     isAnchor: false,
   },
   {
     id: 'loja-sem-comissao',
+    kicker: 'LOJA ONLINE · ZERO COMISSÃO',
     title: 'Sua loja online com painel próprio e 0% de comissão',
     subtitle: 'Pedidos no WhatsApp (R$ 950) ou PIX e cartão no site (R$ 1.300)',
     badgeIcon: 'shop-2-linear',
     badgeText: 'Painel Admin incluso',
+    floatTag: 'Gerencie tudo no painel',
+    image: '/assets/images/banner-3-loja.jpg',
+    imageAlt: 'Lojista gerenciando loja online no tablet ao lado de embalagens',
+    imagePosition: 'center 20%',
     href: '/loja-online',
     isAnchor: false,
   },
   {
     id: 'filtro-whatsapp',
+    kicker: 'NOVO · LANDING PAGE + TRIAGEM',
     title: 'Pare de atender curioso no WhatsApp todo dia',
-    subtitle: 'Triagem em 3 cliques que entrega a ficha pronta do cliente',
+    subtitle: 'Landing page completa + filtro de serviço, valor e prazo (R$ 690)',
     badgeIcon: 'tuning-square-2-linear',
-    badgeText: 'Filtro WhatsApp',
+    badgeText: 'Ver Filtro WhatsApp',
+    floatTag: 'Ficha pronta no WhatsApp',
+    image: '/assets/images/banner-4-filtro.jpg',
+    imageAlt: 'Empresário com celular e notebook atendendo leads qualificados',
+    imagePosition: 'center 20%',
     href: '/filtro-whatsapp',
     isAnchor: false,
   },
@@ -215,17 +235,31 @@ export default function EntryGate() {
         </div>
       </header>
 
-      {/* Top Outdoor Carousel Banner */}
+      {/* Top Outdoor Motion Carousel Banner */}
       <section className="pm-outdoor-wrap" aria-label="Destaques e avisos">
         <div className="pm-container">
           <div
-            className="pm-outdoor"
+            className={`pm-outdoor${bannerPaused ? ' is-paused' : ''}`}
             data-home-reveal=""
             onMouseEnter={() => setBannerPaused(true)}
             onMouseLeave={() => setBannerPaused(false)}
             onFocusCapture={() => setBannerPaused(true)}
             onBlurCapture={() => setBannerPaused(false)}
           >
+            {/* Animated editorial background photo (Ken Burns motion) */}
+            <div className="pm-outdoor-media" key={`bg-${activeBanner.id}`} aria-hidden="true">
+              <Image
+                src={activeBanner.image}
+                alt={activeBanner.imageAlt}
+                fill
+                priority={bannerIndex === 0}
+                sizes="(max-width: 1020px) 100vw, 1020px"
+                className="pm-outdoor-photo"
+                style={{ objectPosition: activeBanner.imagePosition }}
+              />
+            </div>
+
+            <div className="pm-outdoor-scrim" aria-hidden="true" />
             <div className="pm-outdoor-sheen" aria-hidden="true" />
 
             <button
@@ -239,30 +273,38 @@ export default function EntryGate() {
 
             <div className="pm-outdoor-slide" key={activeBanner.id}>
               <div className="pm-outdoor-copy">
+                <span className="pm-outdoor-kicker">{activeBanner.kicker}</span>
                 <strong className="pm-outdoor-title">{activeBanner.title}</strong>
                 <span className="pm-outdoor-sub">{activeBanner.subtitle}</span>
+
+                <div className="pm-outdoor-cta-row">
+                  {activeBanner.isAnchor ? (
+                    <a
+                      href={activeBanner.href}
+                      className="pm-outdoor-pill"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo(activeBanner.href);
+                      }}
+                    >
+                      <SolarIcon name={activeBanner.badgeIcon} size={18} />
+                      <span>{activeBanner.badgeText}</span>
+                      <SolarIcon name="arrow-right-linear" size={16} />
+                    </a>
+                  ) : (
+                    <Link href={activeBanner.href} className="pm-outdoor-pill">
+                      <SolarIcon name={activeBanner.badgeIcon} size={18} />
+                      <span>{activeBanner.badgeText}</span>
+                      <SolarIcon name="arrow-right-linear" size={16} />
+                    </Link>
+                  )}
+                </div>
               </div>
 
-              <span className="pm-outdoor-divider" aria-hidden="true" />
-
-              {activeBanner.isAnchor ? (
-                <a
-                  href={activeBanner.href}
-                  className="pm-outdoor-pill"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(activeBanner.href);
-                  }}
-                >
-                  <SolarIcon name={activeBanner.badgeIcon} size={18} />
-                  <span>{activeBanner.badgeText}</span>
-                </a>
-              ) : (
-                <Link href={activeBanner.href} className="pm-outdoor-pill">
-                  <SolarIcon name={activeBanner.badgeIcon} size={18} />
-                  <span>{activeBanner.badgeText}</span>
-                </Link>
-              )}
+              <div className="pm-outdoor-float-card" aria-hidden="true">
+                <span className="pm-outdoor-float-dot">✓</span>
+                <span>{activeBanner.floatTag}</span>
+              </div>
             </div>
 
             <button
@@ -290,6 +332,13 @@ export default function EntryGate() {
                   onClick={() => setBannerIndex(idx)}
                 />
               ))}
+            </div>
+
+            <div className="pm-outdoor-progress" aria-hidden="true">
+              <div
+                key={`prog-${activeBanner.id}`}
+                className="pm-outdoor-progress-fill"
+              />
             </div>
           </div>
         </div>
