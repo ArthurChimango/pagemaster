@@ -3736,12 +3736,17 @@ p {
    HOME VITRINE (STICKY BAR + OUTDOOR + SOLUTIONS + MOTION REEL)
    ========================================================= */
 .pm-home-vitrine {
+  position: relative;
   min-height: 100svh;
-  background:
-    radial-gradient(ellipse 56% 36% at 88% 12%, rgba(36, 87, 255, 0.08) 0%, transparent 72%),
-    radial-gradient(ellipse 48% 34% at 10% 38%, rgba(147, 197, 253, 0.12) 0%, transparent 72%),
-    linear-gradient(180deg, #f7faff 0%, #ffffff 42%, #f4f7fc 100%);
-  color: var(--ink-primary);
+  background-color: #153cb0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.095) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.095) 1px, transparent 1px),
+    radial-gradient(ellipse 62% 40% at 86% 12%, rgba(96, 165, 250, 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 38% at 12% 42%, rgba(9, 14, 28, 0.42) 0%, transparent 72%),
+    linear-gradient(160deg, #1d4ed8 0%, #163ba8 48%, #0c2266 100%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100%;
+  color: #ffffff;
 }
 
 /* Sticky Top Header */
@@ -3832,17 +3837,17 @@ p {
   min-height: 44px;
   padding: 0 1.25rem;
   border-radius: var(--radius-pill);
-  background: #0f766e;
+  background: #1d4ed8;
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 10px 24px -12px rgba(15, 118, 110, 0.7);
+  box-shadow: 0 10px 24px -12px rgba(29, 78, 216, 0.7);
   transition: background-color 180ms ease, transform 200ms var(--ease-expo);
 }
 
 .pm-vitrine-wa-btn:hover {
-  background: #0d5e58;
+  background: #090e1c;
   transform: translateY(-1px);
 }
 
@@ -4187,13 +4192,13 @@ p {
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 .pm-solutions-accent {
   position: relative;
   display: inline-block;
-  color: #1d4ed8;
+  color: #bfdbfe;
 }
 
 .pm-solutions-underline {
@@ -4203,7 +4208,7 @@ p {
   bottom: -6px;
   width: 100%;
   height: 11px;
-  color: rgba(36, 87, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   pointer-events: none;
 }
 
@@ -4212,14 +4217,14 @@ p {
   max-width: 58ch;
   font-size: clamp(0.95rem, 1.25vw, 1.06rem);
   line-height: 1.58;
-  color: var(--ink-secondary);
+  color: rgba(239, 246, 255, 0.92);
 }
 
 /* Elevated White Card */
 .pm-solutions-card {
   background: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 24px 56px -22px rgba(15, 34, 96, 0.15);
+  box-shadow: 0 28px 64px -18px rgba(9, 14, 28, 0.45);
   overflow: hidden;
 }
 
@@ -4345,8 +4350,9 @@ p {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #eaf1ff;
-  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4363,13 +4369,13 @@ p {
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 800;
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 .pm-trust-item span {
   font-size: 0.81rem;
   line-height: 1.4;
-  color: var(--ink-secondary);
+  color: rgba(219, 234, 254, 0.9);
 }
 
 /* =========================================================
@@ -4906,6 +4912,12 @@ p {
   padding-block: 1.5rem;
 }
 
+.pm-vitrine-footer {
+  background: rgba(9, 14, 28, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-block: 1.35rem;
+}
+
 .pm-vitrine-footer-inner {
   max-width: 1020px;
   display: flex;
@@ -4914,7 +4926,11 @@ p {
   gap: 1rem;
   flex-wrap: wrap;
   font-size: 0.84rem;
-  color: var(--ink-secondary);
+  color: rgba(219, 234, 254, 0.9);
+}
+
+.pm-vitrine-footer-inner strong {
+  color: #ffffff;
 }
 
 .pm-vitrine-footer-links {
@@ -4926,7 +4942,7 @@ p {
 
 .pm-vitrine-footer-links a {
   font-weight: 700;
-  color: var(--ink-brand);
+  color: #ffffff;
 }
 
 .pm-vitrine-footer-links a:hover {
