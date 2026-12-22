@@ -105,8 +105,8 @@ const NEED_PILLARS = [
 
 const STORE_VITRINE_META = {
   lp: {
-    image: '/assets/images/banner-2-previa.jpg',
-    imageAlt: 'Landing Page profissional exibida no notebook',
+    image: '/assets/images/card-lp.png',
+    imageAlt: 'Landing Page profissional Page Master com luz neon azul',
     badge: 'MAIS VENDIDO',
     timing: '5 a 7 dias úteis',
     category: '01 · TRÁFEGO PAGO · ANÚNCIOS',
@@ -120,8 +120,8 @@ const STORE_VITRINE_META = {
     ],
   },
   filtro: {
-    image: '/assets/images/banner-4-filtro.jpg',
-    imageAlt: 'Empresário usando o Page Master Filtro WhatsApp no celular',
+    image: '/assets/images/card-filtro.png',
+    imageAlt: 'Page Master Filtro WhatsApp com empresário segurando celular e luz neon azul',
     badge: 'NOVIDADE · DESTAQUE',
     timing: 'Até 7 dias úteis',
     category: '02 · LANDING PAGE + FILTRO',
@@ -135,8 +135,8 @@ const STORE_VITRINE_META = {
     ],
   },
   loja: {
-    image: '/assets/images/banner-3-loja.jpg',
-    imageAlt: 'Lojista gerenciando Loja Online no tablet',
+    image: '/assets/images/card-loja.png',
+    imageAlt: 'Loja Online Page Master com painel próprio e 0% de comissão',
     badge: 'ZERO COMISSÃO',
     timing: 'Painel Admin incluso',
     category: '03 · LOJA ONLINE · CATÁLOGO',
@@ -150,8 +150,8 @@ const STORE_VITRINE_META = {
     ],
   },
   institucional: {
-    image: '/assets/images/hero-site-sistema.jpg',
-    imageAlt: 'Site institucional e sistema web em ambiente corporativo',
+    image: '/assets/images/card-sistema.png',
+    imageAlt: 'Site institucional e sistema web sob medida Page Master',
     badge: 'SOB MEDIDA',
     timing: 'Até 10 dias úteis',
     category: '04 · EMPRESAS · SISTEMAS WEB',
@@ -409,6 +409,14 @@ export default function EntryGate() {
                         fill
                         sizes="(max-width: 860px) 100vw, 560px"
                         className="pm-ds-product-img"
+                      />
+                      <span
+                        className="pm-ds-product-neon-glow"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="pm-ds-product-sheen"
+                        aria-hidden="true"
                       />
                       <span className="pm-ds-product-badge">{meta.badge}</span>
                       <span className="pm-ds-product-timing">

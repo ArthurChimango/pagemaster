@@ -6804,37 +6804,146 @@ p {
 
 .pm-ds-product-card:hover {
   border-color: var(--pm-blue);
-  box-shadow: 0 22px 46px -22px rgba(21, 94, 239, 0.25);
-  transform: translateY(-3px);
+  box-shadow: 0 24px 52px -18px rgba(21, 94, 239, 0.36);
+  transform: translateY(-4px);
+}
+
+@keyframes pmCardKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pmCardNeonSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pmCardNeonPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.72;
+  }
 }
 
 .pm-ds-product-media {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--pm-blue-dark);
+  background: #051332;
   border-bottom: 1px solid var(--pm-border);
   overflow: hidden;
 }
 
 .pm-ds-product-img {
   object-fit: cover;
-  object-position: center 20%;
-  transition: transform 380ms ease;
+  object-position: center center;
+  will-change: transform;
+  animation: pmCardKenBurns 14s ease-in-out infinite;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+}
+
+.pm-ds-product-card:nth-child(2) .pm-ds-product-img {
+  animation-delay: -3.5s;
+}
+
+.pm-ds-product-card:nth-child(3) .pm-ds-product-img {
+  animation-delay: -7s;
+}
+
+.pm-ds-product-card:nth-child(4) .pm-ds-product-img {
+  animation-delay: -10.5s;
 }
 
 .pm-ds-product-card:hover .pm-ds-product-img {
-  transform: scale(1.04);
+  animation-play-state: paused;
+  transform: scale(1.06);
+  filter: brightness(1.05) contrast(1.04);
+}
+
+.pm-ds-product-neon-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(59, 130, 246, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 12% 88%, rgba(21, 94, 239, 0.24) 0%, transparent 48%);
+  animation: pmCardNeonPulse 5.2s ease-in-out infinite;
+  transition: opacity 280ms ease;
+}
+
+.pm-ds-product-card:hover .pm-ds-product-neon-glow {
+  opacity: 0.92;
+}
+
+.pm-ds-product-sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(147, 197, 253, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: pmCardNeonSweep 6.8s ease-in-out infinite;
+}
+
+.pm-ds-product-card:nth-child(2) .pm-ds-product-sheen {
+  animation-delay: 1.7s;
+}
+
+.pm-ds-product-card:nth-child(3) .pm-ds-product-sheen {
+  animation-delay: 3.4s;
+}
+
+.pm-ds-product-card:nth-child(4) .pm-ds-product-sheen {
+  animation-delay: 5.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-ds-product-img,
+  .pm-ds-product-neon-glow,
+  .pm-ds-product-sheen {
+    animation: none !important;
+  }
 }
 
 .pm-ds-product-badge {
   position: absolute;
   top: 14px;
   left: 14px;
-  z-index: 2;
+  z-index: 3;
   padding: 5px 12px;
   border-radius: var(--pm-radius-sm);
   background: var(--pm-blue);
+  box-shadow: 0 6px 18px rgba(21, 94, 239, 0.45);
   color: var(--pm-white-pure);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -6846,13 +6955,15 @@ p {
   position: absolute;
   bottom: 14px;
   right: 14px;
-  z-index: 2;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
   border-radius: var(--pm-radius-sm);
-  background: rgba(8, 43, 102, 0.88);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  background: rgba(5, 19, 50, 0.82);
+  backdrop-filter: blur(8px);
   color: var(--pm-white-pure);
   font-family: var(--font-mono);
   font-size: 0.7rem;
