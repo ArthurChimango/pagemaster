@@ -6779,3 +6779,321 @@ p {
     width: 100%;
   }
 }
+
+/* Vitrine de Produtos no Design System Brandbook (radius 14px, bordas 1px azuis sutis) */
+.pm-ds-store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pm-ds-product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--pm-white-pure);
+  border: 1px solid var(--pm-border);
+  border-radius: var(--pm-radius-lg);
+  overflow: hidden;
+  transition: border-color 200ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.pm-ds-product-card.is-featured {
+  border-color: rgba(21, 94, 239, 0.42);
+  box-shadow: 0 18px 42px -24px rgba(21, 94, 239, 0.28);
+}
+
+.pm-ds-product-card:hover {
+  border-color: var(--pm-blue);
+  box-shadow: 0 22px 46px -22px rgba(21, 94, 239, 0.25);
+  transform: translateY(-3px);
+}
+
+.pm-ds-product-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--pm-blue-dark);
+  border-bottom: 1px solid var(--pm-border);
+  overflow: hidden;
+}
+
+.pm-ds-product-img {
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 380ms ease;
+}
+
+.pm-ds-product-card:hover .pm-ds-product-img {
+  transform: scale(1.04);
+}
+
+.pm-ds-product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: var(--pm-radius-sm);
+  background: var(--pm-blue);
+  color: var(--pm-white-pure);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.pm-ds-product-timing {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--pm-radius-sm);
+  background: rgba(8, 43, 102, 0.88);
+  color: var(--pm-white-pure);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.pm-ds-product-body {
+  padding: 24px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pm-ds-product-cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--pm-blue);
+}
+
+.pm-ds-product-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--pm-ink);
+  line-height: 1.15;
+}
+
+.pm-ds-product-desc {
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--pm-ink-muted);
+}
+
+.pm-ds-product-specs {
+  list-style: none;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pm-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pm-ds-product-specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--pm-ink);
+}
+
+.pm-ds-product-specs svg {
+  color: var(--pm-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pm-ds-product-footer {
+  padding: 18px 24px 22px;
+  margin-top: auto;
+  border-top: 1px solid var(--pm-border);
+  background: var(--pm-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pm-ds-product-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pm-ds-product-price-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--pm-ink-subtle);
+}
+
+.pm-ds-product-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pm-ds-product-price {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--pm-blue);
+}
+
+.pm-ds-product-price-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--pm-blue-dark);
+  padding: 3px 8px;
+  border-radius: var(--pm-radius-sm);
+  background: var(--pm-blue-light);
+}
+
+.pm-ds-product-price-sub {
+  font-size: 0.76rem;
+  color: var(--pm-ink-muted);
+  margin-top: 2px;
+}
+
+/* Hero com Banner de Imagem nas Páginas de Produto (Brandbook Azul Profundo #082B66) */
+.pm-ds-product-banner-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(56px, 8vw, 108px);
+  background: var(--pm-blue-dark);
+  color: var(--pm-white-pure);
+}
+
+.pm-ds-product-banner-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pm-ds-product-banner-img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.pm-ds-product-banner-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 43, 102, 0.94) 0%,
+      rgba(8, 43, 102, 0.84) 52%,
+      rgba(21, 94, 239, 0.45) 100%
+    ),
+    linear-gradient(180deg, rgba(10, 20, 37, 0.25) 0%, rgba(10, 20, 37, 0.55) 100%);
+}
+
+.pm-ds-product-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1080px;
+}
+
+.pm-ds-back-link-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--pm-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 43, 102, 0.45);
+  color: var(--pm-white-pure);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: background-color 180ms ease;
+}
+
+.pm-ds-back-link-dark:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pm-ds-label-on-dark {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #B2CEFF;
+  margin-bottom: 12px;
+}
+
+.pm-ds-h1-on-dark {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--pm-white-pure);
+  max-width: 19ch;
+}
+
+.pm-ds-lead-on-dark {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.6;
+  color: #EAF2FF;
+}
+
+.pm-ds-banner-facts {
+  width: 100%;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.pm-ds-banner-facts > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pm-white-pure);
+}
+
+@media (max-width: 860px) {
+  .pm-ds-store-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pm-ds-banner-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pm-ds-banner-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

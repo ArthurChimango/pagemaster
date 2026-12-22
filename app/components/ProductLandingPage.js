@@ -54,68 +54,77 @@ export default function ProductLandingPage({ config }) {
       <SiteHeader mode="product" onOpenWhatsApp={() => setWaModalOpen(true)} />
 
       <main id="conteudo-principal">
-        {/* HERO LIMPO NO DESIGN SYSTEM (Branco Frio #F8FAFD + Master Frame) */}
+        {/* HERO COM BANNER DE IMAGEM DE FUNDO DO PRODUTO (MANTIDO NO DESIGN SYSTEM) */}
         <section
-          className="pm-ds-product-hero"
+          className="pm-ds-product-banner-hero"
           aria-labelledby="product-hero-title"
         >
-          <div className="pm-container pm-ds-product-hero-grid">
-            <div className="pm-ds-product-hero-copy">
-              <Link href="/" className="pm-ds-back-link">
-                <SolarIcon name="arrow-left-linear" size={15} />
-                <span>Voltar para a página inicial</span>
-              </Link>
+          {config.heroImage && (
+            <div className="pm-ds-product-banner-media" aria-hidden="true">
+              <Image
+                src={config.heroImage}
+                alt={config.heroImageAlt || config.title}
+                fill
+                priority
+                sizes="100vw"
+                className="pm-ds-product-banner-img"
+              />
+            </div>
+          )}
+          <div className="pm-ds-product-banner-scrim" aria-hidden="true" />
 
-              <span className="pm-ds-label">{config.badge}</span>
+          <div className="pm-container pm-ds-product-banner-inner">
+            <Link href="/" className="pm-ds-back-link-dark">
+              <SolarIcon name="arrow-left-linear" size={15} />
+              <span>Voltar para todos os produtos</span>
+            </Link>
 
-              <h1 id="product-hero-title" className="pm-ds-h1-sec">
-                {config.title}
-              </h1>
+            <span className="pm-ds-label-on-dark">{config.badge}</span>
 
-              <p className="pm-ds-hero-lead">{config.lead}</p>
+            <h1 id="product-hero-title" className="pm-ds-h1-on-dark">
+              {config.title}
+            </h1>
 
-              <div className="pm-ds-hero-actions">
-                <button
-                  type="button"
-                  className="pm-ds-btn pm-ds-btn-primary"
-                  onClick={() => setWaModalOpen(true)}
-                >
-                  <span>Solicitar proposta</span>
-                  <SolarIcon name="arrow-right-linear" size={17} />
-                </button>
+            <p className="pm-ds-lead-on-dark">{config.lead}</p>
 
-                <a href="#opcoes" className="pm-ds-btn pm-ds-btn-secondary">
-                  <span>Ver valores e entregáveis</span>
-                </a>
+            <div className="pm-ds-hero-actions">
+              <button
+                type="button"
+                className="pm-ds-btn pm-ds-btn-on-dark"
+                onClick={() => setWaModalOpen(true)}
+              >
+                <span>Solicitar proposta no WhatsApp</span>
+                <SolarIcon name="arrow-right-linear" size={17} />
+              </button>
 
-                <a href={SIMULATOR_URL} className="pm-ds-btn pm-ds-btn-ghost">
-                  <SolarIcon name="calculator-minimalistic-linear" size={17} />
-                  <span>Simular orçamento</span>
-                </a>
-              </div>
+              <a
+                href="#opcoes"
+                className="pm-ds-btn pm-ds-btn-outline-on-dark"
+              >
+                <span>Ver valores e entregáveis</span>
+              </a>
+
+              <a
+                href={SIMULATOR_URL}
+                className="pm-ds-btn pm-ds-btn-outline-on-dark"
+              >
+                <SolarIcon name="calculator-minimalistic-linear" size={17} />
+                <span>Simular orçamento</span>
+              </a>
             </div>
 
-            <MasterFrame tone="blue" size="md" className="pm-ds-product-summary-frame">
-              <div className="pm-ds-product-summary-card">
-                <span className="pm-ds-label">RESUMO DA ENTREGA</span>
-                <ul className="pm-ds-product-summary-list">
-                  {config.highlights.map((item) => (
-                    <li key={item}>
-                      <SolarIcon name="check-circle-linear" size={18} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                  <li>
-                    <SolarIcon name="shield-check-linear" size={18} />
-                    <span>Domínio .com.br e hospedagem no seu nome</span>
-                  </li>
-                  <li>
-                    <SolarIcon name="wallet-money-linear" size={18} />
-                    <span>Pagamento 50/50 após a prévia ou integral</span>
-                  </li>
-                </ul>
-              </div>
-            </MasterFrame>
+            <div className="pm-ds-banner-facts" aria-label="Destaques da entrega">
+              {config.highlights.map((item) => (
+                <span key={item}>
+                  <SolarIcon name="check-circle-linear" size={16} />
+                  <span>{item}</span>
+                </span>
+              ))}
+              <span>
+                <SolarIcon name="shield-check-linear" size={16} />
+                <span>Domínio .com.br e hospedagem no seu nome</span>
+              </span>
+            </div>
           </div>
         </section>
 
