@@ -411,10 +411,6 @@ export default function EntryGate() {
                         className="pm-ds-product-img"
                       />
                       <span
-                        className="pm-ds-product-neon-glow"
-                        aria-hidden="true"
-                      />
-                      <span
                         className="pm-ds-product-sheen"
                         aria-hidden="true"
                       />
