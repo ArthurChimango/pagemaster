@@ -2,67 +2,42 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import BrandLogo from './BrandLogo';
 import SolarIcon from './SolarIcon';
 import { useSmoothScroll } from './SmoothScrollProvider';
-import {
-  BRAND_LOGOS,
-  SIMULATOR_URL,
-  WHATSAPP_URL,
-} from '../lib/siteData';
+import { SIMULATOR_URL, WHATSAPP_URL } from '../lib/siteData';
 
 const HOME_NAV = [
-  { href: '#sistemas', label: 'Sistemas' },
-  { href: '#como-funciona', label: 'Processo' },
-  { href: '#pacotes', label: 'Pacotes' },
-  { href: '#portfolio', label: 'Portfólio' },
+  { href: '#solucoes', label: 'Soluções' },
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#sobre', label: 'Sobre' },
   { href: '#contato', label: 'Contato' },
 ];
 
 export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const progressRef = useRef(null);
   const menuToggleRef = useRef(null);
-  const { scrollTo, prefersReducedMotion } = useSmoothScroll();
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
-    const updateScrollChrome = () => {
-      const scrollY = window.scrollY || 0;
-      setIsScrolled(scrollY > 24);
-
-      if (progressRef.current && !prefersReducedMotion) {
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const ratio =
-          docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
-    };
-
-    updateScrollChrome();
-    window.addEventListener('scroll', updateScrollChrome, { passive: true });
-    window.addEventListener('resize', updateScrollChrome, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', updateScrollChrome);
-      window.removeEventListener('resize', updateScrollChrome);
-    };
-  }, [prefersReducedMotion]);
+    const onScroll = () => setIsScrolled((window.scrollY || 0) > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
-
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         menuToggleRef.current?.focus();
       }
     };
-
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
@@ -71,12 +46,15 @@ export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
 
   const handleAnchorClick = (event, href) => {
     if (href.startsWith('#')) {
-      event.preventDefault();
-      setMenuOpen(false);
-      scrollTo(href);
-    } else {
-      setMenuOpen(false);
+      const target = document.querySelector(href);
+      if (target) {
+        event.preventDefault();
+        setMenuOpen(false);
+        scrollTo(href);
+        return;
+      }
     }
+    setMenuOpen(false);
   };
 
   return (
@@ -85,50 +63,23 @@ export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
         Pular para o conteúdo principal
       </a>
 
-      <header
-        className={`pm-header surface-obsidian${isScrolled ? ' is-scrolled' : ''}`}
-      >
-        <div className="pm-container pm-header-inner">
-          {mode === 'home' ? (
-            <a
-              className="pm-brand"
-              href="#top"
-              onClick={(e) => handleAnchorClick(e, '#top')}
-              aria-label="PageMaster, voltar ao início"
-            >
-              <Image
-                src={BRAND_LOGOS.horizontalDark}
-                alt="PageMaster"
-                width={166}
-                height={38}
-                priority
-                className="pm-brand-logo-img"
-              />
-            </a>
-          ) : (
-            <Link
-              className="pm-brand"
-              href="/"
-              aria-label="PageMaster, voltar à página inicial"
-            >
-              <Image
-                src={BRAND_LOGOS.horizontalDark}
-                alt="PageMaster"
-                width={166}
-                height={38}
-                priority
-                className="pm-brand-logo-img"
-              />
-            </Link>
-          )}
+      <header className={`pm-ds-header${isScrolled ? ' is-scrolled' : ''}`}>
+        <div className="pm-container pm-ds-header-inner">
+          <Link
+            href="/"
+            className="pm-ds-brand-link"
+            aria-label="Page Master — Ir para o início"
+          >
+            <BrandLogo variant="horizontal" tone="positive" size="md" />
+          </Link>
 
-          <nav className="pm-nav-desktop" aria-label="Navegação principal">
+          <nav className="pm-ds-nav" aria-label="Navegação principal">
             {mode === 'home' ? (
               HOME_NAV.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="pm-nav-link"
+                  className="pm-ds-nav-link"
                   onClick={(e) => handleAnchorClick(e, item.href)}
                 >
                   {item.label}
@@ -136,88 +87,73 @@ export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
               ))
             ) : (
               <>
-                <Link href="/" className="pm-nav-link">
-                  Voltar ao início
+                <Link href="/" className="pm-ds-nav-link">
+                  Início
                 </Link>
-                <a
-                  href="#galeria"
-                  className="pm-nav-link"
-                  onClick={(e) => handleAnchorClick(e, '#galeria')}
-                >
-                  Galeria
-                </a>
-                <a
-                  href="#contato"
-                  className="pm-nav-link"
-                  onClick={(e) => handleAnchorClick(e, '#contato')}
-                >
-                  Solicitar orçamento
+                <Link href="/#solucoes" className="pm-ds-nav-link">
+                  Soluções
+                </Link>
+                <Link href="/portfolio" className="pm-ds-nav-link">
+                  Projetos
+                </Link>
+                <a href={SIMULATOR_URL} className="pm-ds-nav-link">
+                  Simulador
                 </a>
               </>
             )}
           </nav>
 
-          <div className="pm-header-actions">
-            <a className="pm-btn-nav-cobalt" href={SIMULATOR_URL}>
-              <SolarIcon name="calculator-minimalistic-linear" size={16} />
-              <span>Simular orçamento</span>
-            </a>
+          <div className="pm-ds-header-actions">
             {onOpenWhatsApp ? (
               <button
                 type="button"
-                className="pm-btn-nav-wa"
+                className="pm-ds-btn pm-ds-btn-primary pm-ds-btn-sm"
                 onClick={onOpenWhatsApp}
               >
-                <SolarIcon name="chat-round-dots-linear" size={16} />
-                <span>WhatsApp</span>
+                <span>Solicitar proposta</span>
+                <SolarIcon name="arrow-right-linear" size={16} />
               </button>
             ) : (
               <a
-                className="pm-btn-nav-wa"
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="pm-ds-btn pm-ds-btn-primary pm-ds-btn-sm"
               >
-                <SolarIcon name="chat-round-dots-linear" size={16} />
-                <span>WhatsApp</span>
+                <span>Solicitar proposta</span>
+                <SolarIcon name="arrow-right-linear" size={16} />
               </a>
             )}
           </div>
 
-          <div className="pm-mobile-controls">
+          <div className="pm-ds-mobile-actions">
             {onOpenWhatsApp ? (
               <button
                 type="button"
-                className="pm-mobile-wa-pill"
+                className="pm-ds-btn pm-ds-btn-primary pm-ds-btn-xs"
                 onClick={onOpenWhatsApp}
-                aria-label="Falar com a PageMaster no WhatsApp"
               >
-                <SolarIcon name="chat-round-dots-linear" size={16} />
-                <span>WhatsApp</span>
+                <span>Proposta</span>
+                <SolarIcon name="arrow-right-linear" size={14} />
               </button>
             ) : (
               <a
-                className="pm-mobile-wa-pill"
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Falar com a PageMaster no WhatsApp"
+                className="pm-ds-btn pm-ds-btn-primary pm-ds-btn-xs"
               >
-                <SolarIcon name="chat-round-dots-linear" size={16} />
-                <span>WhatsApp</span>
+                <span>Proposta</span>
+                <SolarIcon name="arrow-right-linear" size={14} />
               </a>
             )}
             <button
               ref={menuToggleRef}
               type="button"
-              className="pm-menu-toggle"
-              aria-label={
-                menuOpen
-                  ? 'Fechar menu de navegação'
-                  : 'Abrir menu de navegação'
-              }
+              className="pm-ds-menu-toggle"
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={menuOpen}
-              aria-controls="mobile-navigation-drawer"
+              aria-controls="pm-mobile-drawer"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
               <SolarIcon
@@ -227,111 +163,52 @@ export default function SiteHeader({ mode = 'home', onOpenWhatsApp }) {
             </button>
           </div>
         </div>
-
-        <div
-          ref={progressRef}
-          className="pm-scroll-progress"
-          aria-hidden="true"
-        />
       </header>
 
       {menuOpen && (
         <div
-          id="mobile-navigation-drawer"
-          className="pm-mobile-drawer surface-obsidian"
+          id="pm-mobile-drawer"
+          className="pm-ds-mobile-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
         >
-          <nav className="pm-mobile-nav-list" aria-label="Navegação móvel">
-            {mode === 'home' ? (
-              <>
-                {HOME_NAV.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={(e) => handleAnchorClick(e, item.href)}
-                  >
-                    <span>{item.label}</span>
-                    <SolarIcon name="arrow-right-up-linear" size={20} />
-                  </a>
-                ))}
-                <a
-                  href="#garantias"
-                  onClick={(e) => handleAnchorClick(e, '#garantias')}
-                >
-                  <span>Garantias</span>
-                  <SolarIcon name="arrow-right-up-linear" size={20} />
-                </a>
-                <a
-                  href="#faq"
-                  onClick={(e) => handleAnchorClick(e, '#faq')}
-                >
-                  <span>Dúvidas</span>
-                  <SolarIcon name="arrow-right-up-linear" size={20} />
-                </a>
-                <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
-                  <span>Todos os projetos</span>
-                  <SolarIcon name="arrow-right-up-linear" size={20} />
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link href="/" onClick={() => setMenuOpen(false)}>
-                  <span>Voltar ao início</span>
-                  <SolarIcon name="arrow-left-linear" size={20} />
-                </Link>
-                <a
-                  href="#galeria"
-                  onClick={(e) => handleAnchorClick(e, '#galeria')}
-                >
-                  <span>Galeria de clientes</span>
-                  <SolarIcon name="arrow-right-up-linear" size={20} />
-                </a>
-                <a
-                  href="#contato"
-                  onClick={(e) => handleAnchorClick(e, '#contato')}
-                >
-                  <span>Solicitar orçamento</span>
-                  <SolarIcon name="arrow-right-up-linear" size={20} />
-                </a>
-              </>
-            )}
-          </nav>
-
-          <div className="pm-mobile-drawer-actions">
-            <a
-              href={SIMULATOR_URL}
-              className="pm-btn pm-btn-cobalt"
-              onClick={() => setMenuOpen(false)}
-            >
-              <SolarIcon name="calculator-minimalistic-linear" size={18} />
-              <span>Simular orçamento online</span>
-            </a>
-            {onOpenWhatsApp ? (
-              <button
-                type="button"
-                className="pm-btn pm-btn-wa-dark"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenWhatsApp();
+          <nav className="pm-ds-mobile-nav">
+            {HOME_NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={mode === 'home' ? item.href : `/${item.href}`}
+                onClick={(e) => {
+                  if (mode === 'home') handleAnchorClick(e, item.href);
+                  else setMenuOpen(false);
                 }}
               >
-                <SolarIcon name="chat-round-dots-linear" size={18} />
-                <span>Chamar no WhatsApp</span>
-              </button>
-            ) : (
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pm-btn pm-btn-wa-dark"
-                onClick={() => setMenuOpen(false)}
-              >
-                <SolarIcon name="chat-round-dots-linear" size={18} />
-                <span>Chamar no WhatsApp</span>
-              </a>
-            )}
+                <span>{item.label}</span>
+                <SolarIcon name="arrow-right-linear" size={18} />
+              </Link>
+            ))}
+            <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
+              <span>Todos os projetos</span>
+              <SolarIcon name="arrow-right-linear" size={18} />
+            </Link>
+            <a href={SIMULATOR_URL} onClick={() => setMenuOpen(false)}>
+              <span>Simular orçamento</span>
+              <SolarIcon name="arrow-right-linear" size={18} />
+            </a>
+          </nav>
+
+          <div className="pm-ds-mobile-drawer-cta">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pm-ds-btn pm-ds-btn-primary"
+              style={{ width: '100%' }}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>Solicitar proposta</span>
+              <SolarIcon name="arrow-right-linear" size={17} />
+            </a>
           </div>
         </div>
       )}

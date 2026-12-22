@@ -1,146 +1,82 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import BrandLogo from './BrandLogo';
 import SolarIcon from './SolarIcon';
-import { useSmoothScroll } from './SmoothScrollProvider';
 import {
-  BRAND_LOGOS,
   INSTAGRAM_URL,
   SIMULATOR_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from '../lib/siteData';
 
-export default function SiteFooter({ mode = 'home' }) {
-  const { scrollTo } = useSmoothScroll();
-
+export default function SiteFooter() {
   return (
-    <footer className="pm-footer surface-obsidian">
+    <footer className="pm-ds-footer">
       <div className="pm-container">
-        <div className="pm-footer-top">
-          <div>
-            {mode === 'home' ? (
-              <a
-                href="#top"
-                className="pm-brand"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo('#top');
-                }}
-                aria-label="PageMaster, voltar ao topo"
-              >
-                <Image
-                  src={BRAND_LOGOS.horizontalDark}
-                  alt="PageMaster"
-                  width={175}
-                  height={40}
-                  className="pm-brand-logo-img"
-                />
-              </a>
-            ) : (
-              <Link href="/" className="pm-brand">
-                <Image
-                  src={BRAND_LOGOS.horizontalDark}
-                  alt="PageMaster"
-                  width={175}
-                  height={40}
-                  className="pm-brand-logo-img"
-                />
-              </Link>
-            )}
-            <p className="pm-footer-desc">
-              Sistemas web, landing pages e lojas online em HTML ou Next.js, com
-              hospedagem no Netlify ou Cloudflare no seu nome. Atendimento em
-              Uberlândia (MG) e todo o Brasil.
+        <div className="pm-ds-footer-top">
+          <div className="pm-ds-footer-brand">
+            <Link href="/" aria-label="Page Master, início">
+              <BrandLogo variant="horizontal" tone="negative" size="md" />
+            </Link>
+            <p className="pm-ds-footer-tagline">
+              Arquitetura digital para negócios.
+            </p>
+            <p className="pm-ds-footer-desc">
+              Sites, landing pages, lojas online e sistemas sob medida em HTML
+              ou Next.js, com hospedagem no Netlify ou Cloudflare no seu nome.
+              Atendimento em Uberlândia (MG) e todo o Brasil.
             </p>
           </div>
 
-          <div className="pm-footer-col">
-            <h3>Navegação</h3>
+          <div className="pm-ds-footer-col">
+            <h3>Menu</h3>
             <ul>
-              {mode === 'home' ? (
-                <>
-                  <li>
-                    <a
-                      href="#sistemas"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo('#sistemas');
-                      }}
-                    >
-                      Sistemas web
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#como-funciona"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo('#como-funciona');
-                      }}
-                    >
-                      Como funciona
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#pacotes"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo('#pacotes');
-                      }}
-                    >
-                      Pacotes e valores
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/portfolio">Todos os projetos</Link>
-                  </li>
-                  <li>
-                    <a
-                      href="#garantias"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo('#garantias');
-                      }}
-                    >
-                      Garantias e regras
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#faq"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo('#faq');
-                      }}
-                    >
-                      Perguntas frequentes
-                    </a>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li>
-                    <Link href="/">Página inicial</Link>
-                  </li>
-                  <li>
-                    <Link href="/#sistemas">Sistemas web</Link>
-                  </li>
-                  <li>
-                    <Link href="/#pacotes">Pacotes e valores</Link>
-                  </li>
-                  <li>
-                    <a href={SIMULATOR_URL}>Simulador de orçamento</a>
-                  </li>
-                </>
-              )}
+              <li>
+                <Link href="/#solucoes">Soluções</Link>
+              </li>
+              <li>
+                <Link href="/#projetos">Projetos reais</Link>
+              </li>
+              <li>
+                <Link href="/#como-funciona">Como funciona</Link>
+              </li>
+              <li>
+                <Link href="/#sobre">Sobre</Link>
+              </li>
+              <li>
+                <Link href="/portfolio">Portfólio completo</Link>
+              </li>
+              <li>
+                <a href={SIMULATOR_URL}>Simular orçamento</a>
+              </li>
             </ul>
           </div>
 
-          <div className="pm-footer-col">
-            <h3>Canais diretos</h3>
+          <div className="pm-ds-footer-col">
+            <h3>Soluções</h3>
+            <ul>
+              <li>
+                <Link href="/landing-page">Landing Page (R$ 490 / R$ 790)</Link>
+              </li>
+              <li>
+                <Link href="/filtro-whatsapp">
+                  Filtro WhatsApp (R$ 690 / R$ 990)
+                </Link>
+              </li>
+              <li>
+                <Link href="/loja-online">Loja Online (R$ 950 / R$ 1.300)</Link>
+              </li>
+              <li>
+                <Link href="/site-sistema">
+                  Site ou Sistema Web (R$ 1.190)
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="pm-ds-footer-col">
+            <h3>Contato</h3>
             <ul>
               <li>
                 <a
@@ -149,12 +85,6 @@ export default function SiteFooter({ mode = 'home' }) {
                   rel="noopener noreferrer"
                 >
                   <span className="tabular">WhatsApp {WHATSAPP_DISPLAY}</span>
-                  <SolarIcon name="arrow-right-up-linear" size={14} />
-                </a>
-              </li>
-              <li>
-                <a href={SIMULATOR_URL}>
-                  <span>Simulador de orçamento</span>
                   <SolarIcon name="arrow-right-up-linear" size={14} />
                 </a>
               </li>
@@ -168,23 +98,21 @@ export default function SiteFooter({ mode = 'home' }) {
                   <SolarIcon name="arrow-right-up-linear" size={14} />
                 </a>
               </li>
+              <li>
+                <a href="mailto:contato@pagemaster26.com.br">
+                  <span>contato@pagemaster26.com.br</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="pm-footer-bottom">
+        <div className="pm-ds-footer-bottom">
           <p>
-            © 2026 PageMaster · Uberlândia (MG), Brasil. Domínio e hospedagem no
-            CPF/CNPJ do cliente; código-fonte licenciado em contrato.
+            © 2026 Page Master · Uberlândia (MG), Brasil. Domínio e hospedagem
+            no CPF/CNPJ do cliente; código-fonte licenciado em contrato.
           </p>
-          <button
-            type="button"
-            className="pm-back-top"
-            onClick={() => scrollTo('#top')}
-          >
-            <span>Voltar ao topo</span>
-            <SolarIcon name="arrow-up-linear" size={15} />
-          </button>
+          <span className="pm-ds-footer-sign">Digital que trabalha.</span>
         </div>
       </div>
     </footer>

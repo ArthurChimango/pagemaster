@@ -1,583 +1,493 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { useState } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
+import Image from 'next/image';
+import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
+import MasterFrame from './MasterFrame';
+import MasterBlocks from './MasterBlocks';
 import SolarIcon from './SolarIcon';
+import WhatsAppFloat from './WhatsAppFloat';
+import WhatsAppPickerModal from './WhatsAppPickerModal';
 import { useSmoothScroll } from './SmoothScrollProvider';
 import {
-  BRAND_LOGOS,
   SIMULATOR_URL,
-  WHATSAPP_URL,
+  guarantees,
   productFocusOptions,
   projects,
 } from '../lib/siteData';
 
-const OUTDOOR_BANNERS = [
+const FEATURED_CASES = [
   {
-    id: 'solucoes-whatsapp',
-    kicker: 'PAGEMASTER · SOLUÇÕES DIGITAIS',
-    title: 'Soluções digitais para vender mais no WhatsApp',
-    subtitle: 'Landing Pages · Catálogos · Sites · Sistemas Web',
-    badgeIcon: 'calendar-linear',
-    badgeText: 'Pronto em 5 a 10 dias',
-    floatTag: 'Clientes prontos no celular',
-    image: '/assets/images/banner-1-solucoes.jpg',
-    imageAlt: 'Empresária segurando celular com atendimento PageMaster',
-    imagePosition: 'center 22%',
-    href: '#solucoes',
-    isAnchor: true,
+    number: '01',
+    id: 'ninno-mercado',
+    typeLabel: 'Catálogo Digital',
+    problem: 'Pedidos dispersos no WhatsApp sem vitrine organizada por categoria.',
+    solution:
+      'Catálogo digital para transformar estoque em uma experiência organizada de consulta e venda.',
+    mainFeature: 'Busca, filtros por faixa etária e sacola de pedidos',
   },
   {
-    id: 'pagamento-sem-risco',
-    kicker: 'PAGAMENTO SEM RISCO',
-    title: 'Pague 50% só depois de aprovar a prévia visual',
-    subtitle: 'Sem mensalidade obrigatória · Domínio .com.br no seu nome',
-    badgeIcon: 'wallet-money-linear',
-    badgeText: 'A partir de R$ 490',
-    floatTag: 'Prévia visual aprovada',
-    image: '/assets/images/banner-2-previa.jpg',
-    imageAlt: 'Empresário aprovando prévia do site no notebook',
-    imagePosition: 'center 22%',
-    href: '/landing-page',
-    isAnchor: false,
+    number: '02',
+    id: 'instituto-ferreira-filippo',
+    typeLabel: 'Landing Page & Agendamento',
+    problem: 'Apresentar múltiplos serviços clínicos de forma clara no celular.',
+    solution:
+      'Landing page criada para apresentar a oferta e conduzir o visitante até o contato.',
+    mainFeature: 'Estrutura por serviço e encaminhamento direto para avaliação',
   },
   {
-    id: 'loja-sem-comissao',
-    kicker: 'LOJA ONLINE · ZERO COMISSÃO',
-    title: 'Sua loja online com painel próprio e 0% de comissão',
-    subtitle: 'Pedidos no WhatsApp (R$ 950) ou PIX e cartão no site (R$ 1.300)',
-    badgeIcon: 'shop-2-linear',
-    badgeText: 'Painel Admin incluso',
-    floatTag: 'Gerencie tudo no painel',
-    image: '/assets/images/banner-3-loja.jpg',
-    imageAlt: 'Lojista gerenciando loja online no tablet ao lado de embalagens',
-    imagePosition: 'center 20%',
-    href: '/loja-online',
-    isAnchor: false,
-  },
-  {
-    id: 'filtro-whatsapp',
-    kicker: 'NOVO · LANDING PAGE + TRIAGEM',
-    title: 'Pare de atender curioso no WhatsApp todo dia',
-    subtitle: 'Landing page completa + filtro de serviço, valor e prazo (R$ 690)',
-    badgeIcon: 'tuning-square-2-linear',
-    badgeText: 'Ver Filtro WhatsApp',
-    floatTag: 'Ficha pronta no WhatsApp',
-    image: '/assets/images/banner-4-filtro.jpg',
-    imageAlt: 'Empresário com celular e notebook atendendo leads qualificados',
-    imagePosition: 'center 20%',
-    href: '/filtro-whatsapp',
-    isAnchor: false,
+    number: '03',
+    id: 'cr-buffet',
+    typeLabel: 'Sistema de Cardápio',
+    problem: 'Cardápio estático em PDF difícil de consultar e atualizar.',
+    solution:
+      'Site institucional integrado a cardápio digital rápido para pedidos e orçamentos online.',
+    mainFeature: 'Cardápio interativo no celular sem comissão por pedido',
   },
 ];
 
-const STORE_VITRINE_META = {
-  lp: {
-    image: '/assets/images/banner-2-previa.jpg',
-    imageAlt: 'Landing Page profissional exibida no notebook',
-    badge: 'MAIS VENDIDO',
-    timing: '5 a 7 dias úteis',
-    category: 'TRÁFEGO PAGO · ANÚNCIOS',
-    priceMain: 'R$ 490',
-    priceAlt: 'HTML puro R$ 490 · Next.js R$ 790',
-    installment: 'Pagamento único · 50/50 após a prévia',
-    specs: [
-      'Abertura rápida no 4G para Google e Meta Ads',
-      'Pixel Meta, GTM e cliques no WhatsApp medidos',
-      'Sem mensalidade · hospedagem na sua conta',
-    ],
-  },
-  filtro: {
-    image: '/assets/images/banner-4-filtro.jpg',
-    imageAlt: 'Empresário usando o PageMaster Filtro WhatsApp no celular',
-    badge: 'NOVIDADE · DESTAQUE',
-    timing: 'Até 7 dias úteis',
-    category: 'LANDING PAGE + FILTRO WHATSAPP',
-    priceMain: 'R$ 690',
-    priceAlt: 'Base R$ 690 · Pro c/ Painel Admin R$ 990',
-    installment: 'Pagamento único · 50/50 após a prévia',
-    specs: [
-      'Landing page completa + filtro no botão de contato',
-      'Cliente escolhe serviço, vê valor e informa prazo',
-      'Versão Pro inclui Painel Admin + Placar ao vivo',
-    ],
-  },
-  loja: {
-    image: '/assets/images/banner-3-loja.jpg',
-    imageAlt: 'Lojista gerenciando Loja Online no tablet',
-    badge: 'ZERO COMISSÃO',
-    timing: 'Painel Admin incluso',
-    category: 'LOJA ONLINE · CATÁLOGO',
-    priceMain: 'R$ 950',
-    priceAlt: 'Pedidos no WhatsApp R$ 950 · PIX/Cartão R$ 1.300',
-    installment: 'Pagamento único · 0% de taxa por venda',
-    specs: [
-      'Painel admin para cadastrar, editar e pausar itens',
-      'Venda no WhatsApp ou com checkout PIX e cartão',
-      '1º ano de domínio .com.br no seu nome',
-    ],
-  },
-  institucional: {
-    image: '/assets/images/hero-site-sistema.jpg',
-    imageAlt: 'Site institucional e sistema web em ambiente corporativo',
-    badge: 'SOB MEDIDA',
-    timing: 'Até 10 dias úteis',
-    category: 'EMPRESAS · SISTEMAS WEB',
-    priceMain: 'R$ 1.190',
-    priceAlt: 'Site até 5 páginas ou Sistema 24h',
-    installment: 'Pagamento único · Contrato e NF opcionais',
-    specs: [
-      'Site institucional em Next.js com SEO local',
-      'Ou sistema de agendamento 24h / cardápio digital',
-      'Entrega em até 10 dias úteis e 30 dias de suporte',
-    ],
-  },
-};
-
-const TRUST_HIGHLIGHTS = [
+const NEED_PILLARS = [
   {
-    icon: 'clock-circle-linear',
-    title: 'Entrega em 5 a 10 dias',
-    desc: 'Com qualidade e agilidade',
+    icon: 'shop-2-linear',
+    title: 'Vender',
+    desc: 'Sites, landing pages, catálogos e páginas comerciais.',
+    href: '/landing-page',
   },
   {
-    icon: 'wallet-money-linear',
-    title: 'Pagamento 50/50',
-    desc: '50% após a prévia e 50% na entrega',
+    icon: 'calendar-linear',
+    title: 'Agendar',
+    desc: 'Agenda online, reservas e sistemas de agendamento.',
+    href: '/site-sistema',
+  },
+  {
+    icon: 'document-text-linear',
+    title: 'Apresentar',
+    desc: 'Sites institucionais, portfólios e catálogos.',
+    href: '/site-sistema',
+  },
+  {
+    icon: 'tuning-square-2-linear',
+    title: 'Automatizar',
+    desc: 'Processos, pedidos, simuladores, fluxos e integrações.',
+    href: '/filtro-whatsapp',
   },
   {
     icon: 'layers-linear',
-    title: 'Domínio e hospedagem seus',
-    desc: 'Domínio .com.br, Netlify ou Cloudflare no seu nome',
+    title: 'Sob medida',
+    desc: 'Sistemas personalizados para necessidades específicas.',
+    href: '/loja-online',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    number: '01',
+    title: 'Entendemos',
+    desc: 'Conhecemos o negócio, o problema e o objetivo.',
+  },
+  {
+    number: '02',
+    title: 'Estruturamos',
+    desc: 'Planejamos a experiência, os fluxos e as funcionalidades.',
+  },
+  {
+    number: '03',
+    title: 'Construímos',
+    desc: 'Transformamos a estrutura em uma solução digital.',
+  },
+  {
+    number: '04',
+    title: 'Entregamos',
+    desc: 'Publicamos, validamos e deixamos tudo funcionando.',
+  },
+];
+
+const FORMAT_CARDS = [
+  {
+    id: 'lp',
+    tag: '01 · LANDING PAGE',
+    title: 'Landing Page para Anúncios',
+    price: 'R$ 490 ou R$ 790',
+    desc: 'HTML puro (R$ 490) ou Next.js com briefing por áudio, Pixel Meta, GTM e 1º ano de domínio .com.br (R$ 790).',
+    href: '/landing-page',
+  },
+  {
+    id: 'filtro',
+    tag: '02 · FILTRO WHATSAPP',
+    title: 'Page Master Filtro WhatsApp',
+    price: 'R$ 690 ou R$ 990',
+    desc: 'Landing page completa com filtro no botão de contato (serviço, valor e prazo). Versão Pro inclui Painel Admin e Placar.',
+    href: '/filtro-whatsapp',
+    highlighted: true,
+  },
+  {
+    id: 'loja',
+    tag: '03 · LOJA ONLINE',
+    title: 'Loja Catálogo / Online',
+    price: 'R$ 950 ou R$ 1.300',
+    desc: 'Painel admin para gerenciar produtos sozinho. Pedidos prontos no WhatsApp (R$ 950) ou PIX e cartão no site (R$ 1.300).',
+    href: '/loja-online',
+  },
+  {
+    id: 'institucional',
+    tag: '04 · SITE & SISTEMA',
+    title: 'Site Institucional ou Sistema Web',
+    price: 'R$ 1.190',
+    desc: 'Site institucional de até 5 páginas em Next.js com SEO local, ou sistema de agendamento 24h / cardápio digital.',
+    href: '/site-sistema',
   },
 ];
 
 export default function EntryGate() {
-  const pageRef = useRef(null);
-  const [bannerIndex, setBannerIndex] = useState(0);
-  const [bannerPaused, setBannerPaused] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { prefersReducedMotion, scrollTo } = useSmoothScroll();
+  const [waModalOpen, setWaModalOpen] = useState(false);
+  const { scrollTo } = useSmoothScroll();
 
-  const activeBanner = OUTDOOR_BANNERS[bannerIndex];
-
-  // Sticky header elevation on scroll
-  useEffect(() => {
-    const onScroll = () => setIsScrolled((window.scrollY || 0) > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Auto-advance top outdoor billboard
-  useEffect(() => {
-    if (prefersReducedMotion || bannerPaused) return undefined;
-
-    const timer = window.setInterval(() => {
-      setBannerIndex((prev) => (prev + 1) % OUTDOOR_BANNERS.length);
-    }, 4800);
-
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, bannerPaused]);
-
-  // Entrance choreography
-  useEffect(() => {
-    if (prefersReducedMotion || !pageRef.current) return undefined;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      const reveals = pageRef.current.querySelectorAll('[data-home-reveal]');
-      const rows = pageRef.current.querySelectorAll('[data-home-row]');
-
-      if (reveals.length) {
-        tl.from(reveals, {
-          y: 18,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.06,
-          clearProps: 'transform,opacity',
-        });
-      }
-
-      if (rows.length) {
-        tl.from(
-          rows,
-          {
-            y: 14,
-            opacity: 0,
-            duration: 0.45,
-            stagger: 0.055,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.3'
-        );
-      }
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
-  const handlePrevBanner = () => {
-    setBannerIndex(
-      (prev) => (prev - 1 + OUTDOOR_BANNERS.length) % OUTDOOR_BANNERS.length
-    );
-  };
-
-  const handleNextBanner = () => {
-    setBannerIndex((prev) => (prev + 1) % OUTDOOR_BANNERS.length);
-  };
+  const resolvedCases = FEATURED_CASES.map((item) => {
+    const project = projects.find((p) => p.id === item.id);
+    return { ...item, project };
+  }).filter((item) => Boolean(item.project));
 
   return (
-    <div ref={pageRef} className="pm-home-vitrine">
-      {/* Sticky Top Bar — follows user down with WhatsApp always accessible */}
-      <header className={`pm-vitrine-header${isScrolled ? ' is-scrolled' : ''}`}>
-        <div className="pm-container pm-vitrine-header-inner">
-          <Link
-            href="/site"
-            className="pm-vitrine-brand"
-            aria-label="PageMaster — Ver site completo"
-          >
-            <Image
-              src={BRAND_LOGOS.markCobalt}
-              alt=""
-              width={38}
-              height={38}
-              priority
-              className="pm-vitrine-brand-mark"
-            />
-            <span className="pm-vitrine-brand-text">
-              <strong>PageMaster</strong>
-              <small>Soluções Web e Digitais</small>
-            </span>
-          </Link>
+    <div id="top" className="pm-ds-page">
+      <SiteHeader mode="home" onOpenWhatsApp={() => setWaModalOpen(true)} />
 
-          <nav className="pm-vitrine-nav" aria-label="Atalhos da vitrine">
-            <a
-              href="#solucoes"
-              className="pm-vitrine-nav-link"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('#solucoes');
-              }}
-            >
-              Produtos
-            </a>
-            <Link href="/portfolio" className="pm-vitrine-nav-link">
-              Portfólio ({projects.length})
-            </Link>
-            <a href={SIMULATOR_URL} className="pm-vitrine-nav-link">
-              Simular Orçamento
-            </a>
-            <Link href="/site" className="pm-vitrine-nav-link">
-              Site Completo
-            </Link>
-          </nav>
+      <main id="conteudo-principal">
+        {/* HERO — Limpo, Branco Frio (#F8FAFD), Master Frame + Master Blocks */}
+        <section className="pm-ds-hero" aria-labelledby="heading-hero">
+          <div className="pm-container pm-ds-hero-grid">
+            <div className="pm-ds-hero-copy">
+              <span className="pm-ds-label">
+                ARQUITETURA DIGITAL PARA NEGÓCIOS
+              </span>
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pm-vitrine-wa-btn"
-          >
-            <SolarIcon name="chat-round-dots-linear" size={18} />
-            <span>WhatsApp Direto</span>
-          </a>
-        </div>
-      </header>
+              <h1 id="heading-hero" className="pm-ds-hero-title">
+                Projetamos o digital para trabalhar pelo{' '}
+                <span className="pm-ds-accent">seu negócio.</span>
+              </h1>
 
-      {/* Full-Bleed Hero Motion Carousel Banner */}
-      <section className="pm-outdoor-wrap" aria-label="Destaques e avisos">
-        <div
-          className={`pm-outdoor${bannerPaused ? ' is-paused' : ''}`}
-          data-home-reveal=""
-          onMouseEnter={() => setBannerPaused(true)}
-          onMouseLeave={() => setBannerPaused(false)}
-          onFocusCapture={() => setBannerPaused(true)}
-          onBlurCapture={() => setBannerPaused(false)}
-        >
-          {/* Animated editorial background photo (Ken Burns motion) */}
-          <div
-            className="pm-outdoor-media"
-            key={`bg-${activeBanner.id}`}
-            aria-hidden="true"
-          >
-            <Image
-              src={activeBanner.image}
-              alt={activeBanner.imageAlt}
-              fill
-              priority={bannerIndex === 0}
-              sizes="100vw"
-              className="pm-outdoor-photo"
-              style={{ objectPosition: activeBanner.imagePosition }}
-            />
-          </div>
+              <p className="pm-ds-hero-lead">
+                Sites, landing pages e sistemas sob medida para vender,
+                organizar, atender e escalar.
+              </p>
 
-          <div className="pm-outdoor-scrim" aria-hidden="true" />
-          <div className="pm-outdoor-sheen" aria-hidden="true" />
+              <div className="pm-ds-hero-actions">
+                <button
+                  type="button"
+                  className="pm-ds-btn pm-ds-btn-primary"
+                  onClick={() => setWaModalOpen(true)}
+                >
+                  <span>Solicitar proposta</span>
+                  <SolarIcon name="arrow-right-linear" size={17} />
+                </button>
 
-          <button
-            type="button"
-            className="pm-outdoor-arrow pm-outdoor-prev"
-            onClick={handlePrevBanner}
-            aria-label="Banner anterior"
-          >
-            <SolarIcon name="arrow-left-linear" size={20} />
-          </button>
+                <a
+                  href="#projetos"
+                  className="pm-ds-btn pm-ds-btn-secondary"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('#projetos');
+                  }}
+                >
+                  <span>Ver projetos</span>
+                </a>
 
-          <div className="pm-container pm-outdoor-container">
-            <div className="pm-outdoor-slide" key={activeBanner.id}>
-              <div className="pm-outdoor-copy">
-                <span className="pm-outdoor-kicker">{activeBanner.kicker}</span>
-                <strong className="pm-outdoor-title">{activeBanner.title}</strong>
-                <span className="pm-outdoor-sub">{activeBanner.subtitle}</span>
-
-                <div className="pm-outdoor-cta-row">
-                  {activeBanner.isAnchor ? (
-                    <a
-                      href={activeBanner.href}
-                      className="pm-outdoor-pill"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo(activeBanner.href);
-                      }}
-                    >
-                      <SolarIcon name={activeBanner.badgeIcon} size={18} />
-                      <span>{activeBanner.badgeText}</span>
-                      <SolarIcon name="arrow-right-linear" size={16} />
-                    </a>
-                  ) : (
-                    <Link href={activeBanner.href} className="pm-outdoor-pill">
-                      <SolarIcon name={activeBanner.badgeIcon} size={18} />
-                      <span>{activeBanner.badgeText}</span>
-                      <SolarIcon name="arrow-right-linear" size={16} />
-                    </Link>
-                  )}
-
-                  <a
-                    href="#solucoes"
-                    className="pm-outdoor-ghost"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo('#solucoes');
-                    }}
-                  >
-                    <span>Ver vitrine de produtos</span>
-                    <SolarIcon name="alt-arrow-down-linear" size={16} />
-                  </a>
-                </div>
+                <a
+                  href={SIMULATOR_URL}
+                  className="pm-ds-btn pm-ds-btn-ghost"
+                >
+                  <SolarIcon name="calculator-minimalistic-linear" size={17} />
+                  <span>Simular orçamento</span>
+                </a>
               </div>
 
-              <div className="pm-outdoor-float-card" aria-hidden="true">
-                <span className="pm-outdoor-float-dot">✓</span>
-                <span>{activeBanner.floatTag}</span>
+              <div className="pm-ds-hero-facts" aria-label="Condições principais">
+                <span>A partir de R$ 490</span>
+                <span>Pronto em 5 a 10 dias úteis</span>
+                <span>Pagamento único · Sem mensalidade</span>
               </div>
             </div>
+
+            <div className="pm-ds-hero-visual">
+              <MasterBlocks />
+            </div>
           </div>
+        </section>
 
-          <button
-            type="button"
-            className="pm-outdoor-arrow pm-outdoor-next"
-            onClick={handleNextBanner}
-            aria-label="Próximo banner"
-          >
-            <SolarIcon name="arrow-right-linear" size={20} />
-          </button>
+        {/* PROJETOS REAIS — Cards grandes, numerados 01, 02, 03 */}
+        <section
+          id="projetos"
+          className="pm-ds-section pm-ds-surface-pure"
+          aria-labelledby="heading-projetos"
+        >
+          <div className="pm-container">
+            <div className="pm-ds-section-head">
+              <div>
+                <span className="pm-ds-label">PROJETOS REAIS</span>
+                <h2 id="heading-projetos" className="pm-ds-h2">
+                  Cases que geram resultado.
+                </h2>
+              </div>
 
-          <div
-            className="pm-outdoor-dots"
-            role="tablist"
-            aria-label="Selecionar banner"
-          >
-            {OUTDOOR_BANNERS.map((banner, idx) => (
-              <button
-                key={banner.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === bannerIndex}
-                aria-label={`Ver banner: ${banner.title}`}
-                className={`pm-outdoor-dot${idx === bannerIndex ? ' is-active' : ''}`}
-                onClick={() => setBannerIndex(idx)}
-              />
-            ))}
-          </div>
+              <Link href="/portfolio" className="pm-ds-inline-link">
+                <span>Ver todos os projetos ({projects.length})</span>
+                <SolarIcon name="arrow-right-linear" size={17} />
+              </Link>
+            </div>
 
-          <div className="pm-outdoor-progress" aria-hidden="true">
-            <div
-              key={`prog-${activeBanner.id}`}
-              className="pm-outdoor-progress-fill"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Main Solution Selector Section */}
-      <section
-        id="solucoes"
-        className="pm-solutions-section"
-        aria-labelledby="heading-solutions"
-      >
-        <div className="pm-container pm-solutions-shell">
-          <div className="pm-solutions-head" data-home-reveal="">
-            <h1 id="heading-solutions" className="pm-solutions-title">
-              Escolha a solução ideal para o{' '}
-              <span className="pm-solutions-accent">
-                seu negócio
-                <svg
-                  className="pm-solutions-underline"
-                  viewBox="0 0 220 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 10.5C58 3.2 158 2.2 217 8.5"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <p className="pm-solutions-sub">
-              Selecione o serviço que mais se encaixa no seu objetivo e você será
-              direcionado para a página com todas as informações, valores e
-              detalhes.
-            </p>
-          </div>
-
-          {/* Storefront Shelf Header */}
-          <div className="pm-store-shelf-bar" data-home-reveal="">
-            <span>
-              <strong>4 soluções prontas</strong> para contratar online
-            </span>
-            <span>Pagamento único · Sem mensalidade · Entrega em 5 a 10 dias</span>
-          </div>
-
-          {/* Storefront Product Vitrine Grid (2x2 Spacious E-commerce Cards) */}
-          <div
-            className="pm-store-grid"
-            data-home-reveal=""
-            role="list"
-            aria-label="Vitrine de soluções PageMaster"
-          >
-            {productFocusOptions.map((item) => {
-              const meta = STORE_VITRINE_META[item.id] || STORE_VITRINE_META.lp;
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  role="listitem"
-                  data-home-row=""
-                  className={`pm-product-card${item.id === 'filtro' ? ' is-featured' : ''}`}
-                >
-                  <div className="pm-product-card-media">
+            <div className="pm-ds-cases-grid">
+              {resolvedCases.map(({ number, typeLabel, problem, solution, mainFeature, project }) => (
+                <article key={project.id} className="pm-ds-case-card">
+                  <div className="pm-ds-case-media">
                     <Image
-                      src={meta.image}
-                      alt={meta.imageAlt}
+                      src={project.image}
+                      alt={project.alt}
                       fill
-                      sizes="(max-width: 820px) 100vw, 560px"
-                      className="pm-product-card-img"
+                      loading="lazy"
+                      sizes="(max-width: 900px) 100vw, 380px"
+                      className="pm-ds-case-img"
+                      style={{ objectPosition: project.focalPosition }}
                     />
-                    <div className="pm-product-card-media-scrim" aria-hidden="true" />
-                    <span className="pm-product-card-badge">{meta.badge}</span>
-                    <span className="pm-product-card-timing">
-                      <SolarIcon name="clock-circle-linear" size={13} />
-                      <span>{meta.timing}</span>
-                    </span>
                   </div>
 
-                  <div className="pm-product-card-body">
-                    <span className="pm-product-card-cat">{meta.category}</span>
-                    <h2 className="pm-product-card-title">{item.shortLabel}</h2>
-                    <p className="pm-product-card-desc">{item.shortDesc}</p>
-
-                    <ul className="pm-product-card-specs">
-                      {meta.specs.map((spec) => (
-                        <li key={spec}>
-                          <SolarIcon name="check-circle-linear" size={16} />
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pm-product-card-footer">
-                    <div className="pm-product-card-price-block">
-                      <span className="pm-product-card-price-label">A partir de</span>
-                      <div className="pm-product-card-price-line">
-                        <strong className="pm-product-card-price tabular">
-                          {meta.priceMain}
-                        </strong>
-                        <span className="pm-product-card-price-pill">
-                          {meta.priceAlt}
-                        </span>
-                      </div>
-                      <span className="pm-product-card-price-sub">
-                        {meta.installment}
+                  <div className="pm-ds-case-body">
+                    <div className="pm-ds-case-meta">
+                      <span className="pm-ds-case-num">{number}</span>
+                      <span className="pm-ds-case-seg">
+                        {typeLabel} · {project.segment}
                       </span>
                     </div>
 
-                    <span className="pm-product-card-btn">
-                      <span>Ver detalhes</span>
-                      <SolarIcon name="arrow-right-linear" size={17} />
-                    </span>
+                    <h3 className="pm-ds-case-title">{project.title}</h3>
+
+                    <dl className="pm-ds-case-details">
+                      <div>
+                        <dt>Problema</dt>
+                        <dd>{problem}</dd>
+                      </div>
+                      <div>
+                        <dt>Solução</dt>
+                        <dd>{solution}</dd>
+                      </div>
+                      <div>
+                        <dt>Principal função</dt>
+                        <dd>{mainFeature}</dd>
+                      </div>
+                    </dl>
+
+                    <div className="pm-ds-case-footer">
+                      <span className="pm-ds-case-domain">{project.domain}</span>
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pm-ds-case-link"
+                        aria-label={`Abrir projeto real: ${project.title}`}
+                      >
+                        <span>Abrir projeto</span>
+                        <SolarIcon name="arrow-right-up-linear" size={16} />
+                      </a>
+                    </div>
                   </div>
-                </Link>
-              );
-            })}
+                </article>
+              ))}
+            </div>
           </div>
+        </section>
 
-          {/* 3-Column Trust Highlights Row */}
-          <div className="pm-trust-row" data-home-reveal="">
-            {TRUST_HIGHLIGHTS.map((item) => (
-              <div key={item.title} className="pm-trust-item">
-                <span className="pm-trust-icon" aria-hidden="true">
-                  <SolarIcon name={item.icon} size={22} />
-                </span>
-                <div>
-                  <strong>{item.title}</strong>
-                  <span>{item.desc}</span>
-                </div>
+        {/* SOLUÇÕES POR NECESSIDADE + FORMATOS COM PREÇO ABERTO */}
+        <section
+          id="solucoes"
+          className="pm-ds-section pm-ds-surface-white"
+          aria-labelledby="heading-solucoes"
+        >
+          <div className="pm-container">
+            <div className="pm-ds-section-head">
+              <div>
+                <span className="pm-ds-label">NOSSAS SOLUÇÕES</span>
+                <h2 id="heading-solucoes" className="pm-ds-h2">
+                  Soluções digitais com foco no seu resultado.
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <p className="pm-ds-section-sub">
+                Estruturas pensadas para a necessidade real do seu negócio, com
+                preço aberto e sem mensalidade obrigatória.
+              </p>
+            </div>
 
-      {/* Local & National SEO Editorial Strip */}
-      <section className="pm-vitrine-seo" aria-label="Sobre a PageMaster">
-        <div className="pm-container pm-vitrine-seo-inner">
-          <h2>
-            Criação e desenvolvimento de sites em Uberlândia (MG) e todo o Brasil
-          </h2>
-          <p>
-            A <strong>PageMaster</strong> desenvolve sites profissionais,
-            landing pages para Google Ads e Meta Ads, lojas online com painel
-            administrativo e sistemas web sob medida em HTML e Next.js. Atendemos
-            empresas, clínicas, arquitetos, restaurantes e negócios locais em{' '}
-            <strong>Uberlândia, Triângulo Mineiro e em todo o Brasil</strong> —
-            com entrega em 5 a 10 dias úteis, pagamento 50/50 após a prévia e
-            sem mensalidade obrigatória.
-          </p>
-        </div>
-      </section>
+            {/* 5 Pilares por necessidade (Prancha Página 2 & 11) */}
+            <div className="pm-ds-pillars-grid">
+              {NEED_PILLARS.map((pillar) => (
+                <Link
+                  key={pillar.title}
+                  href={pillar.href}
+                  className="pm-ds-pillar-card"
+                >
+                  <span className="pm-ds-pillar-icon" aria-hidden="true">
+                    <SolarIcon name={pillar.icon} size={20} />
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.desc}</p>
+                </Link>
+              ))}
+            </div>
 
-      {/* Clean Bottom Storefront Bar */}
-      <footer className="pm-vitrine-footer">
-        <div className="pm-container pm-vitrine-footer-inner">
-          <p>
-            <strong>PageMaster</strong> · Uberlândia (MG) e todo o Brasil ·
-            Domínio .com.br e hospedagem no seu nome.
-          </p>
-          <div className="pm-vitrine-footer-links">
-            <Link href="/portfolio">Portfólio ({projects.length} projetos)</Link>
-            <a href={SIMULATOR_URL}>Simulador de orçamento</a>
-            <Link href="/site">Ver site completo</Link>
+            {/* 4 Formatos com preços transparentes (preservando páginas dedicadas) */}
+            <div className="pm-ds-formats-header">
+              <h3 className="pm-ds-h3">Escolha o formato ideal e veja os valores</h3>
+              <a href={SIMULATOR_URL} className="pm-ds-inline-link">
+                <span>Abrir simulador de orçamento</span>
+                <SolarIcon name="arrow-right-linear" size={16} />
+              </a>
+            </div>
+
+            <div className="pm-ds-formats-grid">
+              {FORMAT_CARDS.map((card) => (
+                <Link
+                  key={card.id}
+                  href={card.href}
+                  className={`pm-ds-format-card${
+                    card.highlighted ? ' is-highlighted' : ''
+                  }`}
+                >
+                  <div className="pm-ds-format-top">
+                    <span className="pm-ds-format-tag">{card.tag}</span>
+                    <strong className="pm-ds-format-price tabular">
+                      {card.price}
+                    </strong>
+                  </div>
+                  <h4 className="pm-ds-format-title">{card.title}</h4>
+                  <p className="pm-ds-format-desc">{card.desc}</p>
+                  <span className="pm-ds-format-cta">
+                    <span>Ver detalhes e entregáveis</span>
+                    <SolarIcon name="arrow-right-linear" size={16} />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </footer>
+        </section>
+
+        {/* PROCESSO EM 4 PASSOS (Página 12) */}
+        <section
+          id="como-funciona"
+          className="pm-ds-section pm-ds-surface-pure"
+          aria-labelledby="heading-processo"
+        >
+          <div className="pm-container">
+            <div className="pm-ds-section-head">
+              <div>
+                <span className="pm-ds-label">COMO TRABALHAMOS</span>
+                <h2 id="heading-processo" className="pm-ds-h2">
+                  Método direto, sem complicar.
+                </h2>
+              </div>
+              <p className="pm-ds-section-sub">
+                Você fala direto com quem projeta e programa, acompanha a
+                prévia visual e recebe tudo publicado no seu nome.
+              </p>
+            </div>
+
+            <div className="pm-ds-process-grid">
+              {PROCESS_STEPS.map((step) => (
+                <article key={step.number} className="pm-ds-process-card">
+                  <span className="pm-ds-process-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SOBRE + REGRAS CLARAS (Página 12) */}
+        <section
+          id="sobre"
+          className="pm-ds-section pm-ds-surface-white"
+          aria-labelledby="heading-sobre"
+        >
+          <div className="pm-container pm-ds-about-grid">
+            <div className="pm-ds-about-copy">
+              <span className="pm-ds-label">SOBRE A PAGE MASTER</span>
+              <MasterFrame tone="blue" size="sm" className="pm-ds-about-frame">
+                <h2 id="heading-sobre" className="pm-ds-about-title">
+                  Design bonito é importante.
+                  <br />
+                  <span className="pm-ds-accent">Funcionar é essencial.</span>
+                </h2>
+              </MasterFrame>
+              <p className="pm-ds-about-text">
+                Na Page Master, cada projeto começa entendendo o negócio antes
+                de pensar na interface. O objetivo é construir ferramentas
+                digitais bonitas, simples de usar e realmente úteis para quem
+                contrata.
+              </p>
+              <p className="pm-ds-about-meta">
+                Atendimento em Uberlândia (MG) e todo o Brasil · Código em HTML
+                ou Next.js com hospedagem no Netlify ou Cloudflare.
+              </p>
+            </div>
+
+            <div className="pm-ds-rules-grid">
+              {guarantees.map((item) => (
+                <article key={item.title} className="pm-ds-rule-card">
+                  <span className="pm-ds-rule-tag">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA FINAL — Azul Profundo #082B66 (Página 2 & 12) */}
+        <section
+          id="contato"
+          className="pm-ds-section pm-ds-surface-pure"
+          aria-labelledby="heading-cta-final"
+        >
+          <div className="pm-container">
+            <div className="pm-ds-cta-banner">
+              <div className="pm-ds-cta-copy">
+                <span className="pm-ds-cta-label">DIGITAL QUE TRABALHA.</span>
+                <h2 id="heading-cta-final" className="pm-ds-cta-title">
+                  Sites, sistemas e automações sob medida.
+                </h2>
+                <p className="pm-ds-cta-sub">
+                  Vamos transformar a sua ideia em uma solução digital que
+                  realmente funciona?
+                </p>
+              </div>
+
+              <div className="pm-ds-cta-actions">
+                <button
+                  type="button"
+                  className="pm-ds-btn pm-ds-btn-on-dark"
+                  onClick={() => setWaModalOpen(true)}
+                >
+                  <span>Fale conosco</span>
+                  <SolarIcon name="arrow-right-linear" size={17} />
+                </button>
+                <a
+                  href={SIMULATOR_URL}
+                  className="pm-ds-btn pm-ds-btn-outline-on-dark"
+                >
+                  <span>Simular orçamento</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+      <WhatsAppFloat onOpenWhatsApp={() => setWaModalOpen(true)} />
+      <WhatsAppPickerModal
+        isOpen={waModalOpen}
+        activeFocus="all"
+        onClose={() => setWaModalOpen(false)}
+      />
     </div>
   );
 }
