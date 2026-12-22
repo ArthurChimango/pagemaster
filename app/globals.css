@@ -71,7 +71,7 @@
   --primitive-success-ink: #082B66;
 
   /* Tipografia Oficial: Sora (Display) + Manrope (UI) + JetBrains Mono (Técnica <=5%) */
-  --font-display: var(--font-sora), 'Sora', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora Variable', 'Sora', system-ui, -apple-system, sans-serif;
   --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 

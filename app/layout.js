@@ -1,16 +1,9 @@
-import { Sora } from 'next/font/google';
+import '@fontsource-variable/sora';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 import Script from 'next/script';
 import SmoothScrollProvider from './components/SmoothScrollProvider';
 import './globals.css';
-
-const sora = Sora({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-sora',
-  display: 'swap',
-});
 
 export const metadata = {
   metadataBase: new URL('https://pagemaster26.com.br'),
@@ -92,7 +85,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${sora.variable} h-full antialiased`}>
+    <html lang="pt-BR" className="h-full antialiased">
       <head>
         {/* Google Tag Manager */}
         <Script id="gtm" strategy="afterInteractive">
