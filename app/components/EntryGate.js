@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import SolarIcon from './SolarIcon';
-import HomeMotionShowcase from './HomeMotionShowcase';
 import { useSmoothScroll } from './SmoothScrollProvider';
 import {
   BRAND_LOGOS,
@@ -78,42 +77,62 @@ const STORE_VITRINE_META = {
   lp: {
     image: '/assets/images/banner-2-previa.jpg',
     imageAlt: 'Landing Page profissional exibida no notebook',
-    badge: 'Mais procurado',
+    badge: 'MAIS VENDIDO',
     timing: '5 a 7 dias úteis',
     category: 'TRÁFEGO PAGO · ANÚNCIOS',
     priceMain: 'R$ 490',
-    priceSub: 'HTML R$ 490 · Next.js R$ 790',
-    specs: ['Rápida no 4G · Pixel + GTM', 'Pagamento único sem mensalidade'],
+    priceAlt: 'HTML puro R$ 490 · Next.js R$ 790',
+    installment: 'Pagamento único · 50/50 após a prévia',
+    specs: [
+      'Abertura rápida no 4G para Google e Meta Ads',
+      'Pixel Meta, GTM e cliques no WhatsApp medidos',
+      'Sem mensalidade · hospedagem na sua conta',
+    ],
   },
   filtro: {
     image: '/assets/images/banner-4-filtro.jpg',
     imageAlt: 'Empresário usando o PageMaster Filtro WhatsApp no celular',
-    badge: 'Novo · Destaque',
+    badge: 'NOVIDADE · DESTAQUE',
     timing: 'Até 7 dias úteis',
-    category: 'LP COMPLETA + TRIAGEM',
+    category: 'LANDING PAGE + FILTRO WHATSAPP',
     priceMain: 'R$ 690',
-    priceSub: 'Base R$ 690 · Pro R$ 990',
-    specs: ['Filtro de serviço, valor e prazo', 'Painel Admin no celular (Pro)'],
+    priceAlt: 'Base R$ 690 · Pro c/ Painel Admin R$ 990',
+    installment: 'Pagamento único · 50/50 após a prévia',
+    specs: [
+      'Landing page completa + filtro no botão de contato',
+      'Cliente escolhe serviço, vê valor e informa prazo',
+      'Versão Pro inclui Painel Admin + Placar ao vivo',
+    ],
   },
   loja: {
     image: '/assets/images/banner-3-loja.jpg',
     imageAlt: 'Lojista gerenciando Loja Online no tablet',
-    badge: '0% de comissão',
-    timing: 'Painel Admin',
+    badge: 'ZERO COMISSÃO',
+    timing: 'Painel Admin incluso',
     category: 'LOJA ONLINE · CATÁLOGO',
     priceMain: 'R$ 950',
-    priceSub: 'WhatsApp R$ 950 · PIX/Cartão R$ 1.300',
-    specs: ['Cadastre e edite itens sozinho', 'Sem taxa por venda nem mensalidade'],
+    priceAlt: 'Pedidos no WhatsApp R$ 950 · PIX/Cartão R$ 1.300',
+    installment: 'Pagamento único · 0% de taxa por venda',
+    specs: [
+      'Painel admin para cadastrar, editar e pausar itens',
+      'Venda no WhatsApp ou com checkout PIX e cartão',
+      '1º ano de domínio .com.br no seu nome',
+    ],
   },
   institucional: {
     image: '/assets/images/hero-site-sistema.jpg',
     imageAlt: 'Site institucional e sistema web em ambiente corporativo',
-    badge: 'Sob medida',
+    badge: 'SOB MEDIDA',
     timing: 'Até 10 dias úteis',
     category: 'EMPRESAS · SISTEMAS WEB',
     priceMain: 'R$ 1.190',
-    priceSub: 'Até 5 páginas ou Sistema 24h',
-    specs: ['SEO local em Next.js', 'Agendamento 24h ou cardápio digital'],
+    priceAlt: 'Site até 5 páginas ou Sistema 24h',
+    installment: 'Pagamento único · Contrato e NF opcionais',
+    specs: [
+      'Site institucional em Next.js com SEO local',
+      'Ou sistema de agendamento 24h / cardápio digital',
+      'Entrega em até 10 dias úteis e 30 dias de suporte',
+    ],
   },
 };
 
@@ -243,17 +262,7 @@ export default function EntryGate() {
                 scrollTo('#solucoes');
               }}
             >
-              Soluções
-            </a>
-            <a
-              href="#vitrine-motion"
-              className="pm-vitrine-nav-link"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('#vitrine-motion');
-              }}
-            >
-              Demonstração
+              Produtos
             </a>
             <Link href="/portfolio" className="pm-vitrine-nav-link">
               Portfólio ({projects.length})
@@ -278,42 +287,46 @@ export default function EntryGate() {
         </div>
       </header>
 
-      {/* Top Outdoor Motion Carousel Banner */}
+      {/* Full-Bleed Hero Motion Carousel Banner */}
       <section className="pm-outdoor-wrap" aria-label="Destaques e avisos">
-        <div className="pm-container">
+        <div
+          className={`pm-outdoor${bannerPaused ? ' is-paused' : ''}`}
+          data-home-reveal=""
+          onMouseEnter={() => setBannerPaused(true)}
+          onMouseLeave={() => setBannerPaused(false)}
+          onFocusCapture={() => setBannerPaused(true)}
+          onBlurCapture={() => setBannerPaused(false)}
+        >
+          {/* Animated editorial background photo (Ken Burns motion) */}
           <div
-            className={`pm-outdoor${bannerPaused ? ' is-paused' : ''}`}
-            data-home-reveal=""
-            onMouseEnter={() => setBannerPaused(true)}
-            onMouseLeave={() => setBannerPaused(false)}
-            onFocusCapture={() => setBannerPaused(true)}
-            onBlurCapture={() => setBannerPaused(false)}
+            className="pm-outdoor-media"
+            key={`bg-${activeBanner.id}`}
+            aria-hidden="true"
           >
-            {/* Animated editorial background photo (Ken Burns motion) */}
-            <div className="pm-outdoor-media" key={`bg-${activeBanner.id}`} aria-hidden="true">
-              <Image
-                src={activeBanner.image}
-                alt={activeBanner.imageAlt}
-                fill
-                priority={bannerIndex === 0}
-                sizes="(max-width: 1020px) 100vw, 1020px"
-                className="pm-outdoor-photo"
-                style={{ objectPosition: activeBanner.imagePosition }}
-              />
-            </div>
+            <Image
+              src={activeBanner.image}
+              alt={activeBanner.imageAlt}
+              fill
+              priority={bannerIndex === 0}
+              sizes="100vw"
+              className="pm-outdoor-photo"
+              style={{ objectPosition: activeBanner.imagePosition }}
+            />
+          </div>
 
-            <div className="pm-outdoor-scrim" aria-hidden="true" />
-            <div className="pm-outdoor-sheen" aria-hidden="true" />
+          <div className="pm-outdoor-scrim" aria-hidden="true" />
+          <div className="pm-outdoor-sheen" aria-hidden="true" />
 
-            <button
-              type="button"
-              className="pm-outdoor-arrow pm-outdoor-prev"
-              onClick={handlePrevBanner}
-              aria-label="Banner anterior"
-            >
-              <SolarIcon name="arrow-left-linear" size={18} />
-            </button>
+          <button
+            type="button"
+            className="pm-outdoor-arrow pm-outdoor-prev"
+            onClick={handlePrevBanner}
+            aria-label="Banner anterior"
+          >
+            <SolarIcon name="arrow-left-linear" size={20} />
+          </button>
 
+          <div className="pm-container pm-outdoor-container">
             <div className="pm-outdoor-slide" key={activeBanner.id}>
               <div className="pm-outdoor-copy">
                 <span className="pm-outdoor-kicker">{activeBanner.kicker}</span>
@@ -341,6 +354,18 @@ export default function EntryGate() {
                       <SolarIcon name="arrow-right-linear" size={16} />
                     </Link>
                   )}
+
+                  <a
+                    href="#solucoes"
+                    className="pm-outdoor-ghost"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo('#solucoes');
+                    }}
+                  >
+                    <span>Ver vitrine de produtos</span>
+                    <SolarIcon name="alt-arrow-down-linear" size={16} />
+                  </a>
                 </div>
               </div>
 
@@ -349,40 +374,40 @@ export default function EntryGate() {
                 <span>{activeBanner.floatTag}</span>
               </div>
             </div>
+          </div>
 
-            <button
-              type="button"
-              className="pm-outdoor-arrow pm-outdoor-next"
-              onClick={handleNextBanner}
-              aria-label="Próximo banner"
-            >
-              <SolarIcon name="arrow-right-linear" size={18} />
-            </button>
+          <button
+            type="button"
+            className="pm-outdoor-arrow pm-outdoor-next"
+            onClick={handleNextBanner}
+            aria-label="Próximo banner"
+          >
+            <SolarIcon name="arrow-right-linear" size={20} />
+          </button>
 
-            <div
-              className="pm-outdoor-dots"
-              role="tablist"
-              aria-label="Selecionar banner"
-            >
-              {OUTDOOR_BANNERS.map((banner, idx) => (
-                <button
-                  key={banner.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === bannerIndex}
-                  aria-label={`Ver banner: ${banner.title}`}
-                  className={`pm-outdoor-dot${idx === bannerIndex ? ' is-active' : ''}`}
-                  onClick={() => setBannerIndex(idx)}
-                />
-              ))}
-            </div>
-
-            <div className="pm-outdoor-progress" aria-hidden="true">
-              <div
-                key={`prog-${activeBanner.id}`}
-                className="pm-outdoor-progress-fill"
+          <div
+            className="pm-outdoor-dots"
+            role="tablist"
+            aria-label="Selecionar banner"
+          >
+            {OUTDOOR_BANNERS.map((banner, idx) => (
+              <button
+                key={banner.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === bannerIndex}
+                aria-label={`Ver banner: ${banner.title}`}
+                className={`pm-outdoor-dot${idx === bannerIndex ? ' is-active' : ''}`}
+                onClick={() => setBannerIndex(idx)}
               />
-            </div>
+            ))}
+          </div>
+
+          <div className="pm-outdoor-progress" aria-hidden="true">
+            <div
+              key={`prog-${activeBanner.id}`}
+              className="pm-outdoor-progress-fill"
+            />
           </div>
         </div>
       </section>
@@ -422,7 +447,15 @@ export default function EntryGate() {
             </p>
           </div>
 
-          {/* Storefront Product Vitrine Grid (4 Visual Product Cards) */}
+          {/* Storefront Shelf Header */}
+          <div className="pm-store-shelf-bar" data-home-reveal="">
+            <span>
+              <strong>4 soluções prontas</strong> para contratar online
+            </span>
+            <span>Pagamento único · Sem mensalidade · Entrega em 5 a 10 dias</span>
+          </div>
+
+          {/* Storefront Product Vitrine Grid (2x2 Spacious E-commerce Cards) */}
           <div
             className="pm-store-grid"
             data-home-reveal=""
@@ -444,12 +477,15 @@ export default function EntryGate() {
                       src={meta.image}
                       alt={meta.imageAlt}
                       fill
-                      sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 260px"
+                      sizes="(max-width: 820px) 100vw, 560px"
                       className="pm-product-card-img"
                     />
                     <div className="pm-product-card-media-scrim" aria-hidden="true" />
                     <span className="pm-product-card-badge">{meta.badge}</span>
-                    <span className="pm-product-card-timing">{meta.timing}</span>
+                    <span className="pm-product-card-timing">
+                      <SolarIcon name="clock-circle-linear" size={13} />
+                      <span>{meta.timing}</span>
+                    </span>
                   </div>
 
                   <div className="pm-product-card-body">
@@ -460,7 +496,7 @@ export default function EntryGate() {
                     <ul className="pm-product-card-specs">
                       {meta.specs.map((spec) => (
                         <li key={spec}>
-                          <SolarIcon name="check-circle-linear" size={15} />
+                          <SolarIcon name="check-circle-linear" size={16} />
                           <span>{spec}</span>
                         </li>
                       ))}
@@ -470,17 +506,22 @@ export default function EntryGate() {
                   <div className="pm-product-card-footer">
                     <div className="pm-product-card-price-block">
                       <span className="pm-product-card-price-label">A partir de</span>
-                      <strong className="pm-product-card-price tabular">
-                        {meta.priceMain}
-                      </strong>
+                      <div className="pm-product-card-price-line">
+                        <strong className="pm-product-card-price tabular">
+                          {meta.priceMain}
+                        </strong>
+                        <span className="pm-product-card-price-pill">
+                          {meta.priceAlt}
+                        </span>
+                      </div>
                       <span className="pm-product-card-price-sub">
-                        {meta.priceSub}
+                        {meta.installment}
                       </span>
                     </div>
 
                     <span className="pm-product-card-btn">
-                      <span>Ver produto</span>
-                      <SolarIcon name="arrow-right-linear" size={16} />
+                      <span>Ver detalhes</span>
+                      <SolarIcon name="arrow-right-linear" size={17} />
                     </span>
                   </div>
                 </Link>
@@ -504,9 +545,6 @@ export default function EntryGate() {
           </div>
         </div>
       </section>
-
-      {/* Lower Motion Showcase (Animated Commercial Reel) */}
-      <HomeMotionShowcase />
 
       {/* Local & National SEO Editorial Strip */}
       <section className="pm-vitrine-seo" aria-label="Sobre a PageMaster">
