@@ -184,9 +184,9 @@ export default function RootLayout({ children }) {
                         price: '490',
                         itemOffered: {
                           '@type': 'Service',
-                          name: 'LP Essencial (HTML)',
+                          name: 'LP Presença Express (HTML + Google Meu Negócio)',
                           description:
-                            'Landing page em HTML puro com até 4 seções e hospedagem gratuita no Netlify ou Cloudflare.',
+                            'Landing page em HTML puro com Google Meu Negócio otimizado, Pixel Meta, GTM, briefing por áudio e hospedagem gratuita no Netlify ou Cloudflare.',
                         },
                       },
                       {

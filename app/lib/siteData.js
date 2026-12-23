@@ -102,23 +102,23 @@ export const webSystems = [
 export const packages = [
   {
     id: 'lp-essencial',
-    tag: 'HTML puro · até 5 dias úteis',
-    name: 'LP Essencial (HTML)',
+    tag: 'Presença Express · até 5 dias úteis',
+    name: 'LP Presença Express (HTML)',
     price: 'R$ 490',
-    billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
+    billing: 'Pagamento único (50/50 após a prévia ou integral). Sem mensalidade.',
     description:
-      'A opção mais econômica para colocar uma oferta no ar com carregamento rápido no celular.',
-    featured: false,
+      'Landing page rápida no 4G + otimização do Google Meu Negócio + Pixel/GTM, com contrato incluso e ajustes pós-30 dias tabelados a partir de R$ 20.',
+    featured: true,
     items: [
-      'Landing page em HTML puro com até 4 seções',
-      'Visual montado com as cores e a identidade da sua marca',
-      'Botão de WhatsApp com mensagem pronta para o cliente enviar',
-      'Você manda os textos e as fotos; eu organizo e publico',
+      'Landing page em HTML puro sob medida + Google Meu Negócio otimizado',
+      'Briefing por áudio no WhatsApp (eu organizo os textos e o visual)',
+      'Pixel Meta, Google Tag Manager e botão de WhatsApp com mensagem pronta',
+      'Contrato formal com prazo de até 5 dias úteis e Nota Fiscal opcional',
       'Hospedagem gratuita no Netlify ou Cloudflare na sua conta',
-      'Entrega em até 5 dias úteis e 30 dias de suporte',
+      '30 dias de suporte grátis (depois: ajustes tabelados em R$ 20, R$ 40 ou R$ 60)',
     ],
-    ctaLabel: 'Escolher LP Essencial',
-    selectValue: 'LP Essencial (HTML) - R$ 490',
+    ctaLabel: 'Escolher LP Presença Express',
+    selectValue: 'LP Presença Express (HTML + Google Meu Negócio) - R$ 490',
   },
   {
     id: 'lp-express',
@@ -127,17 +127,17 @@ export const packages = [
     price: 'R$ 790',
     billing: 'Pagamento único (50/50 ou integral). Sem mensalidade.',
     description:
-      'Em Next.js, para quem anuncia no Google ou Meta Ads e prefere mandar um áudio em vez de escrever os textos.',
-    featured: true,
+      'Tudo da Presença Express em Next.js, com copy completa de vendas por áudio de 10 min e 1º ano de domínio .com.br no seu nome.',
+    featured: false,
     items: [
-      'Você manda um áudio de 10 minutos no WhatsApp e eu escrevo os textos',
-      'Código em Next.js, pronto para SEO e futuras páginas',
-      'Layout montado para a sua oferta, sem modelo engessado',
-      'Pixel Meta, Google Tag Manager e cliques no WhatsApp medidos',
+      'Tudo da Presença Express (Google Meu Negócio + Pixel Meta + GTM)',
+      'Copy completa de vendas escrita a partir de um áudio seu de 10 minutos',
+      'Código em Next.js, pronto para SEO avançado e futuras páginas',
       '1º ano de domínio .com.br e hospedagem no Netlify ou Cloudflare no seu nome',
-      'Entrega em até 7 dias úteis e 30 dias de suporte',
+      'Contrato formal com entrega em até 7 dias úteis e Nota Fiscal opcional',
+      '30 dias de suporte grátis (depois: ajustes tabelados em R$ 20, R$ 40 ou R$ 60)',
     ],
-    ctaLabel: 'Escolher LP Express',
+    ctaLabel: 'Escolher LP Express Next.js',
     selectValue: 'LP Express 7 Dias (Next.js) - R$ 790',
   },
   {
@@ -437,7 +437,7 @@ export const faqs = [
   {
     question: 'Como faço alterações depois dos 30 dias de suporte?',
     answer:
-      'Em lojas e sistemas com painel, você atualiza produtos e preços sozinho. Para mudanças técnicas ou de layout após os 30 dias, você pode pedir um ajuste avulso por R$ 149 ou contratar o plano mensal de R$ 199, sem fidelidade.',
+      'Nos primeiros 30 dias após publicar, os ajustes são gratuitos. Depois disso você não paga mensalidade obrigatória: em lojas e painéis você edita sozinho, e para alterações técnicas ou visuais trabalhamos com tabela transparente em 3 níveis — R$ 20 (ajuste rápido: texto, preço, link ou imagem), R$ 40 (ajuste médio: bloco inteiro ou várias fotos/itens) e R$ 60 (ajuste completo: nova seção ou integração) — ou plano mensal opcional por R$ 69/mês sem fidelidade.',
   },
   {
     question: 'O domínio, a hospedagem e o código ficam no meu nome?',
@@ -452,7 +452,7 @@ export const faqs = [
   {
     question: 'Quem escreve os textos da página?',
     answer:
-      'Na LP Express (R$ 790) e no pacote Institucional ou Sistema (R$ 1.190), eu escrevo os textos a partir de um áudio de 10 minutos que você manda no WhatsApp. Na LP Essencial em HTML (R$ 490), você envia os textos e fotos e eu monto a página.',
+      'Em todos os pacotes — inclusive na LP Presença Express (R$ 490) — você só manda um áudio de 5 a 10 minutos no WhatsApp explicando o que vende, e eu organizo os textos e o visual da página para você aprovar antes de pagar.',
   },
   {
     question: 'Por que fazer uma landing page se eu já uso Linktree ou Wix?',
@@ -462,7 +462,7 @@ export const faqs = [
 ];
 
 export const packageSelectOptions = [
-  'LP Essencial (HTML) - R$ 490',
+  'LP Presença Express (HTML + Google Meu Negócio) - R$ 490',
   'LP Express 7 Dias (Next.js) - R$ 790',
   'Filtro WhatsApp Base (LP + Triagem) - R$ 690',
   'Filtro WhatsApp Pro (Com Painel + Placar) - R$ 990',
@@ -492,13 +492,13 @@ export const productFocusOptions = [
     shortLabel: 'Landing Page',
     priceHint: 'R$ 490 ou R$ 790',
     shortDesc:
-      'Página rápida para Google e Meta Ads com foco em gerar contatos no WhatsApp.',
+      'LP Presença Express com Google Meu Negócio, Pixel Meta e botão WhatsApp (R$ 490) ou Next.js com domínio incluso (R$ 790).',
     icon: 'bolt-circle-linear',
-    pill: 'Landing Page · R$ 490 (HTML) ou R$ 790 (Next.js) · 5 a 7 dias',
-    lead: 'Página rápida feita para anúncios no Google e Meta Ads, com botão de WhatsApp medido no Pixel e GTM. Escolha HTML puro (R$ 490) ou Next.js com textos escritos a partir de um áudio de 10 minutos (R$ 790).',
+    pill: 'Landing Page · R$ 490 (Presença Express) ou R$ 790 (Next.js) · 5 a 7 dias',
+    lead: 'Página rápida feita para aparecer no Google e converter cliques do Instagram ou de anúncios no WhatsApp. Escolha a LP Presença Express com Google Meu Negócio e Pixel prontos (R$ 490) ou a LP Express em Next.js com 1º ano de domínio .com.br incluso (R$ 790).',
     pricingTitle: 'Escolha sua Landing Page e veja o valor exato.',
     pricingSummary:
-      'Mostrando apenas os pacotes de Landing Page. Pagamento único (50/50 após a prévia ou integral), sem mensalidade.',
+      'Mostrando apenas os pacotes de Landing Page. Pagamento único (50/50 após a prévia ou integral), contrato incluso e ajustes pós-30 dias tabelados em R$ 20, R$ 40 ou R$ 60.',
     portfolioSummary:
       'Landing pages reais no ar para clínicas, estética, saúde e empresas. Clique em qualquer projeto para abrir no celular.',
     packageIds: ['lp-essencial', 'lp-express'],
@@ -508,28 +508,28 @@ export const productFocusOptions = [
       'dr-marcio-irber',
       'ecap-jr',
     ],
-    faqIndices: [1, 6, 7, 4, 5],
-    defaultPackage: 'LP Express 7 Dias (Next.js) - R$ 790',
+    faqIndices: [1, 6, 7, 3, 4, 5],
+    defaultPackage: 'LP Presença Express (HTML + Google Meu Negócio) - R$ 490',
     whatsappMessage:
-      'Olá, PageMaster! Vi a página de Landing Page no site (R$ 490 em HTML ou R$ 790 em Next.js), já entendi o prazo e o pagamento sem mensalidade, e quero verificar vaga para fechar meu projeto.',
+      'Olá, PageMaster! Vi a página de Landing Page no site (LP Presença Express R$ 490 ou Next.js R$ 790), já entendi o prazo e o pagamento sem mensalidade, e quero verificar vaga para fechar meu projeto.',
     whatsappChoices: [
       {
         id: 'lp-essencial',
-        title: 'LP Essencial (HTML puro)',
+        title: 'LP Presença Express (HTML + Google Meu Negócio)',
         price: 'R$ 490',
         summary:
-          'Até 4 seções, entrega em até 5 dias úteis. Você envia os textos e fotos e eu monto e publico.',
+          'Mini site rápido no 4G + Google Meu Negócio otimizado + Pixel/GTM, áudio de briefing e entrega em 5 dias úteis.',
         message:
-          'Olá, PageMaster! Escolhi a *LP Essencial (HTML puro) - R$ 490* (até 5 dias úteis, pagamento único sem mensalidade). Quero verificar disponibilidade de vaga para começar.',
+          'Olá, PageMaster! Escolhi a *LP Presença Express (HTML + Google Meu Negócio + Pixel) - R$ 490* (até 5 dias úteis, pagamento único sem mensalidade). Quero verificar disponibilidade de vaga para começar.',
       },
       {
         id: 'lp-express',
-        title: 'LP Express 7 Dias (Next.js)',
+        title: 'LP Express 7 Dias (Next.js + Domínio .com.br)',
         price: 'R$ 790',
         summary:
-          'Briefing por áudio de 10 min, textos inclusos, Pixel Meta + GTM e 1º ano de domínio .com.br.',
+          'Tudo da Presença Express em Next.js + copy completa de vendas por áudio e 1º ano de domínio .com.br incluso.',
         message:
-          'Olá, PageMaster! Escolhi a *LP Express 7 Dias (Next.js) - R$ 790* (textos por áudio de 10 min, Pixel + GTM e 1º ano de domínio .com.br). Quero verificar vaga para fechar.',
+          'Olá, PageMaster! Escolhi a *LP Express 7 Dias (Next.js + Domínio .com.br) - R$ 790*. Quero verificar vaga para fechar.',
       },
     ],
   },
